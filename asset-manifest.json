@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/desk-hands.png",
+    "/images/hero-workbench.png",
+    "/images/old-photos.png",
+    "/images/product-flatlay.png",
+    "/images/vision-manifest.json",
+    "/images/entities/maximum-upscale.svg",
+    "/images/entities/maximum-output.svg",
+    "/images/entities/batch-size.svg",
+    "/images/entities/face-enhancement.svg",
+    "/images/entities/queue.svg",
+    "/images/entities/credits-expire.svg",
+    "/images/entities/images-stay-on-your-device.svg"
+  ],
+  "missing": []
+}

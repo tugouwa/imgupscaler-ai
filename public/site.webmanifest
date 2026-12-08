@@ -1,0 +1,16 @@
+{
+  "name": "Image Upscaler",
+  "short_name": "Image Upscaler",
+  "description": "Enlarge images up to 4x right in your browser. No sign-up, no watermark, no ads — your photos never leave your device. Free 2x/4x upscaling with instant download.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef1f1",
+  "theme_color": "#eef1f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
