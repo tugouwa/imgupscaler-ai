@@ -147,7 +147,7 @@ async function authCallback(request, env, url) {
   const code = url.searchParams.get("code");
   if (!code) return Response.redirect(new URL("/?sign_in=missing_code", url.origin).toString(), 302);
   try {
-    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    const tokenRes = await fetch("https://accounts.google.com/o/oauth2/token", {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({

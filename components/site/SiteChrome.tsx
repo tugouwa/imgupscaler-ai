@@ -36,21 +36,21 @@ export function BrandMark({ size = 28 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ config, currentPath }: { config?: SiteConfig; currentPath?: string }) {
-  const cfg = config ?? fallback;
+export function SiteHeader({ config: configProp, currentPath }: { config?: SiteConfig; currentPath?: string }) {
+  const config = configProp ?? fallback;
   const pathname = usePathname();
   const active = currentPath ?? pathname;
-  const links = cfg.nav ?? [];
+  const links = config.nav ?? [];
   return (
     <header className="site-header">
       <div className="container site-header-row">
         <Link href="/" className="brand" aria-label="Image Upscaler home">
-          {cfg.brandLogo ? (
-            <img src={cfg.brandLogo} alt="" className="brand-logo" width={28} height={28} />
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" className="brand-logo" width={28} height={28} />
           ) : (
             <BrandMark />
           )}
-          <span className="brand-name">{cfg.brandName}</span>
+          <span className="brand-name">{config.brandName}</span>
         </Link>
         <nav aria-label="Main" className="site-nav">
           {links.map((item) => (
@@ -72,18 +72,18 @@ export function SiteHeader({ config, currentPath }: { config?: SiteConfig; curre
   );
 }
 
-export function SiteFooter({ config }: { config?: SiteConfig }) {
-  const cfg = config ?? fallback;
-  const groups = cfg.footerGroups ?? [];
+export function SiteFooter({ config: configProp }: { config?: SiteConfig }) {
+  const config = configProp ?? fallback;
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
       <div className="container site-footer-grid">
         <div className="site-footer-brand">
           <div className="brand">
             <BrandMark size={24} />
-            <span className="brand-name">{cfg.brandName}</span>
+            <span className="brand-name">{config.brandName}</span>
           </div>
-          {cfg.footerNote ? <p className="footer-note">{cfg.footerNote}</p> : null}
+          {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
         </div>
         {groups.map((group) => (
           <nav key={group.title} className="footer-group" aria-label={group.title}>
@@ -99,7 +99,7 @@ export function SiteFooter({ config }: { config?: SiteConfig }) {
         ))}
       </div>
       <div className="container footer-smallprint">
-        <p>© {new Date().getFullYear()} {cfg.brandName}. Free 2x/4x upscaling in your browser; cloud plans add 8x, batches and face enhancement.</p>
+        <p>© {new Date().getFullYear()} {config.brandName}. Free 2x/4x upscaling in your browser; cloud plans add 8x, batches and face enhancement.</p>
       </div>
     </footer>
   );
