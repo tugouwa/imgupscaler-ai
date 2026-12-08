@@ -167,6 +167,30 @@
 ],
   "navGroups": [],
   "navMore": [],
+  "brandLogo": null,
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        { "label": "Upscale an image", "href": "/" },
+        { "label": "Pricing", "href": "/pricing/" }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy/" },
+        { "label": "Terms of Service", "href": "/terms/" }
+      ]
+    }
+  ],
+  "footerNote": "Free 2x/4x upscaling runs entirely in your browser — your images never leave your device.",
   "design": {
   "background": "#eef1f1",
   "surface": "#ffffff",

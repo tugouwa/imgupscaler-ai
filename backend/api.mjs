@@ -1,0 +1,380 @@
+// The site's own API, served from worker.mjs before the asset layer.
+// Contract: .shipsite/plan/backend-contract.md. No platform layer, no shim.
+//
+// Lanes and their keys, per owner-accounts.md:
+//   - Sign-in: Google OAuth, GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET secrets.
+//     Missing keys are never a 503: GET /api/auth/config answers
+//     sign_in_ready:false and start sends the browser back with a reason.
+//   - Cloud upscale: Replicate, REPLICATE_API_TOKEN. Missing → 503
+//     replicate_not_connected (the UI keeps its not-connected state).
+//   - Payments: Waffo Pancake via @waffo/pancake-ts. Preview charges with the
+//     PAYMENT_TEST_* keys, production with the live PAYMENT_* keys, chosen by
+//     SHIPSITE_ENVIRONMENT, never by sniffing.
+
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+const SESSION_COOKIE = "iu_session";
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...headers } });
+}
+
+function errorBody(code, message) {
+  return { error: { code, message } };
+}
+
+function cors(res) {
+  return res;
+}
+
+function getCookie(request, name) {
+  const header = request.headers.get("cookie") || "";
+  for (const part of header.split(/;\s*/)) {
+    const eq = part.indexOf("=");
+    if (eq > 0 && part.slice(0, eq) === name) return decodeURIComponent(part.slice(eq + 1));
+  }
+  return "";
+}
+
+async function readJson(request) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
+}
+
+function isScriptClient(request) {
+  return (request.headers.get("accept") || "").includes("application/json");
+}
+
+async function getSession(env, request) {
+  const sid = getCookie(request, SESSION_COOKIE);
+  if (!sid || !env.DB) return null;
+  const session = await env.DB.prepare(
+    "SELECT id, user_id, email, expires_at FROM sessions WHERE id = ?"
+  ).bind(sid).first();
+  if (!session) return null;
+  if (session.expires_at && new Date(session.expires_at).getTime() < Date.now()) {
+    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
+    return null;
+  }
+  return session;
+}
+
+function sessionCookie(session, days) {
+  const maxAge = Math.floor((days ?? 30) * 86400);
+  return `${SESSION_COOKIE}=${encodeURIComponent(session)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+function clearCookie() {
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}
+
+// ---- Waffo (payments) -------------------------------------------------------
+
+function payKeys(env) {
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  if (preview) {
+    return {
+      mode: "test",
+      merchantId: env.PAYMENT_TEST_MERCHANT_ID ?? "",
+      privateKey: env.PAYMENT_TEST_PRIVATE_KEY ?? "",
+      storeId: env.WAFFO_STORE_ID ?? "",
+    };
+  }
+  return {
+    mode: "live",
+    merchantId: env.PAYMENT_MERCHANT_ID ?? "",
+    privateKey: env.PAYMENT_PRIVATE_KEY ?? "",
+    storeId: env.WAFFO_STORE_ID ?? "",
+  };
+}
+
+async function waffoClient(env) {
+  const keys = payKeys(env);
+  if (!keys.merchantId || !keys.privateKey) return null;
+  const { WaffoPancake } = await import("@waffo/pancake-ts");
+  return new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
+}
+
+const PLAN_IDS = ["pro", "pro-yearly", "studio", "studio-yearly", "pack-50", "pack-150"];
+// This site's own Waffo products (store STO_0xR3ZGJXMwWA9BD950t9ET), tagged
+// shipsite_project_id=prj_c5ba4119-8e6 in their metadata. One product per tier.
+const TIER_PRODUCTS = {
+  pro: "PROD_4vLP25bsG4ot6wFZTg9zuk",
+  "pro-yearly": "PROD_0tRKbQJEvNqvhuvDE0Zcfw",
+  studio: "PROD_2JVuMGPZukikc6VYal1VZI",
+  "studio-yearly": "PROD_2AdSkmMtviEvDF7qIUQDvs",
+  "pack-50": "PROD_1WFKMN9Zq96HrBLwCHfaY4",
+  "pack-150": "PROD_4lwe7bdU9CY891hmlFcHaA",
+};
+
+async function plansFromDb(env) {
+  if (!env.DB) return [];
+  const { results } = await env.DB.prepare("SELECT id, name, price_usd, billing_period, cloud_credits FROM plans").all();
+  return results ?? [];
+}
+
+// ---- Route handlers ---------------------------------------------------------
+
+async function authConfig(env) {
+  const ready = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB);
+  return json({ sign_in_ready: ready, provider: ready ? "google" : null });
+}
+
+async function authStart(request, env, url) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.DB) {
+    if (isScriptClient(request)) return json(errorBody("google_auth_not_configured", "Google sign-in is not configured yet."), 409);
+    return Response.redirect(new URL("/?sign_in=google_auth_not_configured", url.origin).toString(), 302);
+  }
+  const redirectUri = new URL("/api/auth/google/callback", url.origin).toString();
+  const params = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    redirect_uri: redirectUri,
+    response_type: "code",
+    scope: "openid email profile",
+    state: crypto.randomUUID(),
+    prompt: "select_account",
+  });
+  if (isScriptClient(request)) return json({ authorize_url: `https://accounts.google.com/o/oauth2/v2/auth?${params}` });
+  return Response.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`, 302);
+}
+
+async function authCallback(request, env, url) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.DB) {
+    return Response.redirect(new URL("/?sign_in=google_auth_not_configured", url.origin).toString(), 302);
+  }
+  const code = url.searchParams.get("code");
+  if (!code) return Response.redirect(new URL("/?sign_in=missing_code", url.origin).toString(), 302);
+  try {
+    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: new URL("/api/auth/google/callback", url.origin).toString(),
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenRes.ok) throw new Error(`token_${tokenRes.status}`);
+    const token = await tokenRes.json();
+    // The id_token comes straight from Google's token endpoint over TLS in this
+    // exchange, so its payload is the identity — no extra userinfo request.
+    const [, payloadB64] = String(token.id_token || "").split(".");
+    if (!payloadB64) throw new Error("id_token_missing");
+    const payloadJson = atob(payloadB64.replace(/-/g, "+").replace(/_/g, "/"));
+    const info = JSON.parse(new TextDecoder().decode(Uint8Array.from(payloadJson, (c) => c.charCodeAt(0))));
+    if (!info.sub || !info.email) throw new Error("id_token_identity_missing");
+    const sid = crypto.randomUUID();
+    const expires = new Date(Date.now() + 30 * 86400 * 1000).toISOString();
+    await env.DB.prepare(
+      "INSERT INTO sessions (id, user_id, email, created_at, expires_at) VALUES (?, ?, ?, ?, ?)"
+    ).bind(sid, info.sub, info.email, new Date().toISOString(), expires).run();
+    return new Response(null, {
+      status: 302,
+      headers: { Location: new URL("/?sign_in=ok", url.origin).toString(), "Set-Cookie": sessionCookie(sid, 30) },
+    });
+  } catch (err) {
+    console.warn(`auth_callback_failed: ${err?.message ?? err}`);
+    return Response.redirect(new URL("/?sign_in=failed", url.origin).toString(), 302);
+  }
+}
+
+async function authMe(request, env) {
+  const session = await getSession(env, request);
+  if (!session) return json({ signed_in: false });
+  return json({ signed_in: true, user_id: session.user_id, email: session.email });
+}
+
+async function authLogout(request, env) {
+  const sid = getCookie(request, SESSION_COOKIE);
+  if (sid && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
+  return json({ ok: true }, 200, { "Set-Cookie": clearCookie() });
+}
+
+async function payPlan(env) {
+  const plans = await plansFromDb(env);
+  const keys = payKeys(env);
+  const keysBound = !!(keys.merchantId && keys.privateKey && keys.storeId);
+  return json({
+    provider: "waffo",
+    mode: keys.mode,
+    keysBound,
+    entry_offer: { tier_id: "pack-50", label: "50 credits — $9 once" },
+    plans: plans.map((p) => ({
+      id: p.id,
+      name: p.name,
+      price_usd: p.price_usd,
+      billing_period: p.billing_period,
+      cloud_credits: p.cloud_credits,
+    })),
+  });
+}
+
+async function payCheckout(request, env, url) {
+  const planId = url.searchParams.get("plan") || "";
+  if (!PLAN_IDS.includes(planId)) return json(errorBody("unknown_plan", `No plan named "${planId}".`), 400);
+  const client = await waffoClient(env);
+  const keys = payKeys(env);
+  if (!client || !keys.storeId) return json(errorBody("waffo_not_connected", "Checkout is not connected yet. Please try again later."), 503);
+  const productId = TIER_PRODUCTS[planId];
+  const session = await getSession(env, request);
+  try {
+    const result = await client.checkout.authenticated.create({
+      productId,
+      currency: "USD",
+      buyerIdentity: session?.user_id || `guest:${crypto.randomUUID()}`,
+      metadata: {
+        shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+        shipsite_tier_id: planId,
+      },
+    });
+    return json({ checkout_url: result.checkoutUrl ?? result.checkout_url, plan: planId, mode: keys.mode });
+  } catch (err) {
+    console.warn(`checkout_failed: ${err?.message ?? err}`);
+    return json(errorBody("checkout_failed", "The checkout provider refused the request."), 502);
+  }
+}
+
+async function payReturn(request, env, url) {
+  const orderId = url.searchParams.get("order_id") || "";
+  if (!orderId) return Response.redirect(new URL("/pricing/?checkout=missing_order", url.origin).toString(), 302);
+  return Response.redirect(new URL(`/pricing/?checkout=ok&order=${encodeURIComponent(orderId)}`, url.origin).toString(), 302);
+}
+
+async function payWebhook(request, env) {
+  const raw = await request.text();
+  const client = await waffoClient(env);
+  if (!client) return json(errorBody("waffo_not_connected", "Webhook verification unavailable."), 503);
+  // Waffo signs every webhook with its own key, one fixed pair per environment:
+  // the Test key on the preview, the Production key on production.
+  const sig = request.headers.get("x-waffo-signature") || "";
+  let event;
+  try {
+    event = client.webhooks.verify(raw, sig, { environment: keys.mode === "test" ? "test" : "prod" });
+  } catch (err) {
+    console.warn(`webhook_verify_failed: ${err?.message ?? err}`);
+    return json(errorBody("invalid_signature", "Webhook signature did not verify."), 400);
+  }
+  if (!env.DB) return json(errorBody("db_missing", "No database bound."), 500);
+  const type = event?.type ?? "";
+  const tier = event?.data?.metadata?.shipsite_tier_id ?? event?.data?.tier_id ?? "";
+  const amount = Number(event?.data?.amount_usd ?? event?.data?.amount ?? 0);
+  const orderId = event?.data?.order_id ?? event?.data?.id ?? crypto.randomUUID();
+  if (type.includes("purchase") || type.includes("order.completed") || type.includes("payment.succeeded")) {
+    await env.DB.prepare(
+      "INSERT INTO orders (id, tier_id, amount_usd, status, created_at) VALUES (?, ?, ?, 'paid', ?) ON CONFLICT(id) DO UPDATE SET status='paid'"
+    ).bind(String(orderId), String(tier), amount, new Date().toISOString()).run();
+  } else if (type.includes("refund")) {
+    await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ?").bind(String(orderId)).run();
+  }
+  return json({ received: true });
+}
+
+async function payPortal(request, env) {
+  const session = await getSession(env, request);
+  if (!session) return json(errorBody("not_signed_in", "Sign in first."), 401);
+  const client = await waffoClient(env);
+  if (!client) return json(errorBody("waffo_not_connected", "Billing portal is not connected yet."), 503);
+  try {
+    const result = await client.customerPortal?.create?.({ identity: session.user_id })
+      ?? { portal_url: null };
+    if (!result?.portal_url) return json(errorBody("portal_unavailable", "The billing portal is not available for this account."), 503);
+    return json({ portal_url: result.portal_url });
+  } catch (err) {
+    console.warn(`portal_failed: ${err?.message ?? err}`);
+    return json(errorBody("portal_failed", "Could not open the billing portal."), 502);
+  }
+}
+
+async function upscaleCloud(request, env) {
+  const session = await getSession(env, request);
+  if (!session) return json(errorBody("not_signed_in", "Sign in to use the cloud lane."), 401);
+  if (!env.REPLICATE_API_TOKEN) return json(errorBody("replicate_not_connected", "Cloud upscaling is not connected yet. Please try again later."), 503);
+  const body = await readJson(request);
+  if (!body?.image_url || !body?.scale) return json(errorBody("invalid_input", "image_url and scale are required."), 400);
+  if (![2, 4, 8].includes(Number(body.scale))) return json(errorBody("invalid_input", "scale must be 2, 4 or 8."), 400);
+  try {
+    const res = await fetch("https://api.replicate.com/v1/predictions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.REPLICATE_API_TOKEN}`, "content-type": "application/json" },
+      body: JSON.stringify({ version: env.REPLICATE_MODEL_VERSION ?? "", input: { image: body.image_url, scale: Number(body.scale) } }),
+    });
+    if (!res.ok) return json(errorBody("upstream_error", `Replicate answered ${res.status}.`), 502);
+    const pred = await res.json();
+    const jobId = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO upscale_jobs (id, user_id, status, scale, provider_job_id, created_at) VALUES (?, ?, 'queued', ?, ?, ?)"
+    ).bind(jobId, session.user_id, Number(body.scale), pred.id, new Date().toISOString()).run();
+    return json({ job_id: jobId, status: "queued" }, 202);
+  } catch (err) {
+    console.warn(`cloud_upscale_failed: ${err?.message ?? err}`);
+    return json(errorBody("upstream_error", "Cloud upscaling failed upstream."), 502);
+  }
+}
+
+async function upscaleJob(request, env, url, jobId) {
+  const session = await getSession(env, request);
+  if (!env.DB || !jobId) return json(errorBody("not_found", "No such job."), 404);
+  const job = await env.DB.prepare("SELECT * FROM upscale_jobs WHERE id = ?").bind(jobId).first();
+  // A job that is not the caller's does not exist (contract: non-owner → 404).
+  if (!job || job.user_id !== session?.user_id) return json(errorBody("not_found", "No such job."), 404);
+  return json({ job_id: job.id, status: job.status, scale: job.scale, result_url: job.result_url ?? null });
+}
+
+async function contact(request, env) {
+  if (!env.DB) return json(errorBody("db_missing", "No database bound."), 500);
+  const body = await readJson(request);
+  const email = String(body?.email ?? "").trim();
+  const message = String(body?.message ?? "").trim();
+  if (!email.includes("@") || email.length > 200 || !message || message.length > 5000) {
+    return json(errorBody("invalid_input", "An email and a message (max 5000 characters) are required."), 400);
+  }
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const hourAgo = new Date(Date.now() - 3600 * 1000).toISOString();
+  const recent = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ? AND created_at > ?"
+  ).bind(ip, hourAgo).first();
+  if (recent && recent.n >= 5) return json(errorBody("rate_limited", "Too many messages from this address this hour. Please try again later."), 429);
+  await env.DB.prepare(
+    "INSERT INTO shipsite_contact_messages (id, email, message, ip, created_at) VALUES (?, ?, ?, ?, ?)"
+  ).bind(crypto.randomUUID(), email, message, ip, new Date().toISOString()).run();
+  return json({ stored: true, message: "Your message was stored. We reply by email." });
+}
+
+// ---- Dispatch ---------------------------------------------------------------
+
+export async function handleApi(request, env, url) {
+  const path = url.pathname.replace(/\/+$/, "") || "/api";
+  try {
+    if (request.method === "GET" && path === "/api/auth/config") return cors(await authConfig(env));
+    if (path === "/api/auth/google/start" && (request.method === "GET" || request.method === "POST")) return cors(await authStart(request, env, url));
+    if (path === "/api/auth/google/callback" && request.method === "GET") return cors(await authCallback(request, env, url));
+    if (request.method === "GET" && path === "/api/auth/me") return cors(await authMe(request, env));
+    if (request.method === "POST" && path === "/api/auth/logout") return cors(await authLogout(request, env));
+    if (request.method === "GET" && path === "/api/pay/plan") return cors(await payPlan(env));
+    if (request.method === "GET" && path === "/api/pay/checkout") return cors(await payCheckout(request, env, url));
+    if (request.method === "GET" && path === "/api/pay/return") return cors(await payReturn(request, env, url));
+    if (request.method === "POST" && path === "/api/pay/webhook") return cors(await payWebhook(request, env));
+    if (request.method === "GET" && path === "/api/pay/portal") return cors(await payPortal(request, env));
+    if (request.method === "POST" && path === "/api/upscale/cloud") return cors(await upscaleCloud(request, env));
+    const jobMatch = path.match(/^\/api\/upscale\/jobs\/([^/]+)$/);
+    if (request.method === "GET" && jobMatch) return cors(await upscaleJob(request, env, url, decodeURIComponent(jobMatch[1])));
+    if (request.method === "POST" && path === "/api/_site/contact") return cors(await contact(request, env));
+    if (request.method === "GET" && path === "/api/pay/status") {
+      const keys = payKeys(env);
+      return json({
+        keysBound: !!(keys.merchantId && keys.privateKey),
+        mode: keys.mode,
+        project: env.SHIPSITE_PROJECT_ID ?? "",
+        products: Object.values(TIER_PRODUCTS),
+      });
+    }
+    return json(errorBody("not_found", "No such API route."), 404);
+  } catch (err) {
+    console.error(`api_error: ${path}: ${err?.message ?? err}`);
+    return json(errorBody("internal_error", "The server hit an unexpected error."), 500);
+  }
+}

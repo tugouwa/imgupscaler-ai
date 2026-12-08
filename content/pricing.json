@@ -5,20 +5,9 @@
   "heroText": "Plans exist only for cloud upscaling: bigger scales, batches and face enhancement that a phone or laptop cannot do well. The free tool needs no plan, no sign-up and no payment — the plans below only add to what it can do.",
   "ctas": [
     {
-      "label": "Buy Pro — $9.90 a month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 50 credits — $9",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-50",
-      "provider": "stripe"
+      "label": "Compare the plans",
+      "href": "#plans",
+      "primary": true
     },
     {
       "label": "Open the free tool",
@@ -139,7 +128,7 @@
     },
     {
       "question": "How are prices shown at checkout?",
-      "answer": "In USD. Sales tax or VAT may be added at checkout where it applies. Cards are accepted through Stripe, and the refund terms are set out in the [terms page](/terms/) shown before payment."
+      "answer": "In USD. Sales tax or VAT may be added at checkout where it applies. Payments are processed in USD through a hosted checkout, and the refund terms are set out in the [terms page](/terms/) shown before payment."
     }
   ],
   "schema": {

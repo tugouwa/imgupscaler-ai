@@ -1,3 +1,5 @@
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -112,6 +114,16 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    // API routes are never slash-redirected (contract: a POST keeps its path).
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env, url);
+      const previewApi = env.SHIPSITE_ENVIRONMENT === "preview";
+      const apiHeaders = new Headers(apiResponse.headers);
+      if (previewApi) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
@@ -127,6 +139,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
