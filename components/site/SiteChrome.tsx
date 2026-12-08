@@ -43,7 +43,7 @@ export function SiteHeader({ config: configProp, currentPath }: { config?: SiteC
   const links = config.nav ?? [];
   return (
     <header className="site-header">
-      <div className="container site-header-row">
+      <div className="shell site-header-row">
         <Link href="/" className="brand" aria-label="Image Upscaler home">
           {config.brandLogo ? (
             <img src={config.brandLogo} alt="" className="brand-logo" width={28} height={28} />
@@ -77,7 +77,7 @@ export function SiteFooter({ config: configProp }: { config?: SiteConfig }) {
   const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
-      <div className="container site-footer-grid">
+      <div className="shell site-footer-grid">
         <div className="site-footer-brand">
           <div className="brand">
             <BrandMark size={24} />
@@ -98,7 +98,7 @@ export function SiteFooter({ config: configProp }: { config?: SiteConfig }) {
           </nav>
         ))}
       </div>
-      <div className="container footer-smallprint">
+      <div className="shell footer-smallprint">
         <p>© {new Date().getFullYear()} {config.brandName}. Free 2x/4x upscaling in your browser; cloud plans add 8x, batches and face enhancement.</p>
       </div>
     </footer>

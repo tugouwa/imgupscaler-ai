@@ -18,7 +18,7 @@ export default function HomePage(props: { content: PageContent; config: SiteConf
       <SiteHeader config={config} />
       <main id="main">
         {/* First screen */}
-        <div className="container hero-row">
+        <div className="shell hero-row">
           <div className="hero-copy">
             <h1>{String(home.h1)}</h1>
             <p className="lede"><RichInline text={String(home.heroText)} /></p>
@@ -34,7 +34,7 @@ export default function HomePage(props: { content: PageContent; config: SiteConf
           if (id === "how-it-works") {
             const steps = (section.steps ?? []) as Array<{ title: string; body: string }>;
             return (
-              <section key={id} className="container section">
+              <section key={id} className="shell section">
                 <h2>{String(section.title)}</h2>
                 <RichText text={String(section.body)} as="p" className="section-lede" />
                 <ol className="steps">
@@ -51,7 +51,7 @@ export default function HomePage(props: { content: PageContent; config: SiteConf
           if (id === "use-cases") {
             const items = (section.items ?? []) as Array<{ title: string; body: string }>;
             return (
-              <section key={id} className="container section">
+              <section key={id} className="shell section">
                 <h2>{String(section.title)}</h2>
                 <RichText text={String(section.body)} as="p" className="section-lede" />
                 <div className="split-row">
@@ -73,7 +73,7 @@ export default function HomePage(props: { content: PageContent; config: SiteConf
           }
           if (id === "faq") {
             return (
-              <section key={id} className="container section section-alt">
+              <section key={id} className="shell section section-alt">
                 <h2>{String(section.title)}</h2>
                 {section.body ? <RichText text={String(section.body)} as="p" className="section-lede" /> : null}
                 <div className="faq">
@@ -89,7 +89,7 @@ export default function HomePage(props: { content: PageContent; config: SiteConf
           }
           if (id === "get-started") {
             return (
-              <section key={id} className="container section closing-row">
+              <section key={id} className="shell section closing-row">
                 <div>
                   <h2>{String(section.title)}</h2>
                   <RichText text={String(section.body)} as="p" className="section-lede" />
