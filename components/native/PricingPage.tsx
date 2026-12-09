@@ -35,7 +35,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
 
         <section id="plans" className="plans" aria-labelledby="plans-title">
           <h2 id="plans-title" className="visually-hidden">{plans?.title ?? "Plans"}</h2>
-          {plans?.body ? <p className="plans-note">{plans.body}</p> : null}
+          {plans?.body ? <p className="plans-note"><RichInline text={plans.body} /></p> : null}
           <div className="plan-grid">
             <article className="plan-card">
               <h3>{free?.title ?? "Free"}</h3>
@@ -64,13 +64,14 @@ export default function PricingPage({ route, content, config }: PageProps) {
         </section>
 
         {table ? (
-          <Section id="comparison" title={comparison.title}>
-            {comparison.body ? <p>{comparison.body}</p> : null}
-            <time className="table-checked" dateTime={table.lastCheckedAt}>
+          <section id="comparison" className="pricing-section" aria-labelledby="comparison-title">
+            <h2 id="comparison-title">{comparison.title}</h2>
+            {comparison.body ? <p className="prose"><RichInline text={comparison.body} /></p> : null}
+            <time className="table-checked small muted" dateTime={table.lastCheckedAt}>
               Plan facts checked {table.lastCheckedAt}
             </time>
-            <div className="table-scroll">
-              <table className="compare-table">
+            <div className="table-wrap">
+              <table className="data compare-table">
                 <caption className="visually-hidden">{table.caption}</caption>
                 <thead>
                   <tr>
@@ -88,11 +89,12 @@ export default function PricingPage({ route, content, config }: PageProps) {
                 </tbody>
               </table>
             </div>
-          </Section>
+          </section>
         ) : null}
 
-        <Section id="faq" title={content.sections.find((s) => s.id === "faq")?.title ?? "Billing questions"}>
-          {faqBody ? <p>{faqBody}</p> : null}
+        <section id="faq" className="pricing-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">{content.sections.find((s) => s.id === "faq")?.title ?? "Billing questions"}</h2>
+          {faqBody ? <p className="prose"><RichInline text={faqBody} /></p> : null}
           <dl className="faq-list">
             {content.faq?.map((f) => (
               <div className="faq-item" key={f.question}>
@@ -101,7 +103,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               </div>
             ))}
           </dl>
-        </Section>
+        </section>
       </main>
       <SiteFooter config={config} />
     </div>

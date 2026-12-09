@@ -23,7 +23,7 @@ export function LegalDoc({ route, content, config }: PageProps) {
         <div className="legal-body">
           {content.sections.map((section) => (
             <Section key={section.id} id={section.id} title={section.title}>
-              {section.body ? <p>{section.body}</p> : null}
+              {section.body ? <p>{renderCopy(section.body)}</p> : null}
               {section.items?.length ? (
                 <ul className="legal-items">
                   {section.items.map((item) => (
@@ -56,4 +56,22 @@ export function CookiesPage(props: PageProps) {
 
 export function RefundPage(props: PageProps) {
   return <LegalDoc {...props} />;
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

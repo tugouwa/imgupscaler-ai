@@ -5,17 +5,9 @@
   "heroText": "The browser tool is free for everyone: 2x and 4x enlargements, 3 tasks a day, no sign-up. The paid plans are for people who upscale every week and need the bigger jobs done for them — 8x enlargements, batches of 20 or 50, face enhancement and priority processing. Every price below is what you pay today; there is no trial period and no hidden first-month rate.",
   "ctas": [
     {
-      "label": "Subscribe to Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
       "label": "Start free in the browser",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
