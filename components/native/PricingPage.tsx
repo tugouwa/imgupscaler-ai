@@ -7,6 +7,7 @@ import { Container, Section, Cards } from "@/components/Layout";
 import { Rich, RichInline } from "./Rich";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import content from "@/content/pricing.json";
+import ResultsCount from "@/components/ResultsCount";
 
 export const metadata: Metadata = {
   title: content.title,
@@ -47,6 +48,7 @@ export default function PricingPage() {
         </Section>
 
         <Section id={plans.id} title={plans.title} lead={<RichInline text={plans.body} />}>
+          <ResultsCount />
           <Cards>
             {(plans.items ?? []).map((item) => (
               <div className="plan-card" key={item.title}>

@@ -231,6 +231,9 @@ async function payCheckout(request, env, url) {
         shipsite_tier_id: planId,
       },
     });
+    // The checkout exists as of this line: the Worker records it itself
+    // (owner-accounts.md "Events" — checkout_* is never a page-reported event).
+    await writeWorkerEvent(env, "checkout_started", "/pricing/", { plan: planId, mode: keys.mode });
     return json({ checkout_url: result.checkoutUrl ?? result.checkout_url, plan: planId, mode: keys.mode });
   } catch (err) {
     console.warn(`checkout_failed: ${err?.message ?? err}`);
@@ -267,8 +270,10 @@ async function payWebhook(request, env) {
     await env.DB.prepare(
       "INSERT INTO orders (id, tier_id, amount_usd, status, created_at) VALUES (?, ?, ?, 'paid', ?) ON CONFLICT(id) DO UPDATE SET status='paid'"
     ).bind(String(orderId), String(tier), amount, new Date().toISOString()).run();
+    await writeWorkerEvent(env, "purchase", "/pricing/", { tier: String(tier), amount_usd: amount });
   } else if (type.includes("refund")) {
     await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ?").bind(String(orderId)).run();
+    await writeWorkerEvent(env, "refund", "/pricing/", { tier: String(tier), amount_usd: amount });
   }
   return json({ received: true });
 }
@@ -344,6 +349,149 @@ async function contact(request, env) {
   return json({ stored: true, message: "Your message was stored. We reply by email." });
 }
 
+// ---- Site events (owner-accounts.md "Events") -------------------------------
+
+// Safety net so a fresh database (a new local dev state, a new environment)
+// answers instead of 500ing before its first migration is applied. migrations/
+// stay the record: this creates exactly the shape 0001+0002 leave behind, and
+// on a migrated database it is a no-op. Once per isolate.
+let eventsSchemaReady = false;
+async function ensureEventsSchema(env) {
+  if (eventsSchemaReady) return;
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS shipsite_events (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      path TEXT,
+      props TEXT,
+      occurred_at TEXT NOT NULL,
+      sid TEXT
+    )`
+  ).run();
+  await env.DB.prepare(
+    "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)"
+  ).run();
+  eventsSchemaReady = true;
+}
+
+// The Worker's own writes for the events a page may never report itself:
+// checkout_started (a checkout session the Worker created), purchase and
+// refund (what the payment webhook confirms). Same table, same shape as
+// siteEvent below; a failure here logs and never breaks the checkout itself.
+async function writeWorkerEvent(env, name, path, props) {
+  try {
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(`evt_${hex}`, name, path, JSON.stringify(props ?? {}), new Date().toISOString(), "").run();
+  } catch (err) {
+    // Same safety net as siteEvent: a fresh database gets its table and the
+    // event is written; anything else is logged and never breaks the checkout.
+    if (/no such table/i.test(String(err?.message ?? err))) {
+      try {
+        await ensureEventsSchema(env);
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+        ).bind(`evt_${hex}`, name, path, JSON.stringify(props ?? {}), new Date().toISOString(), "").run();
+        return;
+      } catch (retryErr) {
+        err = retryErr;
+      }
+    }
+    console.warn(`worker_event_failed: ${name}: ${err?.message ?? err}`);
+  }
+}
+
+// The browser sends task_start, task_complete, export, page_view and the rest
+// here; checkout_started, checkout_completed, purchase and refund are written
+// only by the Worker itself (checkout route / payment webhook), never accepted
+// from a page: a payment the page reported is no payment.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const WORKER_ONLY_EVENTS = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
+const EVENT_PROP_KEY = /^[a-z][a-z0-9_]{0,39}$/;
+
+// Rate-limit per visitor in this isolate: QA's x-shipsite-qa-visit header when
+// present, the visitor's address otherwise.
+const eventHits = new Map();
+function eventRateLimited(key, limit, windowMs) {
+  const now = Date.now();
+  const hits = (eventHits.get(key) || []).filter((t) => now - t < windowMs);
+  const limited = hits.length >= limit;
+  if (!limited) { hits.push(now); eventHits.set(key, hits); }
+  else eventHits.set(key, hits);
+  return limited;
+}
+
+async function siteEvent(request, env) {
+  if (!env.DB) return json(errorBody("db_missing", "No database bound."), 500);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name)) return json(errorBody("invalid_input", "Bad event name."), 400);
+  if (WORKER_ONLY_EVENTS.has(name)) {
+    return json(errorBody("invalid_input", `${name} is written by the site's Worker, never accepted from a page.`), 400);
+  }
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const visitor = request.headers.get("x-shipsite-qa-visit") || ip;
+  if (eventRateLimited(`${name}:${visitor}`, 300, 10 * 60 * 1000)) {
+    return json(errorBody("rate_limited", "Too many events from this visitor; try again later."), 429);
+  }
+  // props: a JSON object of a few short scalar values (a format, a plan id, a
+  // duration) — never what the visitor typed or uploaded, never an email.
+  const rawProps = body?.props;
+  const props = {};
+  if (rawProps && typeof rawProps === "object" && !Array.isArray(rawProps)) {
+    for (const [key, value] of Object.entries(rawProps).slice(0, 12)) {
+      if (!EVENT_PROP_KEY.test(key)) continue;
+      if (["string", "number", "boolean"].includes(typeof value) && String(value).length <= 200) props[key] = value;
+    }
+  }
+  // This site measures "aggregate" (runtimePrivacy.analytics): the page sends
+  // no sid and every event is an anonymous count, so sid is stored empty.
+  const sid = "";
+  let path = typeof body?.path === "string" ? body.path : "/";
+  if (!path.startsWith("/") || path.length > 300) path = "/";
+  const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const id = `evt_${hex}`;
+  const insert = () => env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid).run();
+  try {
+    await insert();
+  } catch (err) {
+    // A database the migration has not reached yet: create the table this
+    // route needs, then write the event (see ensureEventsSchema above).
+    if (!/no such table/i.test(String(err?.message ?? err))) throw err;
+    await ensureEventsSchema(env);
+    await insert();
+  }
+  // Housekeeping: drop rows older than 90 days on about one write in fifty.
+  if (Math.random() < 0.02) {
+    try {
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+        .bind(new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString()).run();
+    } catch (err) { console.warn(`events_cleanup_failed: ${err?.message ?? err}`); }
+  }
+  return json({ stored: true });
+}
+
+// The trust line on /pricing/ reads the real number of results the site's own
+// tool recorded in the last 7 days, counted from the task_complete events in
+// D1. It counts, it never invents: on any failure it reports 0 rather than a
+// guess, and never a 500 the page has to hide.
+async function siteStats(env) {
+  if (!env.DB) return json({ results7d: 0 });
+  try {
+    const since = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?"
+    ).bind(since).first();
+    return json({ results7d: row ? Number(row.n) : 0 });
+  } catch (err) {
+    console.warn(`site_stats_failed: ${err?.message ?? err}`);
+    return json({ results7d: 0 });
+  }
+}
+
 // ---- Dispatch ---------------------------------------------------------------
 
 export async function handleApi(request, env, url) {
@@ -363,6 +511,8 @@ export async function handleApi(request, env, url) {
     const jobMatch = path.match(/^\/api\/upscale\/jobs\/([^/]+)$/);
     if (request.method === "GET" && jobMatch) return cors(await upscaleJob(request, env, url, decodeURIComponent(jobMatch[1])));
     if (request.method === "POST" && path === "/api/_site/contact") return cors(await contact(request, env));
+    if (request.method === "POST" && path === "/api/_site/events") return cors(await siteEvent(request, env));
+    if (request.method === "GET" && path === "/api/_site/stats") return cors(await siteStats(env));
     if (request.method === "GET" && path === "/api/pay/status") {
       const keys = payKeys(env);
       return json({
