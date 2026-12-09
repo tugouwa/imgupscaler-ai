@@ -429,6 +429,24 @@ async function siteEvent(request, env) {
   return json({ stored: true });
 }
 
+// The trust line on /pricing/ reads the real number of results the site's own
+// tool recorded in the last 7 days, counted from the task_complete events in
+// D1. It counts, it never invents: on any failure it reports 0 rather than a
+// guess, and never a 500 the page has to hide.
+async function siteStats(env) {
+  if (!env.DB) return json({ results7d: 0 });
+  try {
+    const since = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?"
+    ).bind(since).first();
+    return json({ results7d: row ? Number(row.n) : 0 });
+  } catch (err) {
+    console.warn(`site_stats_failed: ${err?.message ?? err}`);
+    return json({ results7d: 0 });
+  }
+}
+
 // ---- Dispatch ---------------------------------------------------------------
 
 export async function handleApi(request, env, url) {
@@ -449,6 +467,7 @@ export async function handleApi(request, env, url) {
     if (request.method === "GET" && jobMatch) return cors(await upscaleJob(request, env, url, decodeURIComponent(jobMatch[1])));
     if (request.method === "POST" && path === "/api/_site/contact") return cors(await contact(request, env));
     if (request.method === "POST" && path === "/api/_site/events") return cors(await siteEvent(request, env));
+    if (request.method === "GET" && path === "/api/_site/stats") return cors(await siteStats(env));
     if (request.method === "GET" && path === "/api/pay/status") {
       const keys = payKeys(env);
       return json({

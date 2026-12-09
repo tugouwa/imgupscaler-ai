@@ -482,6 +482,8 @@
   .plan-card[data-featured="true"] { background: var(--surface-deep); color: var(--text-invert); }
   .plan-card h3 { margin-bottom: 8px; }
   .plan-card .smallprint { margin-top: 6px; }
+  .results-count { font-size: 0.9rem; color: var(--text-muted); max-width: 70ch; margin-bottom: var(--space-group); }
+  .results-count:empty { display: none; }
   .table-wrap { overflow-x: auto; border-radius: var(--radius-card); background: var(--surface); padding: 16px; }
   .cmp-table th:first-child, .cmp-table td:first-child { padding-left: 16px; }
   .cmp-table th:last-child, .cmp-table td:last-child { padding-right: 16px; }
