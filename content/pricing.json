@@ -62,7 +62,8 @@
             "cells": [
               "Monthly price",
               "$0",
-              "$9.90"
+              "$9.90",
+              "$19.90"
             ],
             "status": "working",
             "recordKey": "price-row",
@@ -72,7 +73,8 @@
             "cells": [
               "Yearly price",
               "—",
-              "$99/year"
+              "$99/year",
+              "$199/year"
             ],
             "status": "working",
             "recordKey": "price-yearly",
@@ -82,6 +84,7 @@
             "cells": [
               "On-device 2x/4x tasks",
               "3 a day",
+              "10 a day",
               "10 a day"
             ],
             "status": "working",
@@ -92,7 +95,8 @@
             "cells": [
               "Cloud tasks a month",
               "none",
-              "200"
+              "200",
+              "500"
             ],
             "status": "working",
             "recordKey": "cloud-quota",
@@ -102,6 +106,7 @@
             "cells": [
               "Maximum enlargement",
               "4x",
+              "8x",
               "8x"
             ],
             "status": "working",
@@ -112,7 +117,8 @@
             "cells": [
               "Batch size",
               "1 image",
-              "20 images"
+              "20 images",
+              "50 images"
             ],
             "status": "working",
             "recordKey": "batch-size",
@@ -122,6 +128,7 @@
             "cells": [
               "Face enhancement",
               "—",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -132,7 +139,8 @@
             "cells": [
               "Queue",
               "standard",
-              "priority"
+              "priority",
+              "highest priority"
             ],
             "status": "working",
             "recordKey": "queue",
@@ -141,6 +149,7 @@
           {
             "cells": [
               "Watermark",
+              "none",
               "none",
               "none"
             ],
@@ -152,6 +161,7 @@
             "cells": [
               "Sign-up",
               "not needed",
+              "with purchase",
               "with purchase"
             ],
             "status": "working",

@@ -42,6 +42,19 @@ const primary = {
   download: "Download PNG",
   downloadCaption: "Full resolution, PNG, no watermark",
   startOver: "Enlarge another image",
+  // BrowserUpscaler states (carried tool)
+  dropTitle: "Drop a photo here, or choose one",
+  dropHint: "JPG, PNG or WebP — the file never leaves your browser",
+  chooseFile: "Choose file",
+  replaceFile: "Choose a different image",
+  startNotReady: "Choose an image to start",
+  working: "Enlarging…",
+  resultTitle: "Enlarged",
+  reset: "Start over",
+  errorInvalid: "That file isn't an image we can read. Use a JPG, PNG or WebP.",
+  errorRuntime: "Something went wrong while enlarging. Try a different image.",
+  dragOver: "Drop to load it",
+  nothingBehind: "Your photo is enlarged on your own device — nothing is uploaded.",
   beforeAfterHint: "Drag the handle to compare the original with the enlargement.",
 
   // Tool: errors

@@ -22,6 +22,7 @@
     }
   ],
   "schema": {
+    "dateModified": "2026-12-09",
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy"

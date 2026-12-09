@@ -56,9 +56,10 @@ export default function ContactForm() {
       <label>
         What is it about?
         <select name="kind" defaultValue="billing">
-          <option value="billing">Billing or credits</option>
-          <option value="result">A result or a bug</option>
-          <option value="other">Something else</option>
+          <option value="result">A result that looks wrong</option>
+          <option value="billing">A plan, charge or billing question</option>
+          <option value="feature">A feature request or missing option</option>
+          <option value="privacy">A privacy or deletion request</option>
         </select>
       </label>
       <label>
