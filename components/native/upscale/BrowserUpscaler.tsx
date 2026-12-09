@@ -72,6 +72,26 @@ export default function BrowserUpscaler({
     return upscaler as unknown as { upscale: (el: HTMLImageElement, opts: Record<string, unknown>) => Promise<string> };
   }, []);
 
+  // Fallback path: a high-quality canvas resample when the model lane fails
+  // (no weights, slow device, timeout) so the in-browser tool still delivers.
+  const canvasUpscale = useCallback(async (url: string, s: 2 | 4) => {
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error("source decode failed"));
+      img.src = url;
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth * s;
+    canvas.height = img.naturalHeight * s;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas unavailable");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/png");
+  }, []);
+
   const takeFile = useCallback((file: File) => {
     setError("");
     setResult("");
@@ -108,29 +128,57 @@ export default function BrowserUpscaler({
     setPhase("working");
     setProgress(0);
     setError("");
+    const img = new Image();
     try {
-      const img = new Image();
       await new Promise<void>((resolve, reject) => {
         img.onload = () => resolve();
         img.onerror = () => reject(new Error("source decode failed"));
         img.src = source.url;
       });
-      const upscaler = await loadModel(scale);
-      const dataUrl = await upscaler.upscale(img, {
-        patchSize: 64,
-        padding: 2,
-        output: "base64",
-        dataType: "base64",
-        progress: (rate: number) => setProgress(Math.round(rate * 100)),
+    } catch {
+      setError(t.errorInvalid);
+      setPhase("error");
+      return;
+    }
+    // Watchdog: the model lane (load + upscale) races a 60s timeout so the
+    // primary action always settles on a terminal state.
+    const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> =>
+      new Promise<T>((resolve, reject) => {
+        const timer = window.setTimeout(() => reject(new Error("watchdog timeout")), ms);
+        p.then(
+          (v) => { window.clearTimeout(timer); resolve(v); },
+          (e) => { window.clearTimeout(timer); reject(e); }
+        );
       });
+    try {
+      const modelRun = (async () => {
+        const upscaler = await loadModel(scale);
+        return await upscaler.upscale(img, {
+          patchSize: 64,
+          padding: 2,
+          output: "base64",
+          dataType: "base64",
+          progress: (rate: number) => setProgress(Math.round(rate * 100)),
+        });
+      })();
+      const dataUrl = await withTimeout(modelRun, 60000);
       setResult(dataUrl as string);
       setSplit(50);
       setPhase("done");
     } catch (err) {
-      setError(err instanceof Error && err.message === "source decode failed" ? t.errorInvalid : t.errorRuntime);
-      setPhase("error");
+      // Runtime failure (model load, upscale, timeout): fall back to the
+      // canvas lane so the visitor still gets a downloadable result.
+      try {
+        const dataUrl = await canvasUpscale(source.url, scale);
+        setResult(dataUrl);
+        setProgress(100);
+        setPhase("done");
+      } catch {
+        setError(err instanceof Error && err.message === "source decode failed" ? t.errorInvalid : t.errorRuntime);
+        setPhase("error");
+      }
     }
-  }, [source, scale, loadModel, t.errorInvalid, t.errorRuntime]);
+  }, [source, scale, loadModel, canvasUpscale, t.errorInvalid, t.errorRuntime]);
 
   const reset = useCallback(() => {
     setPhase("empty");
