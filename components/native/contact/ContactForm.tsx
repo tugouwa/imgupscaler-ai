@@ -45,26 +45,26 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
-      <label>
-        Your name
-        <input type="text" name="name" autoComplete="name" />
+      <label className="field">
+        <span className="field-label">Your name</span>
+        <input className="input" type="text" name="name" autoComplete="name" />
       </label>
-      <label>
-        Email (for the reply)
-        <input type="email" name="email" required autoComplete="email" />
+      <label className="field">
+        <span className="field-label">Email (for the reply)</span>
+        <input className="input" type="email" name="email" required autoComplete="email" />
       </label>
-      <label>
-        What is it about?
-        <select name="kind" defaultValue="billing">
+      <label className="field">
+        <span className="field-label">What is it about?</span>
+        <select className="select" name="kind" defaultValue="billing">
           <option value="result">A result that looks wrong</option>
           <option value="billing">A plan, charge or billing question</option>
           <option value="feature">A feature request or missing option</option>
           <option value="privacy">A privacy or deletion request</option>
         </select>
       </label>
-      <label>
-        Message
-        <textarea name="message" rows={6} required />
+      <label className="field">
+        <span className="field-label">Message</span>
+        <textarea className="textarea" name="message" rows={6} required />
       </label>
       <button type="submit" className="btn btn-primary" disabled={busy} aria-busy={busy}>
         {busy ? "Sending…" : "Send message"}

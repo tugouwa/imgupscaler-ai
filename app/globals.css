@@ -208,7 +208,7 @@ table.data tbody tr:hover { background: var(--secondary-soft); }
 
 /* ---- Forms ---- */
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-weight: 600; font-size: var(--type-small); color: var(--text); }
+.field label, .field-label { font-weight: 600; font-size: var(--type-small); color: var(--text); }
 .input, .select, .textarea {
   width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 14px;
   background: var(--surface-alt); color: var(--text); border: 1px solid var(--secondary-line);

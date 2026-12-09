@@ -99,7 +99,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
             {content.faq?.map((f) => (
               <div className="faq-item" key={f.question}>
                 <dt>{f.question}</dt>
-                <dd>{f.answer}</dd>
+                <dd><RichInline text={f.answer} /></dd>
               </div>
             ))}
           </dl>
