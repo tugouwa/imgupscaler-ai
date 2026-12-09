@@ -351,6 +351,29 @@ async function contact(request, env) {
 
 // ---- Site events (owner-accounts.md "Events") -------------------------------
 
+// Safety net so a fresh database (a new local dev state, a new environment)
+// answers instead of 500ing before its first migration is applied. migrations/
+// stay the record: this creates exactly the shape 0001+0002 leave behind, and
+// on a migrated database it is a no-op. Once per isolate.
+let eventsSchemaReady = false;
+async function ensureEventsSchema(env) {
+  if (eventsSchemaReady) return;
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS shipsite_events (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      path TEXT,
+      props TEXT,
+      occurred_at TEXT NOT NULL,
+      sid TEXT
+    )`
+  ).run();
+  await env.DB.prepare(
+    "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)"
+  ).run();
+  eventsSchemaReady = true;
+}
+
 // The Worker's own writes for the events a page may never report itself:
 // checkout_started (a checkout session the Worker created), purchase and
 // refund (what the payment webhook confirms). Same table, same shape as
@@ -362,6 +385,19 @@ async function writeWorkerEvent(env, name, path, props) {
       "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
     ).bind(`evt_${hex}`, name, path, JSON.stringify(props ?? {}), new Date().toISOString(), "").run();
   } catch (err) {
+    // Same safety net as siteEvent: a fresh database gets its table and the
+    // event is written; anything else is logged and never breaks the checkout.
+    if (/no such table/i.test(String(err?.message ?? err))) {
+      try {
+        await ensureEventsSchema(env);
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+        ).bind(`evt_${hex}`, name, path, JSON.stringify(props ?? {}), new Date().toISOString(), "").run();
+        return;
+      } catch (retryErr) {
+        err = retryErr;
+      }
+    }
     console.warn(`worker_event_failed: ${name}: ${err?.message ?? err}`);
   }
 }
@@ -416,9 +452,18 @@ async function siteEvent(request, env) {
   if (!path.startsWith("/") || path.length > 300) path = "/";
   const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
   const id = `evt_${hex}`;
-  await env.DB.prepare(
+  const insert = () => env.DB.prepare(
     "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
   ).bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid).run();
+  try {
+    await insert();
+  } catch (err) {
+    // A database the migration has not reached yet: create the table this
+    // route needs, then write the event (see ensureEventsSchema above).
+    if (!/no such table/i.test(String(err?.message ?? err))) throw err;
+    await ensureEventsSchema(env);
+    await insert();
+  }
   // Housekeeping: drop rows older than 90 days on about one write in fifty.
   if (Math.random() < 0.02) {
     try {
