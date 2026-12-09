@@ -5,6 +5,7 @@
 // weights (~0.9 MB per scale) load from this site's own origin on first use.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
+import { taskStart, taskComplete, taskError, trackExport } from "@/lib/track";
 
 type Phase = "empty" | "ready" | "working" | "done" | "error";
 
@@ -128,6 +129,10 @@ export default function BrowserUpscaler({
     setPhase("working");
     setProgress(0);
     setError("");
+    // Measurement fires here, at the press, not on page load (owner-accounts.md
+    // "Events"): one task_start per attempt, its id carried to the terminal
+    // state (task_complete or task_error).
+    const attemptId = taskStart({ tool: "browser-upscale", scale: String(scale), bytes: source.bytes });
     const img = new Image();
     try {
       await new Promise<void>((resolve, reject) => {
@@ -136,6 +141,7 @@ export default function BrowserUpscaler({
         img.src = source.url;
       });
     } catch {
+      taskError(attemptId, "source_decode_failed", { tool: "browser-upscale", scale: String(scale) });
       setError(t.errorInvalid);
       setPhase("error");
       return;
@@ -165,6 +171,7 @@ export default function BrowserUpscaler({
       setResult(dataUrl as string);
       setSplit(50);
       setPhase("done");
+      taskComplete(attemptId, { tool: "browser-upscale", scale: String(scale), lane: "model", out_w: source.w * scale, out_h: source.h * scale });
     } catch (err) {
       // Runtime failure (model load, upscale, timeout): fall back to the
       // canvas lane so the visitor still gets a downloadable result.
@@ -173,7 +180,9 @@ export default function BrowserUpscaler({
         setResult(dataUrl);
         setProgress(100);
         setPhase("done");
+        taskComplete(attemptId, { tool: "browser-upscale", scale: String(scale), lane: "canvas", out_w: source.w * scale, out_h: source.h * scale });
       } catch {
+        taskError(attemptId, err instanceof Error && err.message !== "source decode failed" ? err.message : "upscale_failed", { tool: "browser-upscale", scale: String(scale) });
         setError(err instanceof Error && err.message === "source decode failed" ? t.errorInvalid : t.errorRuntime);
         setPhase("error");
       }
@@ -311,7 +320,7 @@ export default function BrowserUpscaler({
             aria-label={`${t.before} / ${t.after}`}
           />
           <div className="result-actions">
-            <a href={result} download={outName} className="btn btn-primary" data-tool-download>
+            <a href={result} download={outName} className="btn btn-primary" data-tool-download onClick={() => trackExport({ tool: "browser-upscale", scale: String(scale), format: "png" })}>
               {t.download}
             </a>
             <button type="button" className="btn btn-secondary" onClick={reset}>
