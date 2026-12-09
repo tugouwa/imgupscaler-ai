@@ -8,36 +8,22 @@
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 
-type NavItem = { label: string; href: string };
-
 type HeaderProps = { config: SiteConfig; currentPath?: string; route?: unknown };
 type FooterProps = { config: SiteConfig };
-
-// The chrome reads the config's nav, brand and footer groups. SiteConfig
-// types the whole config; the chrome's own contract restates the shape it
-// renders as { label: string; href: string } lists.
-type ChromeConfig = SiteConfig & {
-  nav: { label: string; href: string }[];
-  brandName?: string;
-  brandLogo?: string;
-  footerGroups: { title: string; links: { label: string; href: string }[] }[];
-  footerNote?: string;
-};
 
 export function SiteHeader({ config, currentPath }: HeaderProps) {
   const pathname = usePathname();
   const here = currentPath ?? pathname ?? "/";
-  const chrome = config as ChromeConfig;
-  const nav: { label: string; href: string }[] = chrome.nav ?? [];
+  const nav: { label: string; href: string }[] = config.nav ?? [];
   return (
     <header className="site-header">
       <div className="shell header-row">
-        <a href="/" className="brand-mark" aria-label={`${chrome.brandName ?? "Image Upscaler"} — home`}>
-          {chrome.brandLogo ? (
+        <a href="/" className="brand-mark" aria-label={`${config.brandName ?? "Image Upscaler"} — home`}>
+          {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={chrome.brandLogo} alt="" width={26} height={26} />
+            <img src={config.brandLogo} alt="" width={26} height={26} className="brand-logo" />
           ) : null}
-          <span>{chrome.brandName ?? "Image Upscaler"}</span>
+          <span>{config.brandName ?? "Image Upscaler"}</span>
         </a>
         <nav className="header-nav" aria-label="Main">
           {nav.map((item) => (
@@ -57,8 +43,7 @@ export function SiteHeader({ config, currentPath }: HeaderProps) {
 }
 
 export function SiteFooter({ config }: FooterProps) {
-  const chrome = config as ChromeConfig;
-  const groups = chrome.footerGroups ?? [];
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
       <div className="shell footer-row">
@@ -75,8 +60,8 @@ export function SiteFooter({ config }: FooterProps) {
           </nav>
         ))}
         <div className="footer-smallprint">
-          {chrome.footerNote ? <p className="footer-note">{chrome.footerNote}</p> : null}
-          <p className="footer-note">© {new Date().getFullYear()} {chrome.brandName ?? "Image Upscaler"}</p>
+          {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
+          <p className="footer-note">© {new Date().getFullYear()} {config.brandName ?? "Image Upscaler"}</p>
         </div>
       </div>
     </footer>
