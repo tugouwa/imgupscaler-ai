@@ -1,0 +1,29 @@
+{
+  "title": "Cookie Policy — Image Upscaler",
+  "description": "Cookie Policy for Image Upscaler: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Image Upscaler. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever added, this page will name each one, say what it does and how long it lasts, and the site will ask for consent where the law requires it."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No advertising trackers",
+      "body": "No ad networks, no social pixels, no cross-site profiling. Your browsing on this site is not shared with advertisers. The privacy policy describes the data we collect outside cookies."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "Your browser controls cookies: you can block or delete them in its settings. Blocking the payment provider's cookies may stop checkout from completing; everything else on the site keeps working."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy"
+  }
+}

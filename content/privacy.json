@@ -1,79 +1,45 @@
 {
-  "title": "Privacy Policy — Image Upscaler",
-  "description": "What Image Upscaler does and does not collect: the free upscaler runs on your own device and uploads nothing, and cloud processing needs the image you send.",
+  "title": "Privacy Policy – Image Upscaler",
+  "description": "What Image Upscaler collects, how your photos are processed in each mode, what is stored and for how long, and how to request deletion.",
   "h1": "Privacy Policy",
-  "heroText": "This page says what Image Upscaler collects, what it never touches, and how to have something deleted. The short version: free use runs on your own device and uploads nothing, and the paid cloud service needs the image you send. The site builds no advertising profile about you.",
-  "ctas": [
-    {
-      "label": "Ask for a deletion",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "heroText": "Image Upscaler exists to upscale image online without asking who you are. This policy says what we collect, where your photos are processed, what is stored, and how to have it deleted.",
+  "ctas": [],
   "sections": [
     {
-      "id": "free-lane",
-      "title": "Free use collects nothing",
-      "body": "The free way to raise image resolution runs entirely in your browser. Your image is processed on your own device and never uploaded, so there is no copy on any server to find, keep or leak.",
-      "items": [
-        {
-          "title": "No account, no sign-in",
-          "body": "Free use needs no email address and no registration, so there is no user profile attached to a free result."
-        },
-        {
-          "title": "No usage tracking of your files",
-          "body": "The site does not receive the file, its name or its size when you use the free path; that work never leaves your device."
-        }
-      ]
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "You can use the free tool with no account. We collect only what the site needs to run: the messages you send through the contact form, the email address and plan details attached to a purchase, and standard server logs such as request time and page path. We do not build advertising profiles and we do not sell data."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-    },
-    {
-      "id": "cloud-lane",
-      "title": "Paid cloud processing",
-      "body": "When you buy a plan, the images you send are uploaded to the site's server, processed, and the result returned to you. Cloud processing is what makes larger enlargements and batch runs possible, and it cannot happen without the upload.",
+      "id": "how-your-photos-are-processed",
+      "title": "How your photos are processed",
+      "body": "A photo can be enlarged two ways, and they differ in where the work happens.",
       "items": [
         {
-          "title": "What is uploaded",
-          "body": "Only the image you choose to process, sent over an encrypted connection, plus the details checkout needs to attach the job to your purchase."
+          "title": "The free tool runs on your device",
+          "body": "The 2x and 4x upscale results you get without paying are computed in your browser. The file is never uploaded, so we never see it and cannot store it. Your image resolution goes up without losing quality on your machine, not ours."
         },
         {
-          "title": "No sale of data",
-          "body": "Images and form messages are not sold, rented or shared for advertising."
+          "title": "Paid plans process on our server",
+          "body": "Paid plans buy cloud upscaling for jobs a browser cannot finish, such as batch runs and 8x enlargements. Those files are uploaded to our server, processed, and kept only long enough to produce and deliver the result. Stronger open-source models such as Real-ESRGAN do the enlargement there."
         }
       ]
     },
     {
       "id": "payments",
       "title": "Payments",
-      "body": "Payments run through Stripe, the payment provider. Card details go to Stripe and are not seen or stored by this site; the site receives only the purchase confirmation needed to grant your plan or credits."
+      "body": "Purchases are handled by a third-party payment provider. Your card details go to that provider, not to us. We receive the plan, the amount and the billing status, nothing more."
     },
     {
-      "id": "messages",
-      "title": "Messages you send",
-      "body": "A message sent through the contact form is kept so the owner can read and answer it. Include only what is needed for your request; do not send images through the form that you would not want stored, since a form message is kept rather than processed and discarded."
-    },
-    {
-      "id": "deletion",
-      "title": "Deletion requests",
-      "body": "Ask through the [contact form](/contact/) to have a cloud image or a message you sent deleted, saying which day you used the site and what was uploaded. Deletion requests are carried out directly by the owner."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If what the site collects changes, this page is updated to say so before the new practice starts, and the date at the top of the change is the date it took effect."
+      "id": "your-choices",
+      "title": "Your choices and deletion",
+      "body": "Write through the contact form to ask what data is attached to your email address, or to have it deleted. We remove it and confirm by reply. A photo enlarged with the free tool never leaves your device, so there is nothing to delete on our side for those files."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy — Image Upscaler",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Image Upscaler"
-    }
+    "name": "Privacy Policy – Image Upscaler",
+    "url": "https://site.example/privacy/"
   }
 }

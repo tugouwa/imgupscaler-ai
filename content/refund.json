@@ -1,0 +1,30 @@
+{
+  "title": "Refund Policy – Image Upscaler",
+  "description": "How cancellation works on Image Upscaler plans, what happens to unused cloud tasks, and how to request a refund within 14 days of a charge.",
+  "h1": "Refund Policy",
+  "heroText": "Plans cancel anytime and a cancelled plan stays active until the end of the period you paid for. If a charge went wrong, ask for a refund through the contact form within 14 days of the charge.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "You can cancel at any time from your account. Cancellation stops the next charge; it does not refund the current period. Your plan, including its monthly cloud task allowance, keeps working until the end of the period you already paid for."
+    },
+    {
+      "id": "unused-tasks",
+      "title": "Unused tasks and renewals",
+      "body": "Cloud task allowances reset each month and unused tasks do not roll over to the next month or carry any cash value. A yearly plan renews once a year; if you do not want the renewal, cancel before the renewal date."
+    },
+    {
+      "id": "requesting-a-refund",
+      "title": "Requesting a refund",
+      "body": "If you were charged twice, charged after cancelling, or the service did not work as described, write through the contact form within 14 days of the charge. Include the plan, the charge date and what went wrong. We review each case and refund where the request is fair. Duplicate or mistaken charges are refunded in full."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy – Image Upscaler",
+    "url": "https://site.example/refund/"
+  }
+}

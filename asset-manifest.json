@@ -1,17 +1,22 @@
 {
   "available": [
+    "/images/darkroom-enlarger.png",
     "/images/desk-hands.png",
     "/images/hero-workbench.png",
     "/images/old-photos.png",
     "/images/product-flatlay.png",
+    "/images/scan-prints.png",
     "/images/vision-manifest.json",
-    "/images/entities/maximum-upscale.svg",
-    "/images/entities/maximum-output.svg",
+    "/images/entities/price-row.svg",
+    "/images/entities/price-yearly.svg",
+    "/images/entities/device-quota.svg",
+    "/images/entities/cloud-quota.svg",
+    "/images/entities/max-scale.svg",
     "/images/entities/batch-size.svg",
-    "/images/entities/face-enhancement.svg",
+    "/images/entities/face-enhance.svg",
     "/images/entities/queue.svg",
-    "/images/entities/credits-expire.svg",
-    "/images/entities/images-stay-on-your-device.svg"
+    "/images/entities/watermark.svg",
+    "/images/entities/signup.svg"
   ],
   "missing": []
 }
