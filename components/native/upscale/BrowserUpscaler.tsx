@@ -208,6 +208,7 @@ export default function BrowserUpscaler({
           type="button"
           className="btn btn-primary btn-run"
           data-tool-primary
+          data-jtbd-action="upscale-image"
           aria-disabled={!ready}
           onClick={() => { if (ready) void run(); else fileRef.current?.click(); }}
         >
@@ -240,7 +241,7 @@ export default function BrowserUpscaler({
       </div>
 
       {phase === "done" && result && source && (
-        <figure className="result-frame" data-tool-output>
+        <figure className="result-frame" data-tool-output data-state="success">
           <figcaption className="result-title">
             {t.resultTitle} — {source.w * scale}×{source.h * scale}px
           </figcaption>
