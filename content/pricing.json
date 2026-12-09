@@ -1,0 +1,192 @@
+{
+  "title": "Pricing — Image Upscaler",
+  "description": "Plans for Image Upscaler: free 2x/4x upscaling in your browser, cloud subscriptions from $9.90 a month, or one-time credit packs that never expire.",
+  "h1": "Image Upscaler pricing",
+  "heroText": "Plans exist only for cloud upscaling: bigger scales, batches and face enhancement that a phone or laptop cannot do well. The free tool needs no plan, no sign-up and no payment — the plans below only add to what it can do.",
+  "ctas": [
+    {
+      "label": "Compare the plans",
+      "href": "#plans",
+      "primary": true
+    },
+    {
+      "label": "Open the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Three ways to pay, side by side. Prices are in USD.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "In-browser 2x/4x upscaling with no usage cap — no watermark, no sign-up, no ads. Images never leave your device, and JPG, PNG and WebP downloads are free. There are no credits to count."
+        },
+        {
+          "title": "Monthly credits",
+          "body": "A monthly allowance that resets each cycle; cancel anytime.\n\nPro — $9.90 a month · 100 cloud images a month · [Recommended]\nPro yearly — $8.25 a month, billed $99 yearly · 100 cloud images a month · save 17% (2 months free)\nStudio — $19.90 a month · 400 cloud images a month\nStudio yearly — $16.58 a month, billed $199 yearly · 400 cloud images a month · save 17% (2 months free)\n\nOne credit upscales one image. Sign-in comes with buying, so there is nothing to set up first."
+        },
+        {
+          "title": "One-time packs",
+          "body": "Credits that never expire, bought once.\n\n50 Credits — $9 once · 50 cloud images\n150 Credits — $24 once · 150 cloud images · the cheaper image if you need more than 50\n\nSame cloud quality as Pro, for people who upscale occasionally and do not want a subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "Every limit that separates the three lanes, in one place.",
+      "table": {
+        "caption": "Free, Pro and Studio, feature by feature",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Maximum upscale",
+              "4x",
+              "8x"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Maximum output",
+              "up to device memory",
+              "4K"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Batch size",
+              "1 image",
+              "20 images"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Face enhancement",
+              "no",
+              "no"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Queue",
+              "n/a",
+              "standard"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Credits expire",
+              "no credits",
+              "end of month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Images stay on your device",
+              "yes",
+              "only on the free tool"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The four things buyers ask before checking out."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When do subscription credits reset?",
+      "answer": "Monthly, on the day you subscribed. Unused Pro or Studio credits do not carry over into the next cycle, but they stay usable until that day."
+    },
+    {
+      "question": "Do pack credits expire?",
+      "answer": "No. The 50-credit and 150-credit packs are bought once and keep their credits until you spend them, with no monthly reset and no renewal."
+    },
+    {
+      "question": "Can I cancel, and what happens to my credits?",
+      "answer": "Anytime, from your account. Your plan stays active and your credits usable until the end of the period you have paid for; nothing is charged after that. What the site itself stores is described on the [privacy page](/privacy/)."
+    },
+    {
+      "question": "How are prices shown at checkout?",
+      "answer": "In USD. Sales tax or VAT may be added at checkout where it applies. Payments are processed in USD through a hosted checkout, and the refund terms are set out in the [terms page](/terms/) shown before payment."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Image Upscaler plans",
+        "description": "Paid cloud upscaling plans for Image Upscaler: monthly credit subscriptions and one-time credit packs.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Image Upscaler"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.90",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "99.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.90",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "199.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "50 Credits",
+            "price": "9.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "150 Credits",
+            "price": "24.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+}

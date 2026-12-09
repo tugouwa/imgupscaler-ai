@@ -1,0 +1,82 @@
+name = "shipsite-site-prj-c5ba4119-8e6-imgupscaler-ai"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+WAFFO_STORE_ID = "STO_0xR3ZGJXMwWA9BD950t9ET"
+NEXT_PUBLIC_SITE_URL = "https://prj-c5ba4119-8e6-imgupscaler-ai.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_c5ba4119-8e6"
+
+[env.preview]
+name = "shipsite-site-prj-c5ba4119-8e6-imgupscaler-ai-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+WAFFO_STORE_ID = "STO_0xR3ZGJXMwWA9BD950t9ET"
+NEXT_PUBLIC_SITE_URL = "https://prj-c5ba4119-8e6-imgupscaler-ai.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_c5ba4119-8e6"
+
+[env.production]
+name = "shipsite-site-prj-c5ba4119-8e6-imgupscaler-ai"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+WAFFO_STORE_ID = "STO_0xR3ZGJXMwWA9BD950t9ET"
+NEXT_PUBLIC_SITE_URL = "https://prj-c5ba4119-8e6-imgupscaler-ai.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_c5ba4119-8e6"
+
+# The site's own D1 databases (contact form storage; sign-in and payment
+# entitlement tables later). One per environment, so QA's test rows never
+# reach visitors' data.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "imgupscaler-ai-preview"
+database_id = "e4f999aa-f364-489f-aa67-513a2c3f91cb"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "imgupscaler-ai-production"
+database_id = "fbbc7e96-7164-401d-86d0-a8aa027142ac"

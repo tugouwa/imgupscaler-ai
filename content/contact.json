@@ -1,0 +1,60 @@
+{
+  "title": "Contact — Image Upscaler",
+  "description": "Reach the owner of Image Upscaler through the message form. Say what you were upscaling and what happened, and include the details listed for your kind of request.",
+  "h1": "Contact Image Upscaler",
+  "heroText": "Image Upscaler is an independent site run by its owner, and the message form below goes straight to them. Write about a result, a charge, a privacy request or a missing feature, and include the details listed for your kind of message so it can be acted on.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Four kinds of messages arrive here most often. Pick the closest one and carry its details with it.",
+      "items": [
+        {
+          "title": "A result looks wrong",
+          "body": "If a [4x upscale](/) comes back soft, blurry or oddly coloured, say what kind of image it was, roughly how large the original file was, and what you expected instead."
+        },
+        {
+          "title": "A billing question",
+          "body": "Questions about the Pro or Studio plans, a credit pack or a charge. Include the date of the charge and the plan or pack you bought; the plans are listed on [the pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "If you used the paid cloud processing and want an image deleted, say which day you used it and what you uploaded. The [privacy policy](/privacy/) explains what the site keeps."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Old photo restoration and product photo enhancement are the jobs people bring here most. If the tool you need is missing, say what you were trying to do and with what kind of image."
+        }
+      ]
+    },
+    {
+      "id": "not-help",
+      "title": "What this site cannot help with",
+      "body": "Some requests cannot be acted on here, and it saves you a message to know before writing.",
+      "items": [
+        {
+          "title": "Copyright questions",
+          "body": "The site cannot judge whether you hold the rights to an image. Only send pictures you own or have permission to enlarge; the [terms of service](/terms/) say the same."
+        },
+        {
+          "title": "Files that are gone",
+          "body": "A file that ran on your own device never left it, so nothing about it is stored here to recover. A cloud image that has already been deleted cannot be brought back either."
+        },
+        {
+          "title": "Disputes between other parties",
+          "body": "Disagreements with another person or company over an image, or takedown demands from a third party, are outside what the owner can settle from this site."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact — Image Upscaler",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Image Upscaler"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T19:02:26.892Z",
+  "assets": {
+    "/images/desk-hands.png": {
+      "path": "/images/desk-hands.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of hands typing on a laptop showing a photo-editing grid, next to a DSLR camera, memory cards, a Pantone card, and printed photographs on a beige surface.",
+      "subjectTags": [
+        "hands",
+        "laptop",
+        "camera",
+        "photo-editing",
+        "flatlay",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T19:02:26.892Z",
+      "sourceEtag": "0ecac17fd6b4d4e214ec5defc18eb0e6"
+    },
+    "/images/hero-workbench.png": {
+      "path": "/images/hero-workbench.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A man at a desk works with photo-editing software on a desktop monitor while holding a tablet; a grid wall above displays pinned photos and notes.",
+      "subjectTags": [
+        "photographer",
+        "desk",
+        "monitor",
+        "photo-editing",
+        "workspace",
+        "dim-lighting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T19:02:26.892Z",
+      "sourceEtag": "710cbe7db5316e52627e1a91a98cf8fb"
+    },
+    "/images/old-photos.png": {
+      "path": "/images/old-photos.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A table covered with stacks of old photographs, albums, a decorative tin, and printed ephemera laid out on a red cloth, resembling a flea-market spread.",
+      "subjectTags": [
+        "old-photos",
+        "prints",
+        "album",
+        "vintage",
+        "table",
+        "fleamarket"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T19:02:26.892Z",
+      "sourceEtag": "5b6d9f081fa191cbc6c3d4c98783621d"
+    },
+    "/images/product-flatlay.png": {
+      "path": "/images/product-flatlay.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A black smartphone gimbal with cables and a smartphone arranged on a plain beige surface with large empty space around them.",
+      "subjectTags": [
+        "gimbal",
+        "smartphone",
+        "cables",
+        "product",
+        "minimal",
+        "flatlay"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T19:02:26.892Z",
+      "sourceEtag": "ee2787aa2657212ab060e4113ebb19ed"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T19:02:26.892Z"
+  }
+}
