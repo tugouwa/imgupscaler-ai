@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function RefundPage() {
+  const ctas = content.ctas ?? [];
   return (
     <div className="page">
       <SiteHeader />
@@ -18,9 +19,9 @@ export default function RefundPage() {
         <Section id="intro" level={1}>
           <h1>{content.h1}</h1>
           <p className="lede"><RichInline text={content.heroText} /></p>
-          {content.ctas?.length ? (
+          {ctas.length ? (
             <div className="closing-action">
-              {content.ctas.map((c: { label: string; href: string; primary?: boolean }) => (
+              {ctas.map((c: { label: string; href: string; primary?: boolean }) => (
                 <a key={c.label} className={c.primary ? "btn btn-primary" : "btn btn-quiet"} href={c.href}>
                   {c.label}
                 </a>

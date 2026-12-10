@@ -11,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function CookiesPage() {
+  const ctas = content.ctas ?? [];
+  const dateModified = content.schema?.dateModified;
   return (
     <div className="page">
       <SiteHeader />
@@ -18,18 +20,18 @@ export default function CookiesPage() {
         <Section id="intro" level={1}>
           <h1>{content.h1}</h1>
           <p className="lede"><RichInline text={content.heroText} /></p>
-          {content.ctas?.length ? (
+          {ctas.length ? (
             <div className="closing-action">
-              {content.ctas.map((c: { label: string; href: string; primary?: boolean }) => (
+              {ctas.map((c: { label: string; href: string; primary?: boolean }) => (
                 <a key={c.label} className={c.primary ? "btn btn-primary" : "btn btn-quiet"} href={c.href}>
                   {c.label}
                 </a>
               ))}
             </div>
           ) : null}
-          {content.schema?.dateModified ? (
+          {dateModified ? (
             <p className="smallprint">
-              Last updated <time dateTime={content.schema.dateModified}>{content.schema.dateModified}</time>.
+              Last updated <time dateTime={dateModified}>{dateModified}</time>.
             </p>
           ) : null}
         </Section>
