@@ -1,76 +1,45 @@
 {
   "title": "Terms of Service — Image Upscaler",
-  "description": "The terms for using Image Upscaler: only images you may use, how paid plans and credit packs are billed, and the limits of the service.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover the two ways the site works. The free path runs on your own device; the paid cloud service processes images you send. Using the site means accepting both sets of rules below.",
-  "ctas": [
-    {
-      "label": "See the plans",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "description": "The terms of Image Upscaler: how the free browser tool may be used, what paid plans include, what you may upload, and what the service does not promise.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover both the free tool, which runs entirely in your browser, and the paid plans that add cloud processing. Using the site means accepting them.",
+  "ctas": [],
   "sections": [
     {
       "id": "the-service",
       "title": "What the service does",
-      "body": "Image Upscaler lets you upscale image online in two ways. The free way runs in your browser and enlarges a photo 2x or 4x without losing quality, and the file stays on your device. The paid cloud service sends your image to the site's server and processes it with Real-ESRGAN, an open-source image upscaling model, for heavier jobs, portraits and batch runs.",
-      "items": [
-        {
-          "title": "The free path",
-          "body": "No sign-in, no count, no upload. The result is produced by your own device from your own file."
-        },
-        {
-          "title": "The paid cloud service",
-          "body": "Sold as monthly or yearly plans and as one-time credit packs, each with a stated number of cloud images."
-        }
-      ]
+      "body": "Image Upscaler enlarges images by 2x or 4x without losing quality. The free tool runs on your device and gives a full-resolution, watermark-free download. Paid plans add cloud processing to higher multiples and resolutions, as described on the pricing page."
+    },
+    {
+      "id": "your-images",
+      "title": "Your images",
+      "body": "You keep the rights to the images you upload. You confirm you own them or have permission to upscale them, including images scanned from a family album for old photo restoration or product photos you enhance for your shop. You give us only the narrow permission needed to process a cloud task and deliver the result; we do not use your images elsewhere."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Upload only images you own or have permission to enlarge. Do not use the service for material that is illegal, or to infringe anyone's rights, and do not try to disrupt or overload the service. The owner may suspend access from anyone who does either.",
-      "items": [
-        {
-          "title": "Your images are your responsibility",
-          "body": "The site does not review what you upload for rights. If an image belongs to someone else, getting permission is your job before you send it."
-        },
-        {
-          "title": "No resale of the service",
-          "body": "Subscribing or buying credits to resell raw processing capacity to other people, rather than to process your own work, is not permitted."
-        }
-      ]
+      "body": "Do not upload images of real people in intimate situations, material that is illegal where you live, or content whose rights you do not hold. Do not try to break the allowance system or resell access to the service."
     },
     {
-      "id": "billing",
-      "title": "Billing and credits",
-      "body": "Plans and packs are sold on [the pricing page](/pricing/), at the prices shown there at the time of purchase. Subscriptions renew for the period you chose until you cancel, and cancelling stops the next renewal. Credit packs are one-time purchases: the credits they carry never expire and are not restored after use.",
-      "items": [
-        {
-          "title": "Cancelling",
-          "body": "You keep the rest of the paid period when you cancel; the renewal simply does not happen."
-        },
-        {
-          "title": "Refunds",
-          "body": "You can ask for a refund within 14 days of any charge. For a subscription, the charge is refunded if fewer than 10 cloud images were processed in that billing period; for a one-time pack, if none of its credits have been used. Ask through the [contact form](/contact/) with the date of the charge and the plan or pack you bought."
-        }
-      ]
+      "id": "paid-plans",
+      "title": "Paid plans and allowances",
+      "body": "Plan prices, allowances and credit packs are as shown on the pricing page. Monthly allowances reset each cycle; credit packs bought once never expire. Cancelling keeps your plan to the end of the period you paid for. Refund terms are on the refund policy page."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is. Upscaling is an automated process and results vary with the input: a low-resolution source has limits no model removes. We do not promise a specific result for a specific image."
     },
     {
       "id": "liability",
-      "title": "No warranty, limited liability",
-      "body": "The service is provided as it is, without a promise that every result suits every use. The owner is not liable for losses that come from a result you relied on, from an image you had no right to use, or from the service being unavailable; the total liability for any claim is limited to what you paid the site in the twelve months before it."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "These terms may change as the service does. Material changes are announced on the site before they take effect, and using the service after a change takes effect means accepting the changed terms."
+      "title": "Liability",
+      "body": "To the extent the law allows, our liability for any claim is limited to what you paid us in the twelve months before it. Nothing here removes rights you have under law that cannot be waived."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service — Image Upscaler",
+    "name": "Terms of service",
     "publisher": {
       "@type": "Organization",
       "name": "Image Upscaler"

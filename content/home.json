@@ -1,16 +1,16 @@
 {
-  "title": "Image Upscaler — Enlarge Images 2x & 4x Free, No Watermark",
-  "description": "Free image upscaler that runs in your browser: enlarge photos 2x or 4x with no watermark, no sign-up and no upload. Paid cloud plans add 8x, batches and face enhancement.",
-  "h1": "Image Upscaler — enlarge photos 2x & 4x, free, no watermark",
-  "heroText": "Drop in a photo and this free image upscaler enlarges it 2x or 4x in your browser — nothing is uploaded.",
+  "title": "Image Upscaler — Upscale Images Free Online",
+  "description": "Upscale an image 2x or 4x free in your browser — no watermark, and your file stays on your device while the free tool works. Paid plans add a stronger cloud model for 8x and 4K.",
+  "h1": "Upscale Your Images Free, Right in Your Browser",
+  "heroText": "Drop in a small or blurry photo and get a sharper, larger one back. The free upscaler enlarges 2x or 4x entirely on your own device — the image never leaves it, the download has no watermark, and there is no sign-up. Paid plans add a stronger cloud model for 8x enlargements, 4K output and batch jobs.",
   "ctas": [
     {
-      "label": "Upscale an image now",
+      "label": "Upscale my image",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See paid plans",
+      "label": "See plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -19,145 +19,154 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps and no account in between. The enlargement is done by Real-ESRGAN, an open-source [AI image upscaling model](https://github.com/xinntao/Real-ESRGAN) that runs locally, so the wait depends on your device rather than a queue you cannot see.",
+      "body": "Upscaling runs in your browser — the file never leaves your device — and takes four steps from small original to full-size download.",
       "steps": [
         {
-          "title": "Add your image",
-          "body": "Pick a photo from your device. The whole job — reading it, enlarging it, saving it — happens there, so there is no upload to wait for."
+          "title": "Pick your image",
+          "body": "Choose the photo or artwork you want larger, from your computer or phone. It is read directly in your browser, so nothing is uploaded to any server at any point."
         },
         {
-          "title": "Pick 2x or 4x",
-          "body": "A 2x upscale doubles width and height and usually keeps small text and lines crisp. 4x quadruples them when you need print size or want to crop in later."
+          "title": "Choose 2x or 4x",
+          "body": "A 2x upscale doubles each side of the image and suits web use. 4x quadruples it — the choice for printing, posters or zoomed-in crops."
+        },
+        {
+          "title": "Give it a short wait",
+          "body": "The AI model works on your device and adds detail as it enlarges. A progress bar keeps you posted, and the tab stays usable while it runs."
         },
         {
           "title": "Download the result",
-          "body": "The enlarged image saves to your device as a JPG, PNG or WebP. No watermark, no email required, and you can run as many files as you like."
-        },
-        {
-          "title": "Or send it to the cloud",
-          "body": "For 8x enlargement, many files at once or face enhancement, the paid plans run the same job on a stronger cloud model. Prices and allowances are on the [pricing page](/pricing/)."
+          "body": "You get the full-resolution, watermark-free file in one click, with no account and no export limits attached."
         }
       ]
     },
     {
       "id": "use-cases",
-      "title": "What people use it for",
-      "body": "Different jobs stretch a picture in different ways. These are the ones this tool was built around.",
+      "title": "What people upscale here",
+      "body": "Most visitors arrive with one of five jobs, and each is a good fit for ai image upscaling: the model rebuilds detail instead of just stretching pixels.",
       "items": [
         {
-          "title": "Old photo restoration",
-          "body": "Scan an old print and the small, grainy file becomes a large, legible one. Upscaling cannot repaint detail the scan never captured, but it makes faces and writing readable again for printing or sharing."
+          "title": "Rescue old family photos",
+          "body": "Scans of printed snapshots are small, grainy and soft. A 4x pass sharpens faces and brings a small print up to a size you can share or reprint."
         },
         {
-          "title": "Anime and illustration",
-          "body": "Flat colours and clean lines upscale well, which is why a 2x pass is the usual choice as an anime image upscaler: there is little noise to magnify, so edges stay crisp."
+          "title": "Anime and illustration art",
+          "body": "Line art upscales cleanly, which is why the anime image upscaler use is so common: crisp edges, flat colours and lettering keep their shape at 2x and 4x."
         },
         {
-          "title": "Product photo enhancement",
-          "body": "Marketplaces reject or shrink low-resolution photos. A 4x upscale brings a product shot past the minimum image resolution without losing quality, so it survives cropping and zoom."
+          "title": "Product photos for your shop",
+          "body": "Marketplaces reject small or blurry listing images. Enlarge a supplier photo until it clears the platform's minimum resolution instead of reshooting it."
         },
         {
-          "title": "Prints",
-          "body": "A 640-pixel web image is unusable at poster size. At 4x it becomes 2,560 pixels wide — enough for a clean A4 print from a small source file."
+          "title": "Whole folders at once",
+          "body": "Batch upscaling — a queue of images processed one after another — is part of the paid cloud plans, made for catalogues and weekly content batches. [See the plans](/pricing/)."
         },
         {
-          "title": "Screenshots and documents",
-          "body": "Zoomed-in screenshots and photographed pages get big enough to read comfortably again, without squinting at the original."
+          "title": "Screenshots, scans and crops",
+          "body": "A zoomed-in crop or a low-resolution screenshot loses quality fast. Enlarging it 2x often makes text readable and interface details usable again."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Questions visitors ask before their first enlargement."
+      "title": "Questions about upscaling here",
+      "body": "The questions visitors ask before and after their first result."
     },
     {
       "id": "get-started",
-      "title": "Try it on your photo",
-      "body": "The tool is at the top of this page, and your first result costs nothing."
+      "title": "Start with one photo",
+      "body": "No account, no upload, no cost for the device tool."
     }
   ],
   "faq": [
     {
-      "question": "Is the free tool really free?",
-      "answer": "Yes. Upscaling at 2x and 4x is free with no account, no daily limit and no watermark. Only the cloud features sit behind the paid plans listed on the [pricing page](/pricing/). Other tools meter their free tier — ImgUpscaler gives 50 credits a month with ads ([its pricing page](https://imgupscaler.com/pricing), as of 2026-12-08) — while the enlargement here runs on your own device, so there is nothing to meter."
+      "question": "Is this image upscaler really free?",
+      "answer": "Yes. It runs on your own device, so there is no server bill to cover and no account to create. The download is full size and carries no watermark. The paid plans are for the cloud model, which enlarges further than a device can — they start at $1.99 for your first month on [Pro](/pricing/)."
     },
     {
-      "question": "Do I need to install anything?",
-      "answer": "No. The tool is a web page and the upscaling model loads with it. It works in a current desktop or mobile browser; older devices handle 4x slowly because the work is done on their hardware."
+      "question": "What happens to the photo I upload?",
+      "answer": "On the free device path, nothing leaves your computer or phone: the image is processed in your browser and stays there. Only a paid cloud task sends your file to a server, and only when you choose one. Details are in the [privacy policy](/privacy/)."
     },
     {
-      "question": "Why is my result softer than I hoped?",
-      "answer": "Upscaling predicts detail; it cannot invent what a tiny, blurry source never contained. Sharper, higher-quality sources give sharper results, and for very small or heavily compressed files it is worth trying 2x before 4x."
+      "question": "How large can the result get?",
+      "answer": "Free device upscaling goes up to 4x — a 1000-pixel-wide photo becomes 4000 pixels. Cloud tasks on paid plans enlarge up to 8x with output up to 4K resolution, which is what large prints and heavy crops need."
     },
     {
-      "question": "Can I use the results commercially?",
-      "answer": "Yes. Outputs are yours to use in listings, prints or client work. The condition is the source: only upscale images you own or have permission to use. The full terms are on the [terms page](/terms/)."
+      "question": "Can I use the upscaled images commercially?",
+      "answer": "The result is an enlarged copy of the picture you started with, so your rights to the original carry over. If you did not take or license the photo yourself, check that first. The [terms of service](/terms/) cover usage in full."
     },
     {
-      "question": "What does a paid plan add?",
-      "answer": "The paid plans run the enlargement on a stronger cloud model: 8x scaling, output up to 16K, batch upscaling for many files at once, face enhancement and a priority queue. See [the pricing page](/pricing/) for credits and prices."
+      "question": "Do you use tracking cookies or ads?",
+      "answer": "No ads interrupt the tool and no tracking cookies are set. The [cookie policy](/cookies/) lists exactly what the site stores, and you can change your mind at any time."
     },
     {
-      "question": "What happens to my files afterwards?",
-      "answer": "The free tool leaves nothing behind to delete: the picture is processed locally and stored nowhere. The [privacy policy](/privacy/) covers the technical data the site itself handles."
+      "question": "A result looks wrong — what do I do?",
+      "answer": "Write through the [contact form](/contact/) and include the image size before and after upscaling plus what you expected, so the problem can be reproduced. Refund questions are answered in the [refund policy](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "name": "Image Upscaler",
-        "url": "https://site.example/"
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "Image Upscaler",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "isAccessibleForFree": true,
-        "description": "Free in-browser image upscaler: 2x and 4x enlargement with no watermark, no sign-up and no upload.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.90",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "19.90",
-            "priceCurrency": "USD"
-          }
-        ]
+        "operatingSystem": "Any (browser)",
+        "description": "Free browser-based image upscaler. Enlarges photos 2x or 4x on the visitor's own device with no watermark and no upload; paid plans add a stronger cloud model.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the free tool really free?",
+            "name": "Is this image upscaler really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Upscaling at 2x and 4x is free with no account, no daily limit and no watermark. Only the cloud features sit behind the paid plans."
+              "text": "Yes. It runs on your own device, so there is no server bill to cover and no account to create. The download is full size and carries no watermark. The paid plans are for the cloud model, which enlarges further than a device can — they start at $1.99 for your first month."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need to install anything?",
+            "name": "What happens to the photo I upload?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tool is a web page and the upscaling model loads with it. It works in a current desktop or mobile browser."
+              "text": "On the free device path, nothing leaves your computer or phone: the image is processed in your browser and stays there. Only a paid cloud task sends your file to a server, and only when you choose one."
             }
           },
           {
             "@type": "Question",
-            "name": "What does a paid plan add?",
+            "name": "How large can the result get?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "8x scaling, output up to 16K, batch upscaling, face enhancement and a priority queue, on the paid cloud plans."
+              "text": "Free device upscaling goes up to 4x. Cloud tasks on paid plans enlarge up to 8x with output up to 4K resolution."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the upscaled images commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The result is an enlarged copy of the picture you started with, so your rights to the original carry over. If you did not take or license the photo yourself, check that first. The terms of service cover usage in full."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you use tracking cookies or ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No ads interrupt the tool and no tracking cookies are set. The cookie policy lists exactly what the site stores."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A result looks wrong — what do I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact form and include the image size before and after upscaling plus what you expected. Refund questions are answered in the refund policy."
             }
           }
         ]

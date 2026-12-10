@@ -1,0 +1,38 @@
+{
+  "title": "Refund Policy — Image Upscaler",
+  "description": "Refunds and cancellations for Image Upscaler plans and credit packs: cancel anytime, what happens to unused credits, and how to ask for a refund.",
+  "h1": "Refund policy",
+  "heroText": "You can cancel a subscription at any time, and if a charge went wrong we want to fix it. Here is exactly what happens in each case.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Cancel any time from your account or by writing to us through the contact page. Cancelling stops the next charge and keeps your plan active to the end of the period you already paid for. A monthly Pro plan is $9.90 a month; new customers pay $1.99 for their first month, then $9.90/month. If you cancel during the first month, the $1.99 you paid is not refunded unless the service failed."
+    },
+    {
+      "id": "credit-packs",
+      "title": "Credit packs",
+      "body": "Credit packs are bought once and never expire. A 100-credit pack is $13 and a 300-credit pack is $30. If you have not used any credits from a pack, write to us within 14 days of buying it and we will refund it in full."
+    },
+    {
+      "id": "failed-charges",
+      "title": "When the service failed",
+      "body": "If a charge was taken twice, a cloud task failed and consumed credits without giving you a usable result, or the site was unusable for a paid feature for days, write to us with the charge date and what happened. We refund what failed, and a full month is refunded when the paid features were unavailable throughout it."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Send one message through the contact page with the plan or pack you bought, the date and amount of the charge, and the email you paid with. We reply within 1–3 days and refunds go back to the original payment method."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Image Upscaler"
+    }
+  }
+}
