@@ -404,7 +404,8 @@
   .section { padding-block: var(--space-section); }
   .section > * + * { margin-top: var(--space-group); }
   .section-lede { color: var(--text-muted); max-width: 62ch; font-size: 1.1rem; }
-  .section-alt { background: var(--surface); border-radius: var(--radius-card); }
+  .section-alt { background: var(--surface); }
+.band { background: var(--surface); }
   .steps {
     list-style: none;
     counter-reset: step;
@@ -461,8 +462,15 @@
     font-weight: 650;
     font-family: var(--font-display);
     padding-block: 10px;
-    list-style-position: outside;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
   }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: var(--font-display); color: var(--text-muted); }
+  .faq details[open] summary::after { content: "\2212"; }
   .faq-answer { padding: 0 0 14px; color: var(--text-muted); max-width: 70ch; }
 
   .closing-row {

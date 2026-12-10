@@ -19,62 +19,34 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Upscaling runs in your browser — the file never leaves your device — and takes four steps from small original to full-size download.",
+      "body": "Choose an image, pick 2x or 4x, and press Upscale image. The page loads an open ESRGAN model into your browser and runs it tile by tile in a background worker, so the picture is never uploaded anywhere. When it finishes you get a loupe you can drag across the result to compare it with the original, the new dimensions in text, and a Download PNG button for the full-resolution, watermark-free file. Your first upscale is free, with no sign-up.",
       "steps": [
-        {
-          "title": "Pick your image",
-          "body": "Choose the photo or artwork you want larger, from your computer or phone. It is read directly in your browser, so nothing is uploaded to any server at any point."
-        },
-        {
-          "title": "Choose 2x or 4x",
-          "body": "A 2x upscale doubles each side of the image and suits web use. 4x quadruples it — the choice for printing, posters or zoomed-in crops."
-        },
-        {
-          "title": "Give it a short wait",
-          "body": "The AI model works on your device and adds detail as it enlarges. A progress bar keeps you posted, and the tab stays usable while it runs."
-        },
-        {
-          "title": "Download the result",
-          "body": "You get the full-resolution, watermark-free file in one click, with no account and no export limits attached."
-        }
+        "Pick the photo, scan, screenshot or product shot you want bigger",
+        "Choose 2x for a natural doubling or 4x for print-size enlargement",
+        "Press Upscale image and watch the progress bar fill tile by tile",
+        "Drag the loupe to compare, then download the PNG"
       ]
     },
     {
       "id": "use-cases",
       "title": "What people upscale here",
-      "body": "Most visitors arrive with one of five jobs, and each is a good fit for ai image upscaling: the model rebuilds detail instead of just stretching pixels.",
-      "items": [
-        {
-          "title": "Rescue old family photos",
-          "body": "Scans of printed snapshots are small, grainy and soft. A 4x pass sharpens faces and brings a small print up to a size you can share or reprint."
-        },
-        {
-          "title": "Anime and illustration art",
-          "body": "Line art upscales cleanly, which is why the anime image upscaler use is so common: crisp edges, flat colours and lettering keep their shape at 2x and 4x."
-        },
-        {
-          "title": "Product photos for your shop",
-          "body": "Marketplaces reject small or blurry listing images. Enlarge a supplier photo until it clears the platform's minimum resolution instead of reshooting it."
-        },
-        {
-          "title": "Whole folders at once",
-          "body": "Batch upscaling — a queue of images processed one after another — is part of the paid cloud plans, made for catalogues and weekly content batches. [See the plans](/pricing/)."
-        },
-        {
-          "title": "Screenshots, scans and crops",
-          "body": "A zoomed-in crop or a low-resolution screenshot loses quality fast. Enlarging it 2x often makes text readable and interface details usable again."
-        }
-      ]
+      "body": "Old family scans that came out of a shoebox at 600 x 800. Phone photos you want as a 4x print. Screenshots that blur the moment you zoom. Product shots and artwork that need more pixels than the camera gave. Because everything runs on your own device, even a photo you would rather not upload anywhere can go through the model."
     },
     {
       "id": "faq",
       "title": "Questions about upscaling here",
-      "body": "The questions visitors ask before and after their first result."
+      "body": "The short answers. The privacy page has the full detail on what leaves your device (nothing does).",
+      "table": null,
+      "image": null,
+      "video": null
     },
     {
       "id": "get-started",
       "title": "Start with one photo",
-      "body": "No account, no upload, no cost for the device tool."
+      "body": "Scroll back up, drop an image in the frame and press Upscale image. One free upscale, right in your browser.",
+      "table": null,
+      "image": null,
+      "video": null
     }
   ],
   "faq": [

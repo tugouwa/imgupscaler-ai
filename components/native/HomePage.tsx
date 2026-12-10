@@ -73,18 +73,20 @@ export default function HomePage(props: { content: PageContent; config: SiteConf
           }
           if (id === "faq") {
             return (
-              <section key={id} className="shell section section-alt">
-                <h2>{String(section.title)}</h2>
-                {section.body ? <RichText text={String(section.body)} as="p" className="section-lede" /> : null}
-                <div className="faq">
-                  {faq.map((item) => (
-                    <details key={item.question}>
-                      <summary>{item.question}</summary>
-                      <RichText text={item.answer} as="div" className="faq-answer" />
-                    </details>
-                  ))}
-                </div>
-              </section>
+              <div key={id} className="band">
+                <section className="shell section">
+                  <h2>{String(section.title)}</h2>
+                  {section.body ? <RichText text={String(section.body)} as="p" className="section-lede" /> : null}
+                  <div className="faq">
+                    {faq.map((item) => (
+                      <details key={item.question}>
+                        <summary>{item.question}</summary>
+                        <RichText text={item.answer} as="div" className="faq-answer" />
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              </div>
             );
           }
           if (id === "get-started") {
