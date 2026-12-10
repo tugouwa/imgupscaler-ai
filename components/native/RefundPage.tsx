@@ -1,7 +1,7 @@
 // /refund/ — the refund policy page, rendered from its approved copy.
 import type { Metadata } from "next";
 import { Section } from "@/components/Layout";
-import { RichInline } from "./Rich";
+import { RichInline } from "./Rich.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import content from "@/content/refund.json";
 
@@ -29,7 +29,9 @@ export default function RefundPage() {
           ) : null}
         </Section>
         {content.sections.map((s: { id: string; title: string; body: string }) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={<RichInline text={s.body} />}></Section>
+          <Section key={s.id} id={s.id} title={s.title} lead={<RichInline text={s.body} />}>
+            {null}
+          </Section>
         ))}
       </main>
       <SiteFooter />

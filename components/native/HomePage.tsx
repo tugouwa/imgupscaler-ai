@@ -4,8 +4,8 @@
 import Link from "next/link";
 import type { PageContent, SiteConfig } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import BrowserUpscaler from "./upscale/BrowserUpscaler";
-import { RichInline } from "./Rich";
+import BrowserUpscaler from "./upscale/BrowserUpscaler.tsx";
+import { RichInline } from "./Rich.tsx";
 
 export default function HomePage(props: { content: PageContent; config: SiteConfig }) {
   const { content, config } = props;

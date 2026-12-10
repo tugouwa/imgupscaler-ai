@@ -1,7 +1,7 @@
 // /privacy/ — the privacy policy, rendered from its approved copy.
 import type { Metadata } from "next";
 import { Section } from "@/components/Layout";
-import { Rich, RichInline } from "./Rich";
+import { Rich, RichInline } from "./Rich.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import content from "@/content/privacy.json";
 

@@ -4,7 +4,7 @@
 // "Coming soon" and nothing links into /api/pay.
 import type { Metadata } from "next";
 import { Container, Section, Cards } from "@/components/Layout";
-import { Rich, RichInline } from "./Rich";
+import { Rich, RichInline } from "./Rich.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import content from "@/content/pricing.json";
 import ResultsCount from "@/components/ResultsCount";
