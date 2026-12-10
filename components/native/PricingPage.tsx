@@ -81,6 +81,9 @@ export default function PricingPage() {
                         {r.cells.slice(1).map((c, i) => (
                           <td key={i}>{c}</td>
                         ))}
+                        {Array.from({ length: Math.max(0, t.columns.length - (r.cells.length - 1)) }).map((_, i) => (
+                          <td key={`pad-${i}`}></td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>

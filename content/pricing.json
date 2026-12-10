@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans and packs",
-      "body": "Pick a subscription for steady volume or a one-time pack for an occasional big job. Secure checkout, cancel anytime.",
+      "body": "Pick a subscription for steady volume or a one-time pack for an occasional big job. Secure checkout, cancel anytime. Pro is the entry offer: $1.99 for your first month, new customers only, then $9.90 a month.",
       "items": [
         {
           "title": "Free — $0",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro — $1.99 first month, then $9.90/month",
-          "body": "Recommended for weekly use. Regular price ~~$9.90~~ struck for the first month; new customers only, cancel anytime. 100 cloud credits a month for the stronger cloud model: 8x enlargement, output up to 4K, batch upscaling and face enhancement."
+          "body": "Recommended for weekly use. 100 cloud credits a month for the stronger cloud model: 8x enlargement, output up to 4K, batch upscaling and face enhancement. New customers only for the first-month price; cancel anytime."
         },
         {
           "title": "Pro yearly — $99 a year",
@@ -64,8 +64,7 @@
               "Cloud credits per month",
               "—",
               "100",
-              "345",
-              "—"
+              "345"
             ],
             "status": "working",
             "recordKey": "plan-credits"
@@ -75,8 +74,7 @@
               "Credits never expire",
               "—",
               "No, reset monthly",
-              "No, reset monthly",
-              "Yes, never expire"
+              "No, reset monthly"
             ],
             "status": "working",
             "recordKey": "plan-expiry"
@@ -85,7 +83,6 @@
             "cells": [
               "Largest enlargement",
               "4x on device",
-              "8x in the cloud",
               "8x in the cloud",
               "8x in the cloud"
             ],
@@ -97,8 +94,7 @@
               "Batch upscaling",
               "No",
               "Yes",
-              "Yes",
-              "No"
+              "Yes"
             ],
             "status": "working",
             "recordKey": "plan-batch"
@@ -108,8 +104,7 @@
               "Face enhancement",
               "No",
               "Yes",
-              "Yes",
-              "No"
+              "Yes"
             ],
             "status": "working",
             "recordKey": "plan-face"
