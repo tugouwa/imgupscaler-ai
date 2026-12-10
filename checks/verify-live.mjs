@@ -143,16 +143,12 @@ try {
     record(`page ${p}`, res.status() === 200 && !!h1, `${res.status()} h1="${h1.slice(0, 60)}"`);
   }
 
-  // pricing: every paid card has a checkout link to its own tier
+  // pricing: the site launches free first — no checkout anywhere, paid cards
+  // show a quiet "Coming soon" marker instead of a buy control
   await page.goto(URL_ + "/pricing/", { waitUntil: "load" });
-  const links = await page.evaluate(() =>
-    Array.from(document.querySelectorAll("a[data-shipsite-checkout]")).map((a) => ({
-      product: a.getAttribute("data-product"), href: a.getAttribute("href"),
-    }))
-  );
-  const want = ["pro", "pro-annual", "studio", "studio-annual", "pack-100", "pack-300"];
-  const missing = want.filter((t) => !links.some((l) => l.product === t && l.href === `/api/pay/checkout?plan=${t}`));
-  record("pricing-checkout-links", missing.length === 0, missing.length ? "missing " + missing.join(",") : `all ${want.length} tiers linked`);
+  const links = await page.evaluate(() => document.querySelectorAll("[data-shipsite-checkout]").length);
+  const soon = await page.evaluate(() => document.querySelectorAll(".coming-soon").length);
+  record("pricing-free-first", links === 0 && soon >= 6, `${links} checkout controls, ${soon} coming-soon markers`);
 
   // ---------- Phone: core job once more, no overflow ----------
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
