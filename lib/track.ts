@@ -1,0 +1,137 @@
+"use client";
+
+// The site's one event helper (owner-accounts.md, "Events"): every measurement
+// the site reports goes through it, at the moment the thing it names happens —
+// never on page load. Aggregate privacy ("runtimePrivacy: aggregate"): no
+// visitor id, no browser storage, so `sid` is always "".
+import { siteConfig } from "@/lib/site-config";
+
+type AnalyticsTags = {
+  ga4?: string;
+  gtm?: string;
+  plausible?: string;
+  clarity?: string;
+};
+
+type EventProps = Record<string, string | number | boolean>;
+
+declare global {
+  interface Window {
+    __shipsiteEvents?: { name: string; path: string; at: string }[];
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    plausible?: (event: string, options?: { props?: Record<string, string | number | boolean> }) => void;
+    clarity?: (action: string, ...args: unknown[]) => void;
+  }
+}
+
+// The vendor tags the page loads (from lib/site-config.json's analyticsTags,
+// written from the owner's settings; absent here until one is connected).
+export const analyticsTags: AnalyticsTags =
+  ((siteConfig as unknown as { analyticsTags?: AnalyticsTags }).analyticsTags ?? {});
+
+const isProduction = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
+
+const workerOnly = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
+const knownEvents = new Set(["page_view", "cta_click", "tool_job", "task_start", "task_complete", "task_error", "export", "checkout", "checkout_started", "checkout_completed", "purchase"]);
+
+let lastPath = "";
+let attemptSeq = 0;
+
+function currentPath(): string {
+  return window.location.pathname || "/";
+}
+
+function vendorForward(name: string, props: EventProps): void {
+  // The events go to every analytics platform the page loads (production only;
+  // preview keeps its measurement in the site's own Worker alone).
+  if (!isProduction) return;
+  try {
+    window.gtag?.("event", name, props);
+  } catch {}
+  try {
+    window.plausible?.(name, { props });
+  } catch {}
+  try {
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {}
+}
+
+function send(name: string, props: EventProps): void {
+  if (typeof window === "undefined" || workerOnly.has(name)) return;
+  const path = currentPath();
+  const at = new Date().toISOString();
+  (window.__shipsiteEvents ??= []).push({ name, path, at });
+  vendorForward(name, props);
+  if (!knownEvents.has(name)) return;
+  if (!workerOnly.has(name)) {
+    const body = JSON.stringify({ name, path, props, sid: "" });
+    const url = "/api/_site/events";
+    try {
+      if (navigator.sendBeacon?.(url, new Blob([body], { type: "application/json" }))) return;
+    } catch {}
+    void fetch(url, { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } })
+      .then((res) => res.body?.cancel())
+      .catch(() => {});
+  }
+}
+
+/** One measurement, at the moment it happens: never on page load. */
+export function track(name: string, props: EventProps = {}): void {
+  send(name, props);
+}
+
+/** A visit (one per rendered path — a client-side navigation to a new path is one too). */
+export function pageView(): void {
+  if (typeof window === "undefined") return;
+  const path = currentPath();
+  if (path === lastPath) return;
+  lastPath = path;
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  const isReload = nav?.type === "reload";
+  let referrer = "";
+  try {
+    referrer = document.referrer ? new URL(document.referrer).host : "";
+  } catch {}
+  const sameSite = Boolean(referrer) && referrer === window.location.host;
+  let utmSource = "";
+  try {
+    utmSource = new URLSearchParams(window.location.search).get("utm_source") ?? "";
+  } catch {}
+  const props: EventProps = {
+    entrance: (!referrer && !isReload) || (Boolean(referrer) && !sameSite) ? true : false,
+  };
+  if (referrer && !sameSite) props.referrer = referrer;
+  if (utmSource) props.utm_source = utmSource;
+  send("page_view", props);
+}
+
+/**
+ * A task starts (the visitor starts the job the tool exists for). attempt_seq
+ * marks a retry: the same job run again on the same visit is attempt 2, 3, ….
+ */
+export function taskStart(props: EventProps = {}): string {
+  attemptSeq += 1;
+  const attemptId = Math.random().toString(16).slice(2, 10) + "-" + attemptSeq;
+  send("task_start", { ...props, attempt_id: attemptId, attempt_seq: attemptSeq, retry: attemptSeq > 1 });
+  return attemptId;
+}
+
+/** The task's result is there (complete, or task_error with its reason). */
+export function taskComplete(attemptId: string, props: EventProps = {}): void {
+  send("task_complete", { ...props, attempt_id: attemptId });
+}
+
+export function taskError(attemptId: string, reason: string, props: EventProps = {}): void {
+  send("task_error", { ...props, attempt_id: attemptId, reason: String(reason).slice(0, 120) });
+}
+
+/** A key action (cta_click, tool_job, export): the tool calls it when it happens. */
+export function trackExport(props: EventProps = {}): void {
+  send("export", props);
+}
+
+export function ctaClick(label: string, props: EventProps = {}): void {
+  send("cta_click", { ...props, label: String(label).slice(0, 80) });
+}

@@ -64,7 +64,8 @@
               "Cloud credits per month",
               "—",
               "100",
-              "345"
+              "345",
+              "—"
             ],
             "status": "working",
             "recordKey": "plan-credits"
@@ -74,7 +75,8 @@
               "Credits never expire",
               "—",
               "No, reset monthly",
-              "No, reset monthly"
+              "No, reset monthly",
+              "Yes, never expire"
             ],
             "status": "working",
             "recordKey": "plan-expiry"
@@ -83,6 +85,7 @@
             "cells": [
               "Largest enlargement",
               "4x on device",
+              "8x in the cloud",
               "8x in the cloud",
               "8x in the cloud"
             ],
@@ -94,7 +97,8 @@
               "Batch upscaling",
               "No",
               "Yes",
-              "Yes"
+              "Yes",
+              "No"
             ],
             "status": "working",
             "recordKey": "plan-batch"
@@ -104,7 +108,8 @@
               "Face enhancement",
               "No",
               "Yes",
-              "Yes"
+              "Yes",
+              "No"
             ],
             "status": "working",
             "recordKey": "plan-face"

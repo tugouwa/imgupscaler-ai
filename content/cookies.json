@@ -1,74 +1,25 @@
 {
   "title": "Cookie Policy — Image Upscaler",
-  "description": "The cookies and browser storage Image Upscaler uses: only what the site needs to run and remember your billing choice. No advertising trackers.",
-  "h1": "Cookie policy",
-  "heroText": "This site sets no advertising or social-media cookies. The only cookies and browser storage it uses are listed here.",
+  "description": "Cookie Policy for Image Upscaler: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Image Upscaler. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What the site stores",
-      "body": "",
-      "table": {
-        "caption": "Cookies and browser storage",
-        "columns": [
-          "Name",
-          "What it does",
-          "How long it lasts"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Session cookie",
-              "Keeps you signed in after you buy a plan",
-              "Until you sign out"
-            ],
-            "status": "working",
-            "recordKey": "cookie-session",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "Billing preference",
-              "Remembers whether you last viewed monthly or yearly prices",
-              "12 months"
-            ],
-            "status": "working",
-            "recordKey": "cookie-billing-pref",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "Local settings",
-              "Remembers tool choices on your device",
-              "Until you clear your browser storage"
-            ],
-            "status": "working",
-            "recordKey": "cookie-local-settings",
-            "observedAt": "2026-12-10"
-          }
-        ],
-        "lastCheckedAt": "2026-12-10"
-      }
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-parties",
-      "title": "Third parties",
-      "body": "The payment provider sets its own cookies during checkout so that your purchase completes correctly. We do not load analytics or advertising scripts from third parties."
-    },
-    {
-      "id": "controlling-cookies",
-      "title": "Your choices",
-      "body": "You can clear cookies and site data in your browser at any time. Doing so signs you out and resets your preferences; the free tool works either way, because it runs in your browser and needs no cookie to function."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Image Upscaler"
-    }
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }

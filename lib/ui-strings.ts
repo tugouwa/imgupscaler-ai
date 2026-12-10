@@ -17,8 +17,33 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  dropTitle: "Choose a photo to enlarge",
+  dropHint: "Drop a JPG, PNG or WebP here, or pick a file from your device. Nothing leaves your browser.",
+  chooseFile: "Choose file",
+  replaceFile: "Replace file",
+  scaleLabel: "Enlarge by",
+  scale2x: "2×",
+  scale4x: "4×",
+  start: "Upscale image",
+  startNotReady: "Choose an image first",
+  working: "Enlarging…",
+  progressLabel: "Progress",
+  resultTitle: "Enlarged result",
+  before: "Before",
+  after: "After",
+  download: "Download PNG",
+  reset: "Start over",
+  errorInvalid: "That file is not an image the browser can open. Try a JPG, PNG or WebP.",
+  errorRuntime: "The enlargement could not finish — your browser ran out of memory. Try the 2× size or a smaller photo.",
+  dragOver: "Drop the image here",
+  nothingBehind: "The area behind the handle is the original photo; slide to compare.",
+  contactIntro: "Tell us what went wrong or what you need, and we reply by email.",
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Thanks — your message is stored and we will reply by email.",
+  contactFailed: "The message could not be stored. Please try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
