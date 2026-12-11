@@ -31,18 +31,12 @@ function PlanCard({ item, header, cta, recommended, t }: {
   recommended?: boolean;
   t: ReturnType<typeof uiStringsFor>;
 }) {
-  const checkout = cta?.action === "checkout" && cta.product ? cta : null;
   return (
     <article className={"ss-plan" + (recommended ? " is-recommended" : "")}>
       {recommended ? <p className="ss-plan-flag">{t.planMostPopular}</p> : null}
       <h3 className="ss-plan-name">{item.title}</h3>
       <p className="ss-plan-price">
-        <span
-          className="ss-price-big"
-          {...(checkout
-            ? { "data-shipsite-price": "", "data-product": checkout.product, "data-price": header.price }
-            : {})}
-        >
+        <span className="ss-price-big">
           ${header.price}
         </span>
         {header.period ? <span className="ss-price-period">{header.period}</span> : null}
@@ -57,13 +51,16 @@ function PlanCard({ item, header, cta, recommended, t }: {
         <RichInline text={item.body} />
       </div>
       {cta ? (
-        <a
-          className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
-          href={checkout ? `/api/pay/checkout?plan=${checkout.product}` : cta.href}
-          {...(checkout ? { "data-shipsite-checkout": "", "data-product": checkout.product } : {})}
-        >
-          {cta.label}
-        </a>
+        cta.action === "soon" ? (
+          <p className="ss-plan-cta ss-plan-soon">{cta.label}</p>
+        ) : (
+          <a
+            className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
+            href={cta.href}
+          >
+            {cta.label}
+          </a>
+        )
       ) : null}
       {header.saving ? <p className="ss-plan-saving">{header.saving}</p> : null}
     </article>
@@ -162,7 +159,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
 
   return (
     <>
-      <SiteHeader path={route.path} config={config} />
+      <SiteHeader config={config} />
       <main id="main">
         <PlansArea
           h1={content.h1}

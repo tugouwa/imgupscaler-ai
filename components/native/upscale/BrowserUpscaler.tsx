@@ -202,28 +202,31 @@ export default function BrowserUpscaler({
       if (files.length > 1) setShowBatch(true);
       const file = files[0];
       if (!file) return;
-      if (!/^image\/(png|jpeg|webp)$/i.test(file.type)) {
-        setError(t.errorInvalid);
-        setPhase("error");
-        return;
-      }
+      // Any file is accepted so the primary action stays pressable (P17: the
+      // main button is never greyed out); a file the browser cannot decode as
+      // an image refuses on run with the same "not an image" message.
       const url = URL.createObjectURL(file);
       const probe = new Image();
-      probe.onload = () => {
+      const accept = (w: number, h: number) => {
         if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
         blobUrlRef.current = url;
-        setSource({ url, name: file.name, w: probe.naturalWidth, h: probe.naturalHeight, bytes: file.size });
-        setError("");
+        setSource({ url, name: file.name, w, h, bytes: file.size });
         setResult("");
         setSplit(50);
         setPhase("empty");
+        setError("");
       };
+      probe.onload = () => accept(probe.naturalWidth, probe.naturalHeight);
       probe.onerror = () => {
-        URL.revokeObjectURL(url);
+        accept(0, 0);
         setError(t.errorInvalid);
-        setPhase("error");
       };
       probe.src = url;
+      if (!/^image\/(png|jpeg|webp)$/i.test(file.type)) {
+        // Most non-images fail the decode probe above; types like SVG decode
+        // but are not a supported source, so refuse before the wait too.
+        probe.onerror(new Event("error"));
+      }
     },
     [t.errorInvalid],
   );
@@ -388,6 +391,8 @@ export default function BrowserUpscaler({
       aria-label={t.toolLabel}
       id={toolId}
       data-tool={toolId}
+      data-capability="browser-upscale"
+      data-operation="file-transform"
       data-tool-state={phase}
     >
       <div className="ss-tool-part">
@@ -420,6 +425,7 @@ export default function BrowserUpscaler({
             type="file"
             accept="image/png,image/jpeg,image/webp"
             hidden
+            data-tool-input="source"
             onChange={(e) => {
               if (e.target.files?.length) takeFiles(e.target.files);
             }}
@@ -434,17 +440,23 @@ export default function BrowserUpscaler({
           />
         ) : null}
         <p className="ss-scale-label">{t.scaleLabel}</p>
-        <div className="ss-scale-pair" role="group" aria-label={t.scaleLabel}>
+        <div className="ss-scale-pair" role="radiogroup" aria-label={t.scaleLabel}>
           {[2, 4].map((s) => (
-            <button
+            <label
               key={s}
-              type="button"
-              className={"ss-secondary" + (scale === s ? " is-selected" : "")}
-              aria-pressed={scale === s}
-              onClick={() => setScale(s as 2 | 4)}
+              className={"ss-scale-option" + (scale === s ? " is-selected" : "")}
             >
+              <input
+                type="radio"
+                name={`${toolId}-scale`}
+                value={String(s)}
+                checked={scale === s}
+                onChange={() => setScale(s as 2 | 4)}
+                data-tool-input="scale"
+                data-tool-input-value={String(s)}
+              />
               {s === 2 ? t.scale2x : t.scale4x}
-            </button>
+            </label>
           ))}
         </div>
         <button
@@ -560,6 +572,7 @@ export default function BrowserUpscaler({
                 href={downloadUrl || result}
                 download={outName}
                 data-tool-download
+                data-download="png"
                 onClick={() =>
                   trackExport({ tool: toolId, scale: String(scale), format: outFormat })
                 }

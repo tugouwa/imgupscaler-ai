@@ -153,7 +153,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
   return (
     <>
-      <SiteHeader path={route.path} config={config} />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tool" title={content.h1} lead={t.homeLead}>
           <BrowserUpscaler strings={t} />

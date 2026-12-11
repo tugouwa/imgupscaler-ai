@@ -4,11 +4,16 @@
 // the look's parts and every word a visitor reads here (lib/ui-strings.ts).
 // Server component: it reads config and ships nothing client-side but markup.
 
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Header, Footer } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
-export function SiteHeader({ path = "/", config }: { path?: string; config: SiteConfig }) {
+export function SiteHeader({ currentPath, config }: { currentPath?: string; config: SiteConfig }) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
   const t = uiStringsFor("en");
   const brand = (
     <a

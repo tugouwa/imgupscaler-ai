@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { siteConfig } from "@/lib/site-config";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -201,6 +202,9 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  if (!siteConfig.publicSalesAllowed) {
+    return <p style={look.terms}>{offer.terms || "Coming soon"}</p>;
+  }
   return (
     <>
       <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
@@ -283,6 +287,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
   if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
+  if (!siteConfig.publicSalesAllowed) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
