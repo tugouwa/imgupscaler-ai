@@ -978,8 +978,9 @@
               "target": "@primary"
             },
             {
-              "do": "wait",
-              "ms": 2000
+              "do": "wait-for",
+              "target": "[data-download]",
+              "timeoutMs": 30000
             },
             {
               "do": "download",
@@ -1026,13 +1027,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1286,5 +1280,12 @@
       ]
     }
   ],
-  "footerNote": "Image Upscaler is an independent site run by its owner and is not affiliated with ImgUpscaler, iLoveIMG or Upscayl. Enlargement reconstructs detail by prediction; results depend on your source image."
+  "footerNote": "Image Upscaler is an independent site run by its owner and is not affiliated with ImgUpscaler, iLoveIMG or Upscayl. Enlargement reconstructs detail by prediction; results depend on your source image.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

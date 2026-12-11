@@ -437,6 +437,7 @@ export default function BrowserUpscaler({
             offer={offer}
             title={t.batchTitle}
             bullets={[t.batchBullet1, t.batchBullet2, t.batchBullet3]}
+            trust="cloud"
           />
         ) : null}
         <p className="ss-scale-label">{t.scaleLabel}</p>
@@ -491,6 +492,7 @@ export default function BrowserUpscaler({
             paidLabel={t.limitPaid}
             workaround={t.limitWorkaround}
             formatValue={fmtUpscales}
+            trust="cloud"
           />
         ) : null}
       </div>
@@ -592,6 +594,7 @@ export default function BrowserUpscaler({
               offer={offer}
               title={t.cloudTitle}
               bullets={[t.cloudBullet1, t.cloudBullet2, t.cloudBullet3]}
+              trust="cloud"
             />
           </>
         ) : null}
