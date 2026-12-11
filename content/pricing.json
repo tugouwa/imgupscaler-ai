@@ -72,7 +72,7 @@
     {
       "id": "comparison",
       "title": "What differs between the tiers",
-      "body": "Every tier shares the free on-device 2x/4x upscale. The cloud service is what you are comparing.",
+      "body": "Every tier shares the free on-device 2x/4x upscale. The cloud service is what you are comparing. For the full side-by-side, the [comparison page](/comparison/) puts the free browser tool next to the paid sites' free lanes: wait time, ads, uploads and watermarks.",
       "items": [
         {
           "title": "One line of trust",
