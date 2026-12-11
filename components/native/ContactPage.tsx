@@ -46,6 +46,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             </header>
             <ContactForm
               strings={{
+                nameLabel: t.contactNameLabel,
                 emailLabel: t.contactEmailLabel,
                 messageLabel: t.contactMessageLabel,
                 send: t.contactSend,

@@ -151,6 +151,16 @@ function Start({ section, content }: { section: PageSection; content: NativeRout
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
+  // The strategy commits to a last-updated marker: the page's own real
+  // lastModified (lib/site-config.json) renders at the foot of the page.
+  const updated = route.lastModified
+    ? new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(`${route.lastModified}T00:00:00Z`))
+    : null;
   return (
     <>
       <SiteHeader config={config} />
@@ -176,6 +186,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               );
           }
         })}
+        {updated ? <p className="ss-updated ss-container">{t.homeLastUpdated} {updated}</p> : null}
       </main>
       <SiteFooter config={config} />
     </>

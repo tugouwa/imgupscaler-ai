@@ -341,14 +341,25 @@ async function contact(request, env) {
     return json(errorBody("invalid_input", "An email and a message (max 5000 characters) are required."), 400);
   }
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  // owner-accounts.md: id "msg_" + 16 lowercase hex, path the page it was sent
+  // from, payload a JSON object with name, email, message and any other field
+  // the form has, created_at an ISO time — the shape the owner's inbox reads.
+  const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
+  const path =
+    typeof body?.path === "string" && body.path.startsWith("/") && body.path.length <= 300
+      ? body.path
+      : "/";
+  const name = String(body?.name ?? "").trim().slice(0, 200);
+  const payload = JSON.stringify({ name, email, message, ip });
   const hourAgo = new Date(Date.now() - 3600 * 1000).toISOString();
   const recent = await env.DB.prepare(
-    "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ? AND created_at > ?"
+    "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE json_extract(payload, '$.ip') = ? AND created_at > ?"
   ).bind(ip, hourAgo).first();
   if (recent && recent.n >= 5) return json(errorBody("rate_limited", "Too many messages from this address this hour. Please try again later."), 429);
   await env.DB.prepare(
-    "INSERT INTO shipsite_contact_messages (id, email, message, ip, created_at) VALUES (?, ?, ?, ?, ?)"
-  ).bind(crypto.randomUUID(), email, message, ip, new Date().toISOString()).run();
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+  ).bind(id, path, payload, new Date().toISOString()).run();
   return json({ stored: true, message: "Your message was stored. We reply by email." });
 }
 

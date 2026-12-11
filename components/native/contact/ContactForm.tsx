@@ -6,6 +6,7 @@
 import { useState, type FormEvent } from "react";
 
 export type ContactStrings = {
+  nameLabel: string;
   emailLabel: string;
   messageLabel: string;
   send: string;
@@ -30,8 +31,10 @@ export default function ContactForm({ strings }: { strings: ContactStrings }) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
+          path: window.location.pathname,
         }),
       });
       const body = (await response.json().catch(() => null)) as { stored?: boolean; message?: string } | null;
@@ -51,6 +54,10 @@ export default function ContactForm({ strings }: { strings: ContactStrings }) {
 
   return (
     <form className="ss-form" data-shipsite-contact onSubmit={onSubmit}>
+      <div className="ss-field">
+        <label htmlFor="contact-name">{strings.nameLabel}</label>
+        <input id="contact-name" name="name" type="text" autoComplete="name" maxLength={200} />
+      </div>
       <div className="ss-field">
         <label htmlFor="contact-email">{strings.emailLabel}</label>
         <input id="contact-email" name="email" type="email" autoComplete="email" required />

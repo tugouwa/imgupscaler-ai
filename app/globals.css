@@ -337,6 +337,9 @@ a:hover { color: var(--text); }
 .ss-alt-cta:hover { color: var(--text); }
 .ss-closing-note { color: var(--text-quiet); font-size: 15px; margin: 0; }
 
+/* The home's last-updated marker (route.lastModified). */
+.ss-updated { color: var(--text-quiet); font-size: 13.5px; margin: 0; }
+
 /* ── Footer ─────────────────────────────────────────────────────────── */
 .ss-footer-head {
   font-family: var(--font-display);

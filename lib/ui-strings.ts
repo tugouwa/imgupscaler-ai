@@ -14,6 +14,7 @@ const en = {
   navCta: "Upscale now",
   homeLead:
     "Drop in a small image and download a clean enlargement — processed on your device, never uploaded.",
+  homeLastUpdated: "Last updated",
   faqAsideTitle: "The privacy line is on the tool card, not in this FAQ,",
   faqAsideBody:
     "because it is the first thing a visitor decides: the free lane never sends your file anywhere.",
@@ -21,6 +22,7 @@ const en = {
   // ── Contact form ────────────────────────────────────────────────────────
   contactIntro:
     "Tell us what broke, or what you need — the form below reaches the owner's inbox.",
+  contactNameLabel: "Your name",
   contactEmailLabel: "Your email",
   contactMessageLabel: "Message",
   contactSend: "Send message",
