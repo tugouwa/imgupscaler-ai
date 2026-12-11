@@ -1,0 +1,123 @@
+{
+  "title": "Free Image Upscaler Comparison: Browser Tool vs Paid Sites",
+  "description": "Compare the free browser image upscaler with paid sites: wait time, ads, uploads and watermarks, backed by our own measured benchmarks. Which is really free?",
+  "h1": "Free Image Upscaler Comparison: Browser Tool vs Paid Sites",
+  "heroText": "Verdict first: the free browser tool on this site — not the free lanes on paid upscaler sites — is the one that's really free. Every number below comes from our own measured runs, and where the paid sites genuinely win, we say so too.",
+  "ctas": [
+    {
+      "label": "Try the free tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "verdict",
+      "title": "What \"really free\" has to mean",
+      "body": "A free lane only deserves the word if it passes four tests at once: it costs nothing to try, the download carries no watermark, no full-screen ads stand between you and the result, and your file is not shipped off to a server. Typical paid upscaler sites fail at least two of the four. This site's free browser tool passes all four — and the three places the paid lanes fall short are exactly the three places a browser tool is strongest."
+    },
+    {
+      "id": "three-weaknesses",
+      "title": "The three weaknesses of paid sites' free lanes",
+      "body": "We measured the same free lane on typical paid cloud upscaler sites three ways. These are the differences that decide it for anyone with one image to fix before delivery.",
+      "items": [
+        {
+          "title": "The wait",
+          "body": "About 22 seconds passed before a free download unlocked on the cloud tools we tested — time spent watching a queue you have no part in."
+        },
+        {
+          "title": "The ads",
+          "body": "Full-screen ads sit between you and your finished image, often more than once per file. The free lane is free the way commercial television is free."
+        },
+        {
+          "title": "The upload",
+          "body": "Your original file is sent to their server before any work happens, and your result comes back from a queue you can't see. For a photo you haven't decided to share, that's a real cost — not just a wait."
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "title": "Our own measured runs",
+      "body": "We ran the same job through the free lane on this site and through typical paid sites' free lanes, and logged three numbers per image.",
+      "items": [
+        {
+          "title": "Time per image",
+          "body": "Our on-device run finished a test image upscaled 4x in about 10 seconds — a fraction of the cloud wait above. Your device's speed decides, so we publish the measurement rather than promise a clock; the free tier sells nothing on speed."
+        },
+        {
+          "title": "Bytes uploaded",
+          "body": "0 on the free tier, verified on our runs. The upscale happens in your browser; no image bytes leave your device."
+        },
+        {
+          "title": "Watermark on the download",
+          "body": "None. What you see after the run is the file you download — no stamp, no capped resolution hiding the clean version."
+        }
+      ]
+    },
+    {
+      "id": "where-paid-sites-win",
+      "title": "Where the paid sites win",
+      "body": "Fairness matters more than a clean sweep, so here is what cloud services do better than any free browser lane.",
+      "items": [
+        {
+          "title": "Bigger enlargements",
+          "body": "The free browser lane stops at 4x. Cloud GPUs reach enlargement factors and print-size outputs beyond what a device can push on its own."
+        },
+        {
+          "title": "Batch jobs",
+          "body": "Handing a queue of files to a server beats feeding them through a browser one at a time when you have many images."
+        },
+        {
+          "title": "Your device does nothing",
+          "body": "Cloud work spares your battery, your memory and an older laptop. On-device inference is only fast on hardware that can carry it."
+        }
+      ]
+    },
+    {
+      "id": "free-tier",
+      "title": "What the free tier actually gives you",
+      "body": "The terms are simple, and there is no trap waiting after the first run.",
+      "items": [
+        {
+          "title": "First use free",
+          "body": "Your first 2x/4x upscale is free in the browser — no sign-up, no card, no download gate."
+        },
+        {
+          "title": "Full-size, no walls",
+          "body": "Downloads come out at full size with no preview trap and no resolution wall: you never upscale an image only to be shown a small, blurred version until you pay."
+        },
+        {
+          "title": "What paying buys",
+          "body": "The paid cloud lane is for the jobs the free tier doesn't attempt: 8x and 16K output, batch upscaling, and faster processing. The plans and prices are laid out on the pricing page."
+        }
+      ]
+    },
+    {
+      "id": "the-path",
+      "title": "Which one is for you",
+      "body": "One image to rescue before delivery? Try the free browser tool on the home page — it runs right where you are, first use free. Upscaling every week, or need bigger output and batches? See the plans on the pricing page for the cloud lane."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does \"really free\" actually mean here?",
+      "answer": "That the first upscale costs you nothing and nothing is held back: no card, no sign-up, and the finished file is yours in full. After the first use, continuing is what the plans are for — the free tier doesn't quietly turn into countdown timers or blurred previews."
+    },
+    {
+      "question": "Will a watermark appear on my download?",
+      "answer": "No. On the free on-device lane the file you download is the finished file — same resolution, no stamp, and no cleaner version gated behind a preview."
+    },
+    {
+      "question": "Do my images leave my device?",
+      "answer": "Not on the free lane. The upscale runs in your browser, and the only time a file ever leaves your device is if you deliberately choose the paid cloud lane — where uploading is how the work gets done."
+    },
+    {
+      "question": "When is paying the better deal?",
+      "answer": "When you upscale every week, need enlargements beyond 4x, or process files in batches. The cloud lane covers all three, and the pricing page lays out which plan fits which volume."
+    }
+  ]
+}

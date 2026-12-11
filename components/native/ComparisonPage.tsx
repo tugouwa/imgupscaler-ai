@@ -1,0 +1,68 @@
+// The comparison page (content/comparison.json): a verdict-first content page
+// that puts this site's free browser upscaler next to the paid sites' free
+// lanes. Same family as /pricing/: the shared header/footer, hero classes,
+// Section, Cards and FAQ composition carry the look — no page-local styles.
+// Every word renders from the approved copy verbatim.
+import { Cards, Section } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { RichInline } from "./Rich";
+import type { NativeRouteProps } from "./registry";
+
+export default function ComparisonPage({ content, config }: NativeRouteProps) {
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <div className="ss-hero">
+          <header className="ss-hero-head">
+            <h1>{content.h1}</h1>
+            <p className="ss-hero-lead">
+              <RichInline text={content.heroText} />
+            </p>
+            {(content.ctas ?? []).map((cta) => (
+              <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"} href={cta.href}>
+                {cta.label}
+              </a>
+            ))}
+          </header>
+        </div>
+        {content.sections.map((section) => (
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={section.body ? <RichInline text={section.body} /> : undefined}
+          >
+            {section.items?.length ? (
+              <Cards>
+                {section.items.map((item) => (
+                  <article key={item.title} className="ss-card">
+                    <h3>{item.title}</h3>
+                    <p>
+                      <RichInline text={item.body} />
+                    </p>
+                  </article>
+                ))}
+              </Cards>
+            ) : null}
+          </Section>
+        ))}
+        {content.faq?.length ? (
+          <Section id="faq" title="Questions worth answering">
+            <div className="ss-faq">
+              {content.faq.map((entry, index) => (
+                <details key={entry.question} open={index === 0}>
+                  <summary>{entry.question}</summary>
+                  <p>
+                    <RichInline text={entry.answer} />
+                  </p>
+                </details>
+              ))}
+            </div>
+          </Section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

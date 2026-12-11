@@ -212,6 +212,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/comparison/",
+      "contentKey": "comparison",
+      "role": "compare",
+      "title": "Free Image Upscaler Comparison: Browser Tool vs Paid Sites",
+      "description": "Compare the free browser image upscaler with paid sites: wait time, ads, uploads and watermarks, backed by our own measured benchmarks. Which is really free?",
+      "index": true,
+      "navLabel": "Comparison",
+      "lastModified": "2026-12-11",
+      "canonical": "/comparison/"
     }
   ],
   "nav": [
@@ -222,6 +233,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Comparison",
+      "href": "/comparison/"
     },
     {
       "label": "Contact",
@@ -1246,6 +1261,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Comparison",
+          "href": "/comparison/"
         }
       ]
     },
