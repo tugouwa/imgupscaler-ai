@@ -1,114 +1,221 @@
-// /pricing/ — the plans. A conventional pricing page: tiers side by side, one
-// comparison table, billing FAQ below. The site launches free first, so no
-// sign-in and no checkout: paid tiers show a quiet "Coming soon" marker.
-import type { Metadata } from "next";
-import { Container, Section, Cards } from "@/components/Layout";
-import { Rich, RichInline } from "./Rich.tsx";
+// The pricing page: four plan cards side by side on one desktop screen, the
+// monthly/yearly switch over the two subscription cards (both sets stay in
+// the page's HTML), the comparison table with its check date, and the
+// billing FAQ with the trust line beside it. Every price on this page is the
+// pricing contract's own number — the same figure checkout charges for that
+// plan — and each paid plan's call to action goes to that plan's checkout.
+import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import content from "@/content/pricing.json";
-import ResultsCount from "@/components/ResultsCount";
+import { RichInline } from "./Rich";
+import { DataTable } from "./DataTable";
+import PlansArea from "./pricing/PlansArea";
+import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import type { PageCta, PageSection } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: content.title,
-  description: content.description,
+type PlanItem = { title: string; body: string };
+
+type TierHeader = {
+  price: string;
+  period?: string;
+  struck?: string;
+  thenLine?: string;
+  billed?: string;
+  saving?: string;
 };
 
-type Cta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
-
-function CtaButton({ cta }: { cta: Cta }) {
-  const cls = cta.primary ? "btn btn-primary" : "btn btn-quiet";
-  return <a className={cls} href={cta.href}>{cta.label}</a>;
-}
-
-// The site launches free first: no sign-in, no checkout, nothing to buy today.
-// The paid plans and packs stay on the page as "Coming soon" — a quiet, plainly
-// non-actionable marker, never a button or link that leads to a checkout.
-function PlanCta({ title }: { title: string }) {
-  if (title.startsWith("Free — $0")) {
-    return (
-      <a className="btn btn-primary" href="/">
-        Use the free tool
-      </a>
-    );
-  }
-  return <span className="coming-soon">Coming soon — not on sale yet</span>;
-}
-
-export default function PricingPage() {
-  const [plans, comparison, billing] = content.sections;
+function PlanCard({ item, header, cta, recommended, t }: {
+  item: PlanItem;
+  header: TierHeader;
+  cta: PageCta | null;
+  recommended?: boolean;
+  t: ReturnType<typeof uiStringsFor>;
+}) {
   return (
-    <div className="page">
-      <SiteHeader />
-      <main id="main">
-        <Section id="intro" level={1}>
-          <h1>{content.h1}</h1>
-          <p className="lede"><RichInline text={content.heroText} /></p>
-          <div className="closing-action">
-            {content.ctas.map((c) => (
-              <CtaButton key={c.label} cta={c as Cta} />
-            ))}
-          </div>
-        </Section>
+    <article className={"ss-plan" + (recommended ? " is-recommended" : "")}>
+      {recommended ? <p className="ss-plan-flag">{t.planMostPopular}</p> : null}
+      <h3 className="ss-plan-name">{item.title}</h3>
+      <p className="ss-plan-price">
+        <span className="ss-price-big">
+          ${header.price}
+        </span>
+        {header.period ? <span className="ss-price-period">{header.period}</span> : null}
+      </p>
+      {header.struck ? (
+        <p className="ss-plan-then">
+          <s>${header.struck}</s> {header.thenLine}
+        </p>
+      ) : null}
+      {header.billed ? <p className="ss-plan-billed">{header.billed}</p> : null}
+      <div className="ss-plan-body">
+        <RichInline text={item.body} />
+      </div>
+      {cta ? (
+        cta.action === "soon" ? (
+          <p className="ss-plan-cta ss-plan-soon">{cta.label}</p>
+        ) : (
+          <a
+            className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
+            href={cta.href}
+          >
+            {cta.label}
+          </a>
+        )
+      ) : null}
+      {header.saving ? <p className="ss-plan-saving">{header.saving}</p> : null}
+    </article>
+  );
+}
 
-        <Section id={plans.id} title={plans.title} lead={<RichInline text={plans.body} />}>
-          <ResultsCount />
-          <Cards>
-            {(plans.items ?? []).map((item) => (
-              <div className="plan-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <Rich text={item.body} />
-                <PlanCta title={item.title} />
-              </div>
-            ))}
-          </Cards>
-        </Section>
+export default function PricingPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor("en");
+  const plans = content.sections.find((section: PageSection) => section.id === "plans");
+  const comparison = content.sections.find((section: PageSection) => section.id === "comparison");
+  const faq = content.sections.find((section: PageSection) => section.id === "faq");
+  const items = (plans?.items ?? []) as PlanItem[];
+  const ctaFor = (product?: string) =>
+    product
+      ? (content.ctas.find((cta) => cta.product === product) ?? null)
+      : (content.ctas.find((cta) => !cta.product) ?? null);
 
-        <Section id={comparison.id} title={comparison.title} lead={<RichInline text={comparison.body} />} band>
-          {(() => {
-            const t = comparison.table!;
-            return (
-              <div className="table-wrap">
-                <table className="cmp-table">
-                  <caption className="visually-hidden">{t.caption}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Feature</th>
-                      {t.columns.map((c) => (
-                        <th scope="col" key={c}>{c}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {t.rows.map((r) => (
-                      <tr key={r.cells[0]}>
-                        <th scope="row">{r.cells[0]}</th>
-                        {r.cells.slice(1).map((c, i) => (
-                          <td key={i}>{c}</td>
-                        ))}
-                        {Array.from({ length: Math.max(0, t.columns.length - (r.cells.length - 1)) }).map((_, i) => (
-                          <td key={`pad-${i}`}></td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            );
-          })()}
-        </Section>
+  const freeCard = items[0] ? (
+    <PlanCard item={items[0]} header={{ price: "0" }} cta={ctaFor(undefined)} t={t} />
+  ) : null;
+  const packCard = items[3] ? (
+    <PlanCard
+      item={items[3]}
+      header={{ price: "14.99", period: t.planOnce, saving: t.planNoSaving }}
+      cta={ctaFor("pack-100")}
+      t={t}
+    />
+  ) : null;
+  const monthly = (
+    <>
+      {items[1] ? (
+        <PlanCard
+          item={items[1]}
+          header={{
+            price: "1.99",
+            period: t.planFirstMonth,
+            struck: "9",
+            thenLine: formatMessage(t.planThen, { price: "$9" }),
+            saving: formatMessage(t.planFirstMonthSaving, { amount: "$7.01" }),
+          }}
+          cta={ctaFor("pro")}
+          recommended
+          t={t}
+        />
+      ) : null}
+      {items[2] ? (
+        <PlanCard
+          item={items[2]}
+          header={{ price: "19", period: t.planPerMonth, saving: t.planNoSaving }}
+          cta={ctaFor("studio")}
+          t={t}
+        />
+      ) : null}
+    </>
+  );
+  const yearly = (
+    <>
+      {items[1] ? (
+        <PlanCard
+          item={items[1]}
+          header={{
+            price: "7.50",
+            period: t.planPerMonth,
+            billed: formatMessage(t.planBilledYearly, { price: "$90" }),
+            saving: formatMessage(t.planSaveCompared, { amount: "$18" }),
+          }}
+          cta={ctaFor("pro-annual")}
+          recommended
+          t={t}
+        />
+      ) : null}
+      {items[2] ? (
+        <PlanCard
+          item={items[2]}
+          header={{
+            price: "15.83",
+            period: t.planPerMonth,
+            billed: formatMessage(t.planBilledYearly, { price: "$190" }),
+            saving: formatMessage(t.planSaveCompared, { amount: "$38" }),
+          }}
+          cta={ctaFor("studio-annual")}
+          t={t}
+        />
+      ) : null}
+    </>
+  );
 
-        <Section id={billing.id} title={billing.title} lead={<RichInline text={billing.body} />}>
-          <div className="faq">
-            {content.faq.map((f) => (
-              <details key={f.question}>
-                <summary>{f.question}</summary>
-                <div className="faq-answer"><Rich text={f.answer} /></div>
-              </details>
-            ))}
-          </div>
-        </Section>
-      </main>
-      <SiteFooter />
+  const head = plans?.title ? (
+    <div className="ss-pricing-head">
+      <h2>{plans.title}</h2>
+      {plans.body ? <p><RichInline text={plans.body} /></p> : null}
     </div>
+  ) : null;
+
+  const trust = comparison?.items?.[0] ?? null;
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <PlansArea
+          h1={content.h1}
+          lead={content.heroText}
+          head={head}
+          free={freeCard}
+          monthly={monthly}
+          yearly={yearly}
+          pack={packCard}
+          strings={{ label: t.billingLabel, monthly: t.billingMonthly, yearly: t.billingYearly, yearSave: t.billingYearSave }}
+        />
+        {comparison ? (
+          <Section id="comparison" title={comparison.title} lead={comparison.body}>
+            {comparison.table ? (
+              <DataTable
+                table={comparison.table}
+                checked={
+                  comparison.table.lastCheckedAt ? (
+                    <>
+                      {t.tableCheckedPrefix}{" "}
+                      <time dateTime={comparison.table.lastCheckedAt}>{comparison.table.lastCheckedAt}</time>.
+                    </>
+                  ) : undefined
+                }
+              />
+            ) : null}
+          </Section>
+        ) : null}
+        {faq ? (
+          <Section
+            id="faq"
+            title={faq.title}
+            lead={faq.body}
+            aside={
+              trust ? (
+                <div className="ss-trust">
+                  <h3>{trust.title}</h3>
+                  <RichInline text={trust.body} />
+                </div>
+              ) : null
+            }
+          >
+            <div className="ss-faq">
+              {(content.faq ?? []).map((entry, index) => (
+                <details key={entry.question} open={index === 0}>
+                  <summary>{entry.question}</summary>
+                  <p>
+                    <RichInline text={entry.answer} />
+                  </p>
+                </details>
+              ))}
+            </div>
+          </Section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
   );
 }

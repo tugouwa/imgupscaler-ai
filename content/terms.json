@@ -1,48 +1,45 @@
 {
-  "title": "Terms of Service — Image Upscaler",
-  "description": "The terms of Image Upscaler: how the free browser tool may be used, what paid plans include, what you may upload, and what the service does not promise.",
-  "h1": "Terms of service",
-  "heroText": "These terms cover both the free tool, which runs entirely in your browser, and the paid plans that add cloud processing. Using the site means accepting them.",
+  "title": "Terms of Service – Image Upscaler",
+  "description": "The terms for using Image Upscaler: submit only images you own or are licensed to use, no prohibited content, and what happens when a rule is broken.",
+  "h1": "Terms of Service",
+  "heroText": "By using Image Upscaler you agree to the terms below. They cover what you may submit, what the site does with your images, and what paid plans include.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service does",
-      "body": "Image Upscaler enlarges images by 2x or 4x without losing quality. The free tool runs on your device and gives a full-resolution, watermark-free download. Paid plans add cloud processing to higher multiples and resolutions, as described on the pricing page."
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "The free tool enlarges images on your own device and costs nothing. Paid plans add cloud tasks on stronger hardware, as described on the [pricing page](/pricing/). You are responsible for the images you submit and for the results you download."
     },
     {
-      "id": "your-images",
-      "title": "Your images",
-      "body": "You keep the rights to the images you upload. You confirm you own them or have permission to upscale them, including images scanned from a family album for old photo restoration or product photos you enhance for your shop. You give us only the narrow permission needed to process a cloud task and deliver the result; we do not use your images elsewhere."
+      "id": "images-you-submit",
+      "title": "Images you submit",
+      "body": "You must own the images you submit or hold a license that permits you to enlarge them. Submitting someone else's work without permission — a product photo enhancement you did not shoot, or a scan of a print you do not hold rights to — is a breach of these terms. The consequences are suspension of your account, termination without refund, and, where the rights holder requires it, deletion of results produced from the material."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not upload images of real people in intimate situations, material that is illegal where you live, or content whose rights you do not hold. Do not try to break the allowance system or resell access to the service."
+      "body": "You may not submit images of minors in inappropriate contexts, material that is unlawful in the visitor's or the site's jurisdiction, content that impersonates a real person, or material used to deceive (fake product shots, false documents). Prohibited use is detected by review when reported: anyone can report a concern through the [contact form](/contact/), and the owner acts on reports by suspending the account involved while the report is checked."
     },
     {
       "id": "paid-plans",
-      "title": "Paid plans and allowances",
-      "body": "Plan prices, allowances and credit packs are as shown on the pricing page. Monthly allowances reset each cycle; credit packs bought once never expire. Cancelling keeps your plan to the end of the period you paid for. Refund terms are on the refund policy page."
+      "title": "Paid plans",
+      "body": "Plan prices, allowances and billing periods are those stated on the pricing page. Subscription credits reset each cycle; pack credits never expire. Cancelling stops future renewals, and the [refund and cancellation policy](/refund/) governs refunds."
     },
     {
       "id": "no-warranty",
       "title": "No warranty",
-      "body": "The service is provided as is. Upscaling is an automated process and results vary with the input: a low-resolution source has limits no model removes. We do not promise a specific result for a specific image."
+      "body": "The service is provided as is. Upscaling adds detail by prediction and will not recover detail that was never captured, so results may differ from what you expect. The site is not liable for losses caused by a result you relied on commercially."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, our liability for any claim is limited to what you paid us in the twelve months before it. Nothing here removes rights you have under law that cannot be waived."
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The owner can suspend or terminate access for a breach of these terms, and a terminated account forfeits unused subscription credits, as the [terms of service](/terms/) set out."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Image Upscaler"
-    }
+    "name": "Terms of Service",
+    "url": "https://site.example/terms/"
   }
 }

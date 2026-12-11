@@ -1,146 +1,183 @@
-// / — Image Upscaler home. First screen: headline + one line on the left, the
-// bounded browser-upscale tool card on the right. Sections below render in
-// content/home.json's own order.
-import Link from "next/link";
-import type { PageContent, SiteConfig } from "@/lib/content";
+// The home page, ported from the approved first-screen comp
+// (.shipsite/plan/approved-drafts/home.html): the tool first, then the
+// page's sections in the copy's own order, each composed for its job, and
+// the closing action back at the tool. Every word comes from the `content`
+// prop (content/home.json) or lib/ui-strings.ts; the two design figures and
+// their captions are the comp's own.
+import { HeroTool, Section } from "@/components/Layout";
+import BrowserUpscaler from "./upscale/BrowserUpscaler";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import BrowserUpscaler from "./upscale/BrowserUpscaler.tsx";
-import { RichInline } from "./Rich.tsx";
+import { Rich, RichInline } from "./Rich";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { UiStrings } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import type { PageImage, PageSection } from "@/lib/content";
 
-export default function HomePage(props: { content: PageContent; config: SiteConfig }) {
-  const { content, config } = props;
-  const home = content as Record<string, unknown>;
-  const sections = (home.sections ?? []) as Array<Record<string, unknown>> & { id?: string }[];
-  const faq = (home.faq ?? []) as Array<{ question: string; answer: string }>;
-
+function Figure({ image }: { image: PageImage }) {
   return (
-    <div className="page">
-      <SiteHeader config={config} />
-      <main id="main">
-        {/* First screen */}
-        <div className="shell hero-row">
-          <div className="hero-copy">
-            <h1>{String(home.h1)}</h1>
-            <p className="lede"><RichInline text={String(home.heroText)} /></p>
-            <div className="hero-hint">Nothing is uploaded — the model runs on your device.</div>
-          </div>
-          <div className="hero-tool">
-            <BrowserUpscaler language="en" toolId="browser-upscale" />
-          </div>
-        </div>
-
-        {sections.map((section) => {
-          const id = String(section.id ?? "");
-          if (id === "how-it-works") {
-            const steps = (section.steps ?? []) as Array<{ title: string; body: string }>;
-            return (
-              <section key={id} className="shell section">
-                <h2>{String(section.title)}</h2>
-                <RichText text={String(section.body)} as="p" className="section-lede" />
-                <ol className="steps">
-                  {steps.map((step) => (
-                    <li key={step.title}>
-                      <h3>{step.title}</h3>
-                      <RichText text={step.body} as="p" />
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            );
-          }
-          if (id === "use-cases") {
-            const items = (section.items ?? []) as Array<{ title: string; body: string }>;
-            return (
-              <section key={id} className="shell section">
-                <h2>{String(section.title)}</h2>
-                <RichText text={String(section.body)} as="p" className="section-lede" />
-                <div className="split-row">
-                  <dl className="use-list">
-                    {items.map((item) => (
-                      <div key={item.title} className="use-item">
-                        <dt>{item.title}</dt>
-                        <dd><RichText text={item.body} as="p" /></dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <figure className="side-figure">
-                    <img src="/images/old-photos.png" alt="A scanned old photograph: small, grainy and faded before upscaling." width={520} height={390} loading="lazy" />
-                    <figcaption>Scans of old prints are the classic case: the small, grainy file becomes large and legible again.</figcaption>
-                  </figure>
-                </div>
-              </section>
-            );
-          }
-          if (id === "faq") {
-            return (
-              <div key={id} className="band">
-                <section className="shell section">
-                  <h2>{String(section.title)}</h2>
-                  {section.body ? <RichText text={String(section.body)} as="p" className="section-lede" /> : null}
-                  <div className="faq">
-                    {faq.map((item) => (
-                      <details key={item.question}>
-                        <summary>{item.question}</summary>
-                        <RichText text={item.answer} as="div" className="faq-answer" />
-                      </details>
-                    ))}
-                  </div>
-                </section>
-              </div>
-            );
-          }
-          if (id === "get-started") {
-            return (
-              <section key={id} className="shell section closing-row">
-                <div>
-                  <h2>{String(section.title)}</h2>
-                  <RichText text={String(section.body)} as="p" className="section-lede" />
-                  <p className="closing-action">
-                    <a href="#browser-upscale" className="btn btn-primary">Upscale an image now</a>
-                  </p>
-                </div>
-                <figure className="side-figure">
-                  <img src="/images/product-flatlay.png" alt="A small product photo of a flat lay, large enough for a marketplace listing after 4x upscaling." width={520} height={390} loading="lazy" />
-                  <figcaption>A 4x pass turns a small product shot into a file that survives marketplace cropping and zoom.</figcaption>
-                </figure>
-              </section>
-            );
-          }
-          return null;
-        })}
-      </main>
-      <SiteFooter config={config} />
-    </div>
+    <figure className="ss-figure">
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      {image.caption || (image.credit && image.sourceUrl) ? (
+        <figcaption className="ss-figcaption">
+          {image.caption ? <span>{image.caption} </span> : null}
+          {image.credit && image.sourceUrl ? <a href={image.sourceUrl}>{image.credit}</a> : null}
+        </figcaption>
+      ) : null}
+    </figure>
   );
 }
 
-export function RichText({ text, as = "p", className }: { text: string; as?: "p" | "div"; className?: string }) {
-  // Render the copy's [markdown links](url) without a markdown dependency.
-  const Tag = as;
-  const parts: React.ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  let key = 0;
-  while ((m = re.exec(text))) {
-    if (m.index > last) parts.push(text.slice(last, m.index));
-    const href = m[2];
-    const external = href.startsWith("http");
-    parts.push(
-      external ? (
-        <a key={key++} href={href} rel="noopener noreferrer nofollow">{m[1]}</a>
-      ) : (
-        <Link key={key++} href={href}>{m[1]}</Link>
-      )
-    );
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  const block = as === "div"
-    ? <span>{parts}</span> // keep inline
-    : parts.map((node, i) => {
-        // Split the raw text around the link nodes into paragraph blocks.
-        return node;
-      });
-  return <Tag className={className}>{block}</Tag>;
+function HowItWorks({ section }: { section: PageSection }) {
+  return (
+    <Section
+      id={section.id}
+      title={section.title}
+      lead={section.body}
+      aside={section.image ? <Figure image={section.image} /> : null}
+    >
+      <ol className="ss-steps">
+        {(section.steps ?? []).map((step) => (
+          <li key={step.title}>
+            <strong>{step.title}</strong> <RichInline text={step.body} />
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+function UseCases({ section }: { section: PageSection }) {
+  return (
+    <Section
+      id={section.id}
+      title={section.title}
+      lead={section.body}
+      aside={
+        <Figure
+          image={{
+            src: "/images/old-photos.png",
+            alt: "Vintage photo albums open on a display shelf",
+            caption: "The kind of source this tool gets: a photograph that exists only as a small print.",
+          }}
+        />
+      }
+    >
+      <div className="ss-set">
+        <div className="ss-cards" data-columns="2">
+          {(section.items ?? []).map((item) => (
+            <article key={item.title} className="ss-card">
+              <h3>{item.title}</h3>
+              <p>
+                <RichInline text={item.body} />
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function Questions({
+  section,
+  faq,
+  t,
+}: {
+  section: PageSection;
+  faq: { question: string; answer: string }[];
+  t: UiStrings;
+}) {
+  return (
+    <Section
+      id={section.id}
+      title={section.title}
+      lead={section.body}
+      aside={
+        <p className="ss-aside-note">
+          <strong>{t.faqAsideTitle}</strong> {t.faqAsideBody}
+        </p>
+      }
+    >
+      <div className="ss-faq">
+        {faq.map((entry, index) => (
+          <details key={entry.question} open={index === 0}>
+            <summary>{entry.question}</summary>
+            <p>
+              <RichInline text={entry.answer} />
+            </p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Start({ section, content }: { section: PageSection; content: NativeRouteProps["content"] }) {
+  const cta = section.items?.[0] ?? null;
+  const altCta = content.ctas[1] ?? null;
+  return (
+    <Section
+      id={section.id}
+      title={section.title}
+      lead={section.body}
+      band
+      className="ss-closing"
+      aside={
+        <Figure
+          image={{
+            src: "/images/hero-workbench.png",
+            alt: "Photographer reviewing photos on a computer",
+            caption: "Where enlarged photos end up: on the screen, ready to use.",
+          }}
+        />
+      }
+    >
+      <div className="ss-closing-action">
+        {cta ? (
+          <a className="ss-primary" href="#tool">
+            {cta.title}
+          </a>
+        ) : null}
+        {altCta ? (
+          <a className="ss-alt-cta" href={altCta.href}>
+            {altCta.label}
+          </a>
+        ) : null}
+      </div>
+      {cta ? <p className="ss-closing-note">{cta.body}</p> : null}
+    </Section>
+  );
+}
+
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor("en");
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <HeroTool id="tool" title={content.h1} lead={t.homeLead}>
+          <BrowserUpscaler strings={t} />
+        </HeroTool>
+        {content.sections.map((section) => {
+          switch (section.id) {
+            case "how-it-works":
+              return <HowItWorks key={section.id} section={section} />;
+            case "use-cases":
+              return <UseCases key={section.id} section={section} />;
+            case "faq":
+              return <Questions key={section.id} section={section} faq={content.faq ?? []} t={t} />;
+            case "start":
+              return <Start key={section.id} section={section} content={content} />;
+            default:
+              return (
+                <Section key={section.id} id={section.id} title={section.title}>
+                  <Rich text={section.body} />
+                </Section>
+              );
+          }
+        })}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
 }

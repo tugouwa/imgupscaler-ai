@@ -26,7 +26,8 @@
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
+// gives them). The button links /api/pay/checkout only, rel="nofollow" (a crawler that follows it opens a real
+// checkout). There is no slot for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
@@ -35,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { siteConfig } from "@/lib/site-config";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -53,6 +55,19 @@ export type PaywallOffer = {
 };
 
 export type PaywallExperiment = { id: string; variant: string };
+
+/**
+ * The trust line beside an offer (experiment exp_Trust_line_beside_the_paywall_offer_on_d_2026-12-11, lever
+ * payment_marks): one short, truthful line under the offer's button. "device" only for an offer that concerns the
+ * free, on-device lane; "cloud" for the paid cloud lane. No refund guarantees, secure-payment badges or
+ * payment-completion claims: payments are not live on this site.
+ */
+export type PaywallTrustLane = "device" | "cloud";
+
+const TRUST_LINE: Record<PaywallTrustLane, string> = {
+  device: "Your photo is upscaled on your own device — it never leaves your computer.",
+  cloud: "Processed privately; cancel anytime in your account.",
+};
 
 type Marks = {
   /** The funnel's variant tag (data-shipsite-variant); left out unless given. */
@@ -199,11 +214,20 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+function Checkout({ moment, offer, marks, trust }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; trust?: PaywallTrustLane }) {
+  if (!siteConfig.publicSalesAllowed) {
+    return (
+      <>
+        <p style={look.terms}>{offer.terms || "Coming soon"}</p>
+        {trust ? <p style={look.terms}>{TRUST_LINE[trust]}</p> : null}
+      </>
+    );
+  }
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      {trust ? <p style={look.terms}>{TRUST_LINE[trust]}</p> : null}
     </>
   );
 }
@@ -220,10 +244,12 @@ export type OfferCardProps = Marks & {
   bullets: readonly string[];
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
+  /** The trust line's lane; the offer here is the paid cloud lane, so "cloud". */
+  trust?: PaywallTrustLane;
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, trust, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
@@ -232,7 +258,7 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
+      <Checkout moment={moment} offer={offer} marks={marks} trust={trust} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );
@@ -275,13 +301,16 @@ export type WaitCompareProps = Marks & {
   strong?: boolean;
   /** The light line's close control's accessible name ("Hide"); the line is dismissible only with it. */
   dismissLabel?: string;
+  /** The trust line's lane; the offer here is the paid cloud lane, so "cloud". */
+  trust?: PaywallTrustLane;
 };
 
-export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, ...marks }: WaitCompareProps) {
+export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, trust, ...marks }: WaitCompareProps) {
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
   if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
+  if (!siteConfig.publicSalesAllowed) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
@@ -291,7 +320,8 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        {trust ? <span>{TRUST_LINE[trust]}</span> : null}
+        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );
@@ -311,7 +341,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
           <span aria-hidden="true" style={look.track}><span style={fill(paid / free)} /></span>
         </div>
       </dl>
-      <Checkout moment="wait" offer={offer} marks={marks} />
+      <Checkout moment="wait" offer={offer} marks={marks} trust={trust} />
     </section>
   );
 }
@@ -348,13 +378,15 @@ export type LimitCardProps = Marks & {
   unlimitedLabel?: string;
   /** The free path that still works ("Trim it to 20 MB and blend for free"), one secondary line. */
   workaround?: string | null;
+  /** The trust line's lane; the offer here is the paid cloud lane, so "cloud". */
+  trust?: PaywallTrustLane;
   lang?: string;
   formatValue?: (value: number) => string;
   /** The card's id, for the control's aria-describedby. */
   id?: string;
 };
 
-export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, trust, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
@@ -373,7 +405,7 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
           <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
         </div>
       </dl>
-      <Checkout moment="limit" offer={offer} marks={marks} />
+      <Checkout moment="limit" offer={offer} marks={marks} trust={trust} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </div>
   );

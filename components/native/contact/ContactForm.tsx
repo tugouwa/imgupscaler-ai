@@ -1,76 +1,77 @@
 "use client";
+// The contact form: the page's working message form. It posts to the site's
+// own Worker (/api/_site/contact), which stores the message in the site's
+// D1 table and answers whether it was stored; the status line under the
+// button says so, live for screen readers too.
+import { useState, type FormEvent } from "react";
 
-// The contact form: posts to the site's own Worker, which stores the message
-// in D1. One status line reports what happened.
-import { useState } from "react";
+export type ContactStrings = {
+  emailLabel: string;
+  messageLabel: string;
+  send: string;
+  sending: string;
+  sent: string;
+  failed: string;
+};
 
-export default function ContactForm() {
-  const [status, setStatus] = useState<string>("");
-  const [busy, setBusy] = useState(false);
+export default function ContactForm({ strings }: { strings: ContactStrings }) {
+  const [tone, setTone] = useState<"idle" | "busy" | "ok" | "error">("idle");
+  const [status, setStatus] = useState("");
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (tone === "busy") return;
+    const form = event.currentTarget;
     const data = new FormData(form);
-    setBusy(true);
-    setStatus("Sending…");
+    setTone("busy");
+    setStatus(strings.sending);
     try {
-      const res = await fetch("/api/_site/contact", {
+      const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          name: data.get("name") || "",
-          email: data.get("email"),
-          kind: data.get("kind") || "",
-          message: data.get("message"),
+          email: String(data.get("email") ?? ""),
+          message: String(data.get("message") ?? ""),
         }),
       });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.ok && body.ok) {
-        setStatus("Message stored — we reply by email, usually within two working days.");
+      const body = (await response.json().catch(() => null)) as { stored?: boolean; message?: string } | null;
+      if (response.ok && body?.stored) {
+        setTone("ok");
+        setStatus(body.message || strings.sent);
         form.reset();
-      } else if (res.status === 429) {
-        setStatus("Too many messages from this address just now. Try again later.");
-      } else if (res.status === 400) {
-        setStatus("Please fill in a valid email and a message before sending.");
       } else {
-        setStatus(body.error ? `Sending failed: ${body.error}` : "Sending failed — please try again.");
+        setTone("error");
+        setStatus(body?.message || strings.failed);
       }
     } catch {
-      setStatus("Sending failed — please check your connection and try again.");
-    } finally {
-      setBusy(false);
+      setTone("error");
+      setStatus(strings.failed);
     }
   }
 
   return (
-    <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
-      <label>
-        Your name
-        <input type="text" name="name" autoComplete="name" />
-      </label>
-      <label>
-        Email (for the reply)
-        <input type="email" name="email" required autoComplete="email" />
-      </label>
-      <label>
-        What is it about?
-        <select name="kind" defaultValue="billing">
-          <option value="billing">Billing or credits</option>
-          <option value="result">A result or a bug</option>
-          <option value="other">Something else</option>
-        </select>
-      </label>
-      <label>
-        Message
-        <textarea name="message" rows={6} required />
-      </label>
-      <button type="submit" className="btn btn-primary" disabled={busy} aria-busy={busy}>
-        {busy ? "Sending…" : "Send message"}
-      </button>
-      <p className="contact-status" data-shipsite-status role="status" aria-live="polite">
-        {status}
-      </p>
+    <form className="ss-form" data-shipsite-contact onSubmit={onSubmit}>
+      <div className="ss-field">
+        <label htmlFor="contact-email">{strings.emailLabel}</label>
+        <input id="contact-email" name="email" type="email" autoComplete="email" required />
+      </div>
+      <div className="ss-field">
+        <label htmlFor="contact-message">{strings.messageLabel}</label>
+        <textarea id="contact-message" name="message" rows={7} required />
+      </div>
+      <div className="ss-form-foot">
+        <button type="submit" className="ss-primary ss-form-send" aria-busy={tone === "busy"}>
+          {tone === "busy" ? strings.sending : strings.send}
+        </button>
+        <p
+          className={"ss-status" + (tone === "ok" ? " is-ok" : tone === "error" ? " is-error" : "")}
+          data-shipsite-status
+          role="status"
+          aria-live="polite"
+        >
+          {status}
+        </p>
+      </div>
     </form>
   );
 }

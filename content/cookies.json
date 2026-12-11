@@ -1,25 +1,35 @@
 {
-  "title": "Cookie Policy — Image Upscaler",
-  "description": "Cookie Policy for Image Upscaler: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy – Image Upscaler",
+  "description": "The cookies Image Upscaler uses: strictly necessary cookies only, no advertising trackers, and how to control them in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Image Upscaler. Practices change only after this page is updated.",
+  "heroText": "Image Upscaler sets as few cookies as the site needs to work. There are no advertising cookies and no cross-site trackers.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "cookies-the-site-uses",
+      "title": "Cookies the site uses",
+      "body": "One category: strictly necessary cookies. They keep a signed-in session alive after you buy a plan and remember checkout state while a payment completes. Without them the paid features cannot function, so they cannot be switched off."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "cookies-from-payment-processing",
+      "title": "Cookies from payment processing",
+      "body": "During checkout the payment processor may set its own cookies to prevent fraud and complete the payment. Those cookies belong to the processor and are covered by its policy, which the checkout page links to."
+    },
+    {
+      "id": "no-advertising-cookies",
+      "title": "No advertising cookies",
+      "body": "The site runs no advertising network, so no cookie follows you to other sites or builds a profile of your browsing."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you delete or block cookies in its settings. Blocking strictly necessary cookies will sign you out and can interrupt checkout, but the free tool keeps working, since enlarging an image on your device needs no cookie at all."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-10"
+    "url": "https://site.example/cookies/"
   }
 }

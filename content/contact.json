@@ -1,117 +1,48 @@
 {
   "title": "Contact Image Upscaler",
-  "description": "Write to the team behind Image Upscaler: report a result that looks wrong, ask a billing question, request a feature or send a privacy request.",
+  "description": "Write to the team behind Image Upscaler: a wrong upscale result, a missing feature, a billing question or a privacy request. Messages go straight to the owner.",
   "h1": "Contact Image Upscaler",
-  "heroText": "Image Upscaler is an independent site run by its owner. The fastest way to reach us is the message form below: it goes straight to the site's own mailbox and every message is read. Tell us what you were doing and what you expected, and we can answer properly.",
-  "ctas": [
-    {
-      "label": "Go to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Image Upscaler is an independent site run by its owner, and your message goes straight to that person. Use the form below for anything about the tool or your account, and include the details listed in each section so your message can be answered without a follow-up round.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Most messages fall into one of the kinds below. Pick whichever fits yours and include the details listed: the more you tell us, the less we have to ask back.",
+      "body": "Most messages fall into one of the four kinds below. Pick the one that fits and include what it asks for.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If a 4x upscale came out blurry, banding, or changed your image resolution in a way you did not expect, tell us the scale you chose and what you expected instead. The tool runs on your own device, so nothing about your image reaches us unless you describe it."
+          "body": "If a 4x upscale came out soft, blocky or differently colored, attach the original image and the result, and say what you expected. Note your browser and device, since the free tool runs on your hardware and some older devices struggle with high image resolution inputs."
         },
         {
-          "title": "Billing and plans",
-          "body": "For a charge, a plan change or a question about cloud credits, say which plan you are on and the date of the charge. Refund terms live on the refund policy page."
+          "title": "A feature that is missing",
+          "body": "Requests for formats, scales or workflow changes are welcome. Say what job you were trying to finish, such as old photo restoration or product photo enhancement, and what step got in the way."
         },
         {
-          "title": "Feature requests",
-          "body": "Want an anime image upscaler mode, old photo restoration for a scanned album, or product photo enhancement tuned for your store? Say what you upscale and what the result needs. Real-ESRGAN variants we can add are noted on the pricing page."
+          "title": "A billing or plan question",
+          "body": "For a charge, a cancelled plan or unused credits, first check the [refund and cancellation policy](/refund/), which covers the common cases. If it does not answer yours, include the email you paid with and the date of the charge."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "If you bought cloud credits and want your account data deleted, say so in the message. For the free path there is nothing to delete: your image never leaves your device."
+          "title": "A privacy or deletion request",
+          "body": "Ask for your account or messages to be deleted and include the email tied to them. The [privacy policy](/privacy/) explains what the site stores and why."
         }
-      ],
-      "table": {
-        "caption": "What to include in your message",
-        "columns": [
-          "Message kind",
-          "Please include",
-          "Typical reply"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Wrong-looking result",
-              "The scale you picked, your image type, what you expected",
-              "1–3 days"
-            ],
-            "status": "working",
-            "recordKey": "contact-wrong-result",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "Billing or plan",
-              "Plan name, charge date, the email you paid with",
-              "1–3 days"
-            ],
-            "status": "working",
-            "recordKey": "contact-billing",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "Feature request",
-              "What you upscale online today and what it needs",
-              "1–3 days"
-            ],
-            "status": "working",
-            "recordKey": "contact-feature",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "Privacy or deletion",
-              "What you want deleted and the email you paid with",
-              "1–3 days"
-            ],
-            "status": "working",
-            "recordKey": "contact-privacy",
-            "observedAt": "2026-12-10"
-          }
-        ],
-        "lastCheckedAt": "2026-12-10"
-      }
+      ]
     },
     {
       "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "A few requests are outside what this site does, so we would rather say so once here.",
-      "items": [
-        {
-          "title": "Editing your image for you",
-          "body": "We can explain how to upscale image online without losing quality, but we cannot retouch, crop or colorize a photo sent to us. The tool itself is the way to get the result."
-        },
-        {
-          "title": "Copyright questions",
-          "body": "Whether you may upscale an image belongs to you and whoever holds its rights. We cannot give legal advice; our terms page explains what you may upload here."
-        },
-        {
-          "title": "Other sites' tools",
-          "body": "Questions about another upscaler's pricing or output are theirs to answer. This site's own plans and limits are on the pricing page."
-        }
-      ]
+      "title": "What this site cannot help with",
+      "body": "Two things come up that are outside what the owner can do: judging who owns the rights to a particular photo, and giving legal or professional photography advice. If you are unsure whether you may upscale an image online, check the [terms of service](/terms/) or ask the rights holder; the owner cannot decide it for you."
+    },
+    {
+      "id": "how-messages-are-handled",
+      "title": "How your message is handled",
+      "body": "The form sends your message to the site's own mailbox, where the owner reads every one. Nothing you send is added to any mailing list."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
+    "@type": "WebPage",
     "name": "Contact Image Upscaler",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Image Upscaler"
-    }
+    "url": "https://site.example/contact/"
   }
 }

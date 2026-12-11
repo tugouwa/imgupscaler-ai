@@ -2,8 +2,21 @@
 // pipeline (compiled, hashed, and linked into the document head). PageRenderer
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
-// the site's recipe sheet.
+// the site's recipe sheet. app/frame.css (the platform's layout kit: the page's
+// lines, spacing and type scale) comes first, so the site's own sheet wins on
+// every look.
+import "./frame.css";
 import "./globals.css";
+// The two typefaces, self-hosted through the bundle (a build-time fontsource
+// import: no runtime request, no CSP dependency, family names exactly as the
+// recipe's tokens spell them — "Familjen Grotesk", "Hanken Grotesk").
+import "@fontsource/familjen-grotesk/500.css";
+import "@fontsource/familjen-grotesk/600.css";
+import "@fontsource/familjen-grotesk/700.css";
+import "@fontsource/hanken-grotesk/400.css";
+import "@fontsource/hanken-grotesk/500.css";
+import "@fontsource/hanken-grotesk/600.css";
+import "@fontsource/hanken-grotesk/700.css";
 
 export const metadata = {
   title: "Shipsite Generated Site",

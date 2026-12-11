@@ -1,106 +1,73 @@
-// The site's own header and footer. Every page renders SiteHeader + SiteFooter;
-// the chrome contract (config.nav with aria-current, brandLogo, footerGroups,
-// named links) is checked on the rendered page.
+// The site's chrome: the header row (brand, nav, one action) and the footer's
+// link columns, drawn from lib/site-config.json through the kit's Header and
+// Footer. The kit owns the row's geometry and the phone drawer; this file owns
+// the look's parts and every word a visitor reads here (lib/ui-strings.ts).
+// Server component: it reads config and ships nothing client-side but markup.
+
 "use client";
-import Link from "next/link";
+
 import { usePathname } from "next/navigation";
+import { Header, Footer } from "@/components/Layout";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
-import defaultConfig from "@/lib/site-config.json";
 
-const fallback = defaultConfig as unknown as SiteConfig;
-
-/** Route paths compare without their trailing slash ("/pricing/" === "/pricing"). */
-function sameRoute(a: string | undefined, b: string): boolean {
-  if (!a) return false;
-  const na = a !== "/" && a.endsWith("/") ? a.slice(0, -1) : a;
-  const nb = b !== "/" && b.endsWith("/") ? b.slice(0, -1) : b;
-  return na === nb;
-}
-
-export function BrandMark({ size = 28 }: { size?: number }) {
-  // Checkerboard magnifier: the brand lens, drawn in code.
-  return (
-    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="chk" width="6" height="6" patternUnits="userSpaceOnUse">
-          <rect width="6" height="6" fill="#e2e8e8" />
-          <rect width="3" height="3" fill="#c3cecd" />
-          <rect x="3" y="3" width="3" height="3" fill="#c3cecd" />
-        </pattern>
-      </defs>
-      <rect x="2" y="2" width="15" height="15" fill="url(#chk)" stroke="#c3cecd" />
-      <circle cx="18" cy="18" r="8" fill="#0d7a72" />
-      <circle cx="18" cy="18" r="8" fill="none" stroke="#0a5f58" strokeWidth="1.5" />
-      <line x1="24" y1="24" x2="27.2" y2="27.2" stroke="#0d7a72" strokeWidth="2.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function SiteHeader({ config: configProp, currentPath }: { config?: SiteConfig; currentPath?: string }) {
-  const config = configProp ?? fallback;
+export function SiteHeader({ currentPath, config }: { currentPath?: string; config: SiteConfig }) {
   const pathname = usePathname();
-  const active = currentPath ?? pathname;
-  const links = config.nav ?? [];
+  const path = currentPath ?? pathname ?? "/";
+  const t = uiStringsFor("en");
+  const brand = (
+    <a
+      className="ss-brand"
+      href="/"
+      aria-current={path === "/" ? "page" : undefined}
+    >
+      {config.brandLogo ? (
+        <img src={config.brandLogo} alt="" width={28} height={28} />
+      ) : null}
+      {config.brandName}
+    </a>
+  );
   return (
-    <header className="site-header">
-      <div className="shell site-header-row">
-        <Link href="/" className="brand" aria-label="Image Upscaler home">
-          {config.brandLogo ? (
-            <img src={config.brandLogo} alt="" className="brand-logo" width={28} height={28} />
-          ) : (
-            <BrandMark />
-          )}
-          <span className="brand-name">{config.brandName}</span>
-        </Link>
-        <nav aria-label="Main" className="site-nav">
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={sameRoute(active, item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="site-header-actions">
-          <Link href="/contact/" className="link-quiet">Contact</Link>
-          <a href="/#browser-upscale" className="btn btn-primary btn-sm">Upscale an image</a>
-        </div>
-      </div>
-    </header>
+    <>
+      <a className="ss-skip" href="#main">
+        {t.skipLink}
+      </a>
+      <Header
+        brand={brand}
+        links={config.nav.map((item) => (
+          <a
+            key={item.href}
+            className="ss-navlink"
+            href={item.href}
+            aria-current={item.href === path ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+        actions={
+          <a className="ss-primary ss-header-cta" href={path === "/" ? "#tool" : "/"}>
+            {t.navCta}
+          </a>
+        }
+        menuLabel={t.menuOpen}
+      />
+    </>
   );
 }
 
-export function SiteFooter({ config: configProp }: { config?: SiteConfig }) {
-  const config = configProp ?? fallback;
-  const groups = config.footerGroups ?? [];
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <footer className="site-footer">
-      <div className="shell site-footer-grid">
-        <div className="site-footer-brand">
-          <div className="brand">
-            <BrandMark size={24} />
-            <span className="brand-name">{config.brandName}</span>
-          </div>
-          {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
+    <Footer smallprint={<span>{config.footerNote}</span>}>
+      {(config.footerGroups ?? []).map((group) => (
+        <div key={group.title} className="ss-footer-col">
+          <p className="ss-footer-head">{group.title}</p>
+          {group.links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
         </div>
-        {groups.map((group) => (
-          <nav key={group.title} className="footer-group" aria-label={group.title}>
-            <h2>{group.title}</h2>
-            <ul>
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-      </div>
-      <div className="shell footer-smallprint">
-        <p>© {new Date().getFullYear()} {config.brandName}. Free 2x/4x upscaling in your browser; cloud plans add 8x, batches and face enhancement.</p>
-      </div>
-    </footer>
+      ))}
+    </Footer>
   );
 }

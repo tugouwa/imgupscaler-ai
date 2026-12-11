@@ -1,11 +1,11 @@
 {
   "name": "Image Upscaler",
   "short_name": "Image Upscaler",
-  "description": "Upscale images 2x or 4x right in your browser. First upscale free, no sign-up, no watermark — your image never leaves your device.",
+  "description": "Free image upscaler that runs in your browser: upscale JPG, PNG and WebP photos 2x or 4x with no sign-up and no watermark - the file never leaves your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0f1f1e",
-  "theme_color": "#0f1f1e",
+  "background_color": "#121a21",
+  "theme_color": "#121a21",
   "icons": [
     {
       "src": "/favicon.svg",
