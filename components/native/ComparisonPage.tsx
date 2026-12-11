@@ -6,6 +6,9 @@
 import { Cards, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
+import { DataTable } from "./DataTable";
+import BrowserUpscaler from "./upscale/BrowserUpscaler";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 export default function ComparisonPage({ content, config }: NativeRouteProps) {
@@ -33,6 +36,10 @@ export default function ComparisonPage({ content, config }: NativeRouteProps) {
             title={section.title}
             lead={section.body ? <RichInline text={section.body} /> : undefined}
           >
+            {section.id === "try-tool" ? (
+              <BrowserUpscaler strings={uiStringsFor("en")} />
+            ) : null}
+            {section.table ? <DataTable table={section.table} /> : null}
             {section.items?.length ? (
               <Cards>
                 {section.items.map((item) => (
@@ -48,7 +55,7 @@ export default function ComparisonPage({ content, config }: NativeRouteProps) {
           </Section>
         ))}
         {content.faq?.length ? (
-          <Section id="faq" title="Questions worth answering">
+          <Section id="faq" title="Free image upscaler questions, answered">
             <div className="ss-faq">
               {content.faq.map((entry, index) => (
                 <details key={entry.question} open={index === 0}>

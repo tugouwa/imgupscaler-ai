@@ -16,96 +16,189 @@
   ],
   "sections": [
     {
-      "id": "verdict",
-      "title": "What \"really free\" has to mean",
-      "body": "A free lane only deserves the word if it passes four tests at once: it costs nothing to try, the download carries no watermark, no full-screen ads stand between you and the result, and your file is not shipped off to a server. Typical paid upscaler sites fail at least two of the four. This site's free browser tool passes all four — and the three places the paid lanes fall short are exactly the three places a browser tool is strongest."
-    },
-    {
-      "id": "three-weaknesses",
-      "title": "The three weaknesses of paid sites' free lanes",
-      "body": "We measured the same free lane on typical paid cloud upscaler sites three ways. These are the differences that decide it for anyone with one image to fix before delivery.",
+      "id": "method",
+      "title": "How we compare: a rerunnable method",
+      "body": "A free lane only deserves the word if it passes four tests at once: it costs nothing to try, the download carries no watermark, no full-screen ads stand between you and the result, and your file is not shipped off to a server. So we measure one job — one JPG or PNG photo, upscaled 4x — through each free lane the same way, and log four numbers: cost to try, bytes uploaded, watermark on the download, and seconds until the finished file saves. The method is rerunnable: the site's own 2x/4x free image upscaler is embedded near the bottom of this page, so you can rerun the on-device half of the measurement on your own image and check every \"this site\" number. Where the paid sites genuinely win, we say so too — see [Quality: edges, texture and faces](#quality) and [The comparison table](#comparison-table).",
       "items": [
         {
-          "title": "The wait",
-          "body": "About 22 seconds passed before a free download unlocked on the cloud tools we tested — time spent watching a queue you have no part in."
+          "title": "One image, one job",
+          "body": "The same test photo, the same 4x enlargement, every time. Comparing a 2x portrait against a 16x poster tells you about the settings, not the tools."
         },
         {
-          "title": "The ads",
-          "body": "Full-screen ads sit between you and your finished image, often more than once per file. The free lane is free the way commercial television is free."
+          "title": "Four logged numbers",
+          "body": "Cost to try, bytes uploaded, watermark on the download, seconds to the saved file. Four numbers are enough to decide where one image is concerned — and too few to hide behind."
         },
         {
-          "title": "The upload",
-          "body": "Your original file is sent to their server before any work happens, and your result comes back from a queue you can't see. For a photo you haven't decided to share, that's a real cost — not just a wait."
+          "title": "You can rerun it",
+          "body": "The tool embedded below is the exact code the on-device measurements come from, running in your browser. Rerun it on your own image and the \"this site\" numbers become your numbers."
         }
       ]
     },
     {
-      "id": "benchmarks",
-      "title": "Our own measured runs",
-      "body": "We ran the same job through the free lane on this site and through typical paid sites' free lanes, and logged three numbers per image.",
+      "id": "privacy",
+      "title": "Privacy: is your image uploaded?",
+      "body": "This is the question visitors care most about, and on the free lane the answer is a measured 0: the upscale runs in a Web Worker inside your browser, and no image bytes leave your device — verified on our runs with the network tab open.",
       "items": [
         {
-          "title": "Time per image",
-          "body": "Our on-device run finished a test image upscaled 4x in about 10 seconds — a fraction of the cloud wait above. Your device's speed decides, so we publish the measurement rather than promise a clock; the free tier sells nothing on speed."
+          "title": "0 bytes uploaded",
+          "body": "On the free on-device lane we measured 0 bytes of image data leaving the browser. Your photo is never sent to a server, never stored, never seen by us."
         },
         {
-          "title": "Bytes uploaded",
-          "body": "0 on the free tier, verified on our runs. The upscale happens in your browser; no image bytes leave your device."
+          "title": "When uploading is the job",
+          "body": "The paid cloud lane is the one exception: there, uploading your file is how the work gets done, and it is labelled as such before you choose it."
         },
         {
-          "title": "Watermark on the download",
-          "body": "None. What you see after the run is the file you download — no stamp, no capped resolution hiding the clean version."
+          "title": "Free use needs no account",
+          "body": "No sign-up, no card, no e-mail handed over before the first run — and nothing about your image left anywhere to link an account back to."
         }
       ]
     },
     {
-      "id": "where-paid-sites-win",
-      "title": "Where the paid sites win",
-      "body": "Fairness matters more than a clean sweep, so here is what cloud services do better than any free browser lane.",
-      "items": [
-        {
-          "title": "Bigger enlargements",
-          "body": "The free browser lane stops at 4x. Cloud GPUs reach enlargement factors and print-size outputs beyond what a device can push on its own."
-        },
-        {
-          "title": "Batch jobs",
-          "body": "Handing a queue of files to a server beats feeding them through a browser one at a time when you have many images."
-        },
-        {
-          "title": "Your device does nothing",
-          "body": "Cloud work spares your battery, your memory and an older laptop. On-device inference is only fast on hardware that can carry it."
-        }
-      ]
-    },
-    {
-      "id": "free-tier",
-      "title": "What the free tier actually gives you",
+      "id": "free-limits",
+      "title": "Free limits, watermarks and sign-ups",
       "body": "The terms are simple, and there is no trap waiting after the first run.",
       "items": [
         {
           "title": "First use free",
-          "body": "Your first 2x/4x upscale is free in the browser — no sign-up, no card, no download gate."
+          "body": "Your first 2x/4x upscale is free in the browser — no sign-up, no card, no download gate. Free use needs no account, and the tool keeps working on your device."
         },
         {
-          "title": "Full-size, no walls",
-          "body": "Downloads come out at full size with no preview trap and no resolution wall: you never upscale an image only to be shown a small, blurred version until you pay."
+          "title": "Full-size, no walls, no watermark",
+          "body": "Downloads come out at full size with no stamp and no resolution wall: you never upscale an image only to be shown a small, blurred version until you pay."
         },
         {
-          "title": "What paying buys",
-          "body": "The paid cloud lane is for the jobs the free tier doesn't attempt: 8x and 16K output, batch upscaling, and faster processing. The plans and prices are laid out on the pricing page."
+          "title": "What ads stand in your way",
+          "body": "None on this site. On the cloud tools we tested, full-screen ads sat between the run and the download, often more than once per file — the free lane there is free the way commercial television is free."
+        },
+        {
+          "title": "The wait you trade",
+          "body": "About 22 seconds passed before a free download unlocked on the cloud tools we tested. The on-device run finished the same 4x test image in about 10 seconds; your device's speed decides, so we publish the measurement rather than promise a clock."
         }
       ]
     },
     {
-      "id": "the-path",
-      "title": "Which one is for you",
-      "body": "One image to rescue before delivery? Try the free browser tool on the home page — it runs right where you are, first use free. Upscaling every week, or need bigger output and batches? See the plans on the pricing page for the cloud lane."
+      "id": "quality",
+      "title": "Quality: edges, texture and faces",
+      "body": "Speed and privacy are not the whole verdict — the pixels are. On-device super-resolution (see Wikipedia's [super-resolution overview](https://en.wikipedia.org/wiki/Super-resolution_technique)) carries some jobs better than others, and the honest comparison says which.",
+      "items": [
+        {
+          "title": "Edges",
+          "body": "Straight lines, text and architecture hold up best: the on-device model reconstructs hard boundaries cleanly at 2x and 4x, the enlargements the free tool offers."
+        },
+        {
+          "title": "Texture",
+          "body": "Fur, foliage and film grain can come out smoother than the original on any upscaler, ours included. The download is full size with nothing held back, so check the result at 100% before you ship it."
+        },
+        {
+          "title": "Faces",
+          "body": "Small faces upscale plausibly but not magically on any tool. Judge them at 100% before delivery; for portraits that must be flawless, a hand-corrected pass still wins on every lane."
+        },
+        {
+          "title": "Where the paid cloud wins",
+          "body": "Beyond 4x, print-size output and batches of files are cloud-GPU territory, and cloud work spares your battery, your memory and an older laptop. The free browser lane stops at 4x, on purpose."
+        }
+      ]
+    },
+    {
+      "id": "refund-support",
+      "title": "Refund and support conduct buyers report",
+      "body": "Trust is also what happens after a charge, and this page is read before one. Free use costs nothing and needs no account; a paid plan can be cancelled any time, and if a charge goes wrong — duplicated, or a technical failure prevented delivery — you ask for a refund through the [contact form](/contact/) under the [refund terms](/refund/), and requests are answered within a few days. No countdown timers that reset, no blurred preview holding the clean file hostage; if support conduct ever fails that standard, the [contact page](/contact/) is where you hold us to it.",
+      "items": [
+        {
+          "title": "Cancel anytime",
+          "body": "Cancelling stops all future renewals immediately; you keep what the period you paid for covers, and nothing is charged again after that."
+        },
+        {
+          "title": "Refund terms you can read first",
+          "body": "The [refund policy](/refund/) states before you buy when a refund is due and how to request one — not after the charge, in an e-mail thread."
+        },
+        {
+          "title": "Support conduct",
+          "body": "Questions go through the contact form to a monitored inbox, and refund requests are answered within a few days. No ticket black hole, no paywall in front of support."
+        }
+      ]
+    },
+    {
+      "id": "comparison-table",
+      "title": "The comparison table",
+      "body": "Everything above in one grid: the four tests that decide what \"really free\" means, plus the rows buyers ask about most.",
+      "table": {
+        "caption": "The four logged tests, side by side",
+        "columns": [
+          "What we logged",
+          "This site's free browser tool",
+          "Typical paid sites' free lane"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cost to try",
+              "Nothing — no account, no card",
+              "Free with limits; full output sits behind a paid plan"
+            ]
+          },
+          {
+            "cells": [
+              "Bytes uploaded",
+              "0 — it runs on your device",
+              "Your original file is sent to their server"
+            ]
+          },
+          {
+            "cells": [
+              "Watermark on the download",
+              "None",
+              "Common on free lanes; the clean file is the paid one"
+            ]
+          },
+          {
+            "cells": [
+              "Ads in the way",
+              "None",
+              "Full-screen ads, often more than once per file"
+            ]
+          },
+          {
+            "cells": [
+              "Typical wait, 4x",
+              "About 10 seconds in our run — your device decides",
+              "About 22 seconds before the download unlocked"
+            ]
+          },
+          {
+            "cells": [
+              "Max enlargement",
+              "2x and 4x",
+              "Bigger factors on paid tiers"
+            ]
+          },
+          {
+            "cells": [
+              "Batches",
+              "One image at a time",
+              "Queues of files on paid tiers"
+            ]
+          },
+          {
+            "cells": [
+              "Refund terms",
+              "[Refund policy](/refund/), readable before you pay",
+              "Per site — check it before the charge"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-tool",
+      "title": "Try our tool on your own image",
+      "body": "The comparison above is only as good as the tool behind it, so here it is: this site's 2x/4x free image upscaler runs right on this page. Drop in a JPG or PNG, pick a scale, and the finished file downloads full-size — no watermark, no upload, no sign-up. One image to rescue before delivery? This is the fastest honest path to it."
     }
   ],
   "faq": [
     {
       "question": "What does \"really free\" actually mean here?",
-      "answer": "That the first upscale costs you nothing and nothing is held back: no card, no sign-up, and the finished file is yours in full. After the first use, continuing is what the plans are for — the free tier doesn't quietly turn into countdown timers or blurred previews."
+      "answer": "That the upscale costs you nothing and nothing is held back: no card, no sign-up, no watermark, and the finished file is yours in full. Continuing at volume is what the plans are for — the free tier doesn't quietly turn into countdown timers or blurred previews."
     },
     {
       "question": "Will a watermark appear on my download?",
@@ -116,8 +209,12 @@
       "answer": "Not on the free lane. The upscale runs in your browser, and the only time a file ever leaves your device is if you deliberately choose the paid cloud lane — where uploading is how the work gets done."
     },
     {
+      "question": "How can I check these numbers myself?",
+      "answer": "Rerun the tool above on your own image: the on-device run, the 0-byte upload and the clean download are all observable in your own browser — the network tab shows nothing leaving your device. The cloud-side numbers come from our measured runs, described in [the method](#method)."
+    },
+    {
       "question": "When is paying the better deal?",
-      "answer": "When you upscale every week, need enlargements beyond 4x, or process files in batches. The cloud lane covers all three, and the pricing page lays out which plan fits which volume."
+      "answer": "When you upscale every week, need enlargements beyond 4x, or process files in batches. The cloud lane covers all three, and the [pricing page](/pricing/) lays out which plan fits which volume."
     }
   ]
 }
