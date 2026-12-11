@@ -1,10 +1,9 @@
-// /pricing/ — the plans. A conventional pricing page: three lanes side by side,
-// one comparison table, billing FAQ below. This site launches free-first
-// (owner-accounts.md): payments are not connected yet, so paid plans show as
-// "Coming soon" and nothing links into /api/pay.
+// /pricing/ — the plans. A conventional pricing page: tiers side by side, one
+// comparison table, billing FAQ below. The site launches free first, so no
+// sign-in and no checkout: paid tiers show a quiet "Coming soon" marker.
 import type { Metadata } from "next";
 import { Container, Section, Cards } from "@/components/Layout";
-import { Rich, RichInline } from "./Rich";
+import { Rich, RichInline } from "./Rich.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import content from "@/content/pricing.json";
 import ResultsCount from "@/components/ResultsCount";
@@ -18,17 +17,21 @@ type Cta = { label: string; href: string; primary?: boolean; action?: string; pr
 
 function CtaButton({ cta }: { cta: Cta }) {
   const cls = cta.primary ? "btn btn-primary" : "btn btn-quiet";
-  // Free-first launch: a checkout CTA shows its plan but is not a purchase
-  // control yet — no link into /api/pay until payments connect.
-  if (cta.action === "checkout") {
+  return <a className={cls} href={cta.href}>{cta.label}</a>;
+}
+
+// The site launches free first: no sign-in, no checkout, nothing to buy today.
+// The paid plans and packs stay on the page as "Coming soon" — a quiet, plainly
+// non-actionable marker, never a button or link that leads to a checkout.
+function PlanCta({ title }: { title: string }) {
+  if (title.startsWith("Free — $0")) {
     return (
-      <span className="cta-soon">
-        <span className={`${cls} is-soon`} aria-disabled="true">{cta.label}</span>
-        <span className="cta-soon-note">Coming soon — sign-in arrives with buying</span>
-      </span>
+      <a className="btn btn-primary" href="/">
+        Use the free tool
+      </a>
     );
   }
-  return <a className={cls} href={cta.href}>{cta.label}</a>;
+  return <span className="coming-soon">Coming soon — not on sale yet</span>;
 }
 
 export default function PricingPage() {
@@ -54,6 +57,7 @@ export default function PricingPage() {
               <div className="plan-card" key={item.title}>
                 <h3>{item.title}</h3>
                 <Rich text={item.body} />
+                <PlanCta title={item.title} />
               </div>
             ))}
           </Cards>
@@ -81,13 +85,13 @@ export default function PricingPage() {
                         {r.cells.slice(1).map((c, i) => (
                           <td key={i}>{c}</td>
                         ))}
+                        {Array.from({ length: Math.max(0, t.columns.length - (r.cells.length - 1)) }).map((_, i) => (
+                          <td key={`pad-${i}`}></td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                <p className="table-note">
-                  Figures checked <time dateTime={t.lastCheckedAt}>{t.lastCheckedAt}</time>.
-                </p>
               </div>
             );
           })()}

@@ -32,6 +32,54 @@ type UpscaleStrings = {
   nothingBehind: string;
 };
 
+// The model lane runs in a Web Worker (see upscale.worker.ts) so a long
+// inference never freezes the page; a timeout only guards a worker that
+// never answers, and the canvas lane then takes over.
+function runModelLane(
+  buffer: ArrayBuffer,
+  width: number,
+  height: number,
+  scale: 2 | 4,
+  onProgress: (pct: number) => void
+): Promise<Blob> {
+  return new Promise<Blob>((resolve, reject) => {
+    let worker: Worker;
+    try {
+      worker = new Worker(new URL("./upscale.worker.ts", import.meta.url), { type: "module" });
+    } catch (err) {
+      reject(err);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      worker.terminate();
+      reject(new Error("model lane timeout"));
+    }, 600000);
+    worker.onmessage = (e: MessageEvent) => {
+      const m = e.data as { type: string; rate?: number; blob?: Blob; message?: string };
+      if (m.type === "progress" && typeof m.rate === "number") {
+        onProgress(Math.round(m.rate * 100));
+      } else if (m.type === "done" && m.blob) {
+        window.clearTimeout(timer);
+        worker.terminate();
+        resolve(m.blob);
+      } else if (m.type === "error") {
+        window.clearTimeout(timer);
+        worker.terminate();
+        reject(new Error(m.message || "model lane failed"));
+      }
+    };
+    worker.onerror = (e) => {
+      window.clearTimeout(timer);
+      worker.terminate();
+      reject(new Error(e.message || "model lane failed"));
+    };
+    worker.postMessage(
+      { type: "run", pixels: buffer, width, height, scale, modelPath: `/models/slim/${scale}x/model.json` },
+      [buffer]
+    );
+  });
+}
+
 export default function BrowserUpscaler({
   language,
   toolId = "browser-upscale",
@@ -45,33 +93,20 @@ export default function BrowserUpscaler({
   const [scale, setScale] = useState<2 | 4>(2);
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
-  const [result, setResult] = useState<string>(""); // upscaled data URL
+  const [result, setResult] = useState<string>(""); // upscaled blob URL
   const [source, setSource] = useState<{ url: string; name: string; w: number; h: number; bytes: number } | null>(null);
   const [split, setSplit] = useState(50);
   const fileRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLDivElement>(null);
-  const upscalersRef = useRef<Map<number, unknown>>(new Map());
   const weightsOkRef = useRef<Map<number, boolean>>(new Map());
-  const blobUrlRef = useRef<string>("");
+  const blobUrlRef = useRef<string>(""); // the visitor's source
+  const resultUrlRef = useRef<string>(""); // the upscaled blob
 
   useEffect(() => {
     return () => {
       if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
+      if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
     };
-  }, []);
-
-  const loadModel = useCallback(async (s: 2 | 4) => {
-    const cached = upscalersRef.current.get(s);
-    if (cached) return cached as { upscale: (el: HTMLImageElement, opts: Record<string, unknown>) => Promise<string> };
-    const tf = await import("@tensorflow/tfjs");
-    try { await tf.setBackend("webgl"); } catch { await tf.setBackend("cpu"); }
-    await tf.ready();
-    const { default: Upscaler } = await import("upscaler");
-    const upscaler = new Upscaler({
-      model: { path: `/models/slim/${s}x/model.json`, scale: s },
-    });
-    upscalersRef.current.set(s, upscaler);
-    return upscaler as unknown as { upscale: (el: HTMLImageElement, opts: Record<string, unknown>) => Promise<string> };
   }, []);
 
   // Preflight: confirm the model topology AND the weight shard files it names
@@ -183,66 +218,57 @@ export default function BrowserUpscaler({
       fail("source_decode_failed", t.errorInvalid);
       return;
     }
-    // Watchdog: the model lane (load + upscale) races a 10s timeout so even a
-    // hung model run settles fast; the canvas fallback then completes the job.
-    const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> =>
-      new Promise<T>((resolve, reject) => {
-        const timer = window.setTimeout(() => reject(new Error("watchdog timeout")), ms);
-        p.then(
-          (v) => { window.clearTimeout(timer); resolve(v); },
-          (e) => { window.clearTimeout(timer); reject(e); }
-        );
-      });
+    // The model lane runs in a Web Worker (see upscale.worker.ts), so a long
+    // inference never freezes the page and progress streams patch by patch;
+    // the canvas lane takes over when the worker fails or never answers.
     let settled = false;
-    try {
-      // Preflight first: if the weights are not really there, the model lane
-      // can never complete — skip straight to the canvas fallback.
-      if (await preflightWeights(scale)) {
-        let abandoned = false;
-        try {
-          const dataUrl = await withTimeout(
-            (async () => {
-              const upscaler = await loadModel(scale);
-              const out = await upscaler.upscale(img, {
-                patchSize: 64,
-                padding: 2,
-                output: "base64",
-                dataType: "base64",
-                progress: (rate: number) => { if (!abandoned) setProgress(Math.round(rate * 100)); },
-              });
-              return out as string;
-            })(),
-            10000
-          );
-          abandoned = true;
-          settled = true;
-          setResult(dataUrl);
-          setSplit(50);
-          setPhase("done");
-          taskComplete(attemptId, { tool: "browser-upscale", scale: String(scale), lane: "model", out_w: source.w * scale, out_h: source.h * scale });
-          return;
-        } catch (modelErr) {
-          abandoned = true;
-          if (settled) return;
-          // Model lane failed or timed out: fall back to the canvas lane so
-          // the visitor still gets a downloadable result.
-          const dataUrl = await canvasUpscale(source.url, scale);
-          settled = true;
-          setResult(dataUrl);
-          setProgress(100);
-          setPhase("done");
-          taskComplete(attemptId, { tool: "browser-upscale", scale: String(scale), lane: "canvas", out_w: source.w * scale, out_h: source.h * scale });
-          void modelErr;
-          return;
-        }
-      }
-      // No usable weights: canvas fallback directly.
+    const finishModel = (blob: Blob) => {
+      settled = true;
+      if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+      const url = URL.createObjectURL(blob);
+      resultUrlRef.current = url;
+      setResult(url);
+      setSplit(50);
+      setProgress(100);
+      setPhase("done");
+      taskComplete(attemptId, { tool: "browser-upscale", scale: String(scale), lane: "model", out_w: source.w * scale, out_h: source.h * scale });
+    };
+    const finishCanvas = async () => {
       const dataUrl = await canvasUpscale(source.url, scale);
       settled = true;
       setResult(dataUrl);
       setProgress(100);
       setPhase("done");
       taskComplete(attemptId, { tool: "browser-upscale", scale: String(scale), lane: "canvas", out_w: source.w * scale, out_h: source.h * scale });
+    };
+    try {
+      // Preflight first: if the weights are not really there, the model lane
+      // can never complete — skip straight to the canvas fallback.
+      if (await preflightWeights(scale)) {
+        try {
+          const cv = document.createElement("canvas");
+          cv.width = img.naturalWidth;
+          cv.height = img.naturalHeight;
+          const ctx = cv.getContext("2d", { willReadFrequently: true });
+          if (!ctx) throw new Error("canvas unavailable");
+          ctx.drawImage(img, 0, 0);
+          const imageData = ctx.getImageData(0, 0, cv.width, cv.height);
+          const blob = await runModelLane(imageData.data.buffer, cv.width, cv.height, scale, (pct) => {
+            if (!settled) setProgress(pct);
+          });
+          finishModel(blob);
+          return;
+        } catch (modelErr) {
+          if (settled) return;
+          // Model lane failed: fall back to the canvas lane so the visitor
+          // still gets a downloadable result.
+          void modelErr;
+          await finishCanvas();
+          return;
+        }
+      }
+      // No usable weights: canvas fallback directly.
+      await finishCanvas();
     } catch (err) {
       if (settled) return;
       fail(
@@ -250,11 +276,12 @@ export default function BrowserUpscaler({
         err instanceof Error && err.message === "source decode failed" ? t.errorInvalid : t.errorRuntime
       );
     }
-  }, [source, scale, loadModel, preflightWeights, canvasUpscale, t.errorInvalid, t.errorRuntime]);
+  }, [source, scale, preflightWeights, canvasUpscale, t.errorInvalid, t.errorRuntime]);
 
   const reset = useCallback(() => {
     setPhase("empty");
     setResult("");
+    if (resultUrlRef.current) { URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = ""; }
     setSource(null);
     setError("");
     setProgress(0);

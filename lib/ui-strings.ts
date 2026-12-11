@@ -1,70 +1,49 @@
+// The words the site's own code writes, in every language the site serves.
+//
+// Page copy lives in content/*.json. Everything else a visitor reads comes
 // from here: a tool's labels, buttons, placeholders, progress and result
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
 //
+// How a page uses it: the page (a server component) knows its language
 // (the resolved locale's code, or siteConfig.language) and passes
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
+//
+// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // Chrome
-  skipToTool: "Skip to the tool",
-  menuOpen: "Open menu",
-  menuClose: "Close menu",
-
-  // Tool: input
-  toolLabel: "Upscale an image",
-  chooseImage: "Choose an image",
-  chooseAnother: "Choose a different image",
-  dropHere: "Drop it here",
-  dropOver: "Drop to load it",
-  scaleLabel: "Enlarge it",
+  dropTitle: "Choose a photo to enlarge",
+  dropHint: "Drop a JPG, PNG or WebP here, or pick a file from your device. Nothing leaves your browser.",
+  chooseFile: "Choose file",
+  replaceFile: "Replace file",
+  scaleLabel: "Enlarge by",
   scale2x: "2×",
   scale4x: "4×",
-  start: "Enlarge",
-  startWaiting: "Choose an image first",
-  modelNote: "The model (~2 MB) loads once, the first time you enlarge. Your image never leaves the browser.",
-
-  // Tool: progress
-  stageModel: "Loading the upscaling model",
-  stageImage: "Reading your image",
-  stageUpscale: "Enlarging",
+  start: "Upscale image",
+  startNotReady: "Choose an image first",
+  working: "Enlarging…",
   progressLabel: "Progress",
-
-  // Tool: result
-  before: "Original",
-  after: "Enlarged",
-  resultCaption: "{scale} enlargement · {w}×{h}px → {nw}×{nh}px",
+  resultTitle: "Enlarged result",
+  before: "Before",
+  after: "After",
   download: "Download PNG",
-  downloadCaption: "Full resolution, PNG, no watermark",
-  startOver: "Enlarge another image",
-  beforeAfterHint: "Drag the handle to compare the original with the enlargement.",
-
-  // Tool: errors
-  errorTooLarge: "This image is over {limit}. Trim it or pick a smaller one.",
-  errorUnsupported: "That file is not an image we can read. Use a JPG, PNG or WebP.",
-  errorModel: "The model could not load. Check your connection and try again.",
-  errorUnknown: "Something went wrong while enlarging. Try a different image.",
-  errorTooBigMemory: "This image is too large for your device's memory. Try a smaller one or the 2× setting.",
-
-  // Sample
-  sampleLabel: "Try it on a sample",
-  sampleCaption: "Loads a sample photo straight into the tool.",
-
-  // Paid lane (one line, contract's own numbers)
-  cloudLane: "Need 8×, face enhancement or batches of 20? The cloud lane does it — sign in and it runs on credits.",
-  cloudSignIn: "Sign in with Google",
-  cloudUpscale: "Enlarge in the cloud (1 credit)",
-  cloudWorking: "Working in the cloud…",
-  cloudDone: "Cloud result ready",
-  cloudErrorNotConnected: "The cloud lane is not connected yet. Your browser lane still works.",
-  cloudErrorSignIn: "Sign in first — the cloud lane runs on credits for signed-in buyers.",
-  cloudErrorQuota: "Your credits are used up for this period. Add more on the pricing page.",
-  cloudErrorGeneric: "The cloud lane hit a problem. Try again, or use the browser lane.",
+  reset: "Start over",
+  errorInvalid: "That file is not an image the browser can open. Try a JPG, PNG or WebP.",
+  errorRuntime: "The enlargement could not finish — your browser ran out of memory. Try the 2× size or a smaller photo.",
+  dragOver: "Drop the image here",
+  nothingBehind: "The area behind the handle is the original photo; slide to compare.",
+  contactIntro: "Tell us what went wrong or what you need, and we reply by email.",
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Thanks — your message is stored and we will reply by email.",
+  contactFailed: "The message could not be stored. Please try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

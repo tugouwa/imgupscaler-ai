@@ -97,16 +97,16 @@ async function waffoClient(env) {
   return new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
 }
 
-const PLAN_IDS = ["pro", "pro-yearly", "studio", "studio-yearly", "pack-50", "pack-150"];
+const PLAN_IDS = ["pro", "pro-annual", "studio", "studio-annual", "pack-100", "pack-300"];
 // This site's own Waffo products (store STO_0xR3ZGJXMwWA9BD950t9ET), tagged
 // shipsite_project_id=prj_c5ba4119-8e6 in their metadata. One product per tier.
 const TIER_PRODUCTS = {
   pro: "PROD_4vLP25bsG4ot6wFZTg9zuk",
-  "pro-yearly": "PROD_0tRKbQJEvNqvhuvDE0Zcfw",
+  "pro-annual": "PROD_0tRKbQJEvNqvhuvDE0Zcfw",
   studio: "PROD_2JVuMGPZukikc6VYal1VZI",
-  "studio-yearly": "PROD_2AdSkmMtviEvDF7qIUQDvs",
-  "pack-50": "PROD_1WFKMN9Zq96HrBLwCHfaY4",
-  "pack-150": "PROD_4lwe7bdU9CY891hmlFcHaA",
+  "studio-annual": "PROD_2AdSkmMtviEvDF7qIUQDvs",
+  "pack-100": "PROD_6PnEvejZ6zRwr9PZX2yjr5",
+  "pack-300": "PROD_4FgCU9X6Nj9SgObDRGHOK8",
 };
 
 async function plansFromDb(env) {
@@ -202,7 +202,7 @@ async function payPlan(env) {
     provider: "waffo",
     mode: keys.mode,
     keysBound,
-    entry_offer: { tier_id: "pack-50", label: "50 credits — $9 once" },
+    entry_offer: { tier_id: "pro", label: "Pro — $1.99 for your first month (new customers only), then $9.90/month" },
     plans: plans.map((p) => ({
       id: p.id,
       name: p.name,
@@ -226,6 +226,9 @@ async function payCheckout(request, env, url) {
       productId,
       currency: "USD",
       buyerIdentity: session?.user_id || `guest:${crypto.randomUUID()}`,
+      // Pro's intro price ($1.99 first month) is a Waffo promotion code
+      // (perCustomerLimit 1, so it applies to a buyer's first purchase only).
+      ...(planId === "pro" ? { promotionCode: "PRO199" } : {}),
       metadata: {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
         shipsite_tier_id: planId,

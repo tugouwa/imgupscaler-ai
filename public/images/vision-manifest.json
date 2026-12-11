@@ -1,7 +1,35 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T19:02:26.892Z",
+  "updatedAt": "2026-12-09T18:10:18.919Z",
   "assets": {
+    "/images/darkroom-enlarger.png": {
+      "path": "/images/darkroom-enlarger.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A darkroom interior lit by red safelight; an enlarger stands on a counter beside developing trays while a person adjusts the machine.",
+      "subjectTags": [
+        "darkroom",
+        "enlarger",
+        "safelight",
+        "developing-trays",
+        "analog-photography"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T18:10:18.919Z",
+      "sourceEtag": "b1f39a46da8e39b7d807c25d6ccf7873"
+    },
     "/images/desk-hands.png": {
       "path": "/images/desk-hands.png",
       "width": 868,
@@ -113,9 +141,36 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-08T19:02:26.892Z",
       "sourceEtag": "ee2787aa2657212ab060e4113ebb19ed"
+    },
+    "/images/scan-prints.png": {
+      "path": "/images/scan-prints.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A dark metal frame with a glowing lens sits on an orange-lit surface under red light; a faint projected image is visible on the paper beneath.",
+      "subjectTags": [
+        "darkroom",
+        "red-light",
+        "projector",
+        "analog-photography",
+        "paper"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T18:10:18.919Z",
+      "sourceEtag": "56a8ce9a58bf1fd76da0504ca9837aaa"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-08T19:02:26.892Z"
+    "lastVlmSuccessAt": "2026-12-09T18:10:18.919Z"
   }
 }

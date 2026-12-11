@@ -2,9 +2,9 @@
 // page's eye-lander; what to write about sits beside it.
 import type { Metadata } from "next";
 import { Section } from "@/components/Layout";
-import { Rich, RichInline } from "./Rich";
+import { Rich, RichInline } from "./Rich.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import ContactForm from "./contact/ContactForm";
+import ContactForm from "./contact/ContactForm.tsx";
 import content from "@/content/contact.json";
 
 export const metadata: Metadata = {

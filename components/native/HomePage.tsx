@@ -4,8 +4,8 @@
 import Link from "next/link";
 import type { PageContent, SiteConfig } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import BrowserUpscaler from "./upscale/BrowserUpscaler";
-import { RichInline } from "./Rich";
+import BrowserUpscaler from "./upscale/BrowserUpscaler.tsx";
+import { RichInline } from "./Rich.tsx";
 
 export default function HomePage(props: { content: PageContent; config: SiteConfig }) {
   const { content, config } = props;
@@ -73,18 +73,20 @@ export default function HomePage(props: { content: PageContent; config: SiteConf
           }
           if (id === "faq") {
             return (
-              <section key={id} className="shell section section-alt">
-                <h2>{String(section.title)}</h2>
-                {section.body ? <RichText text={String(section.body)} as="p" className="section-lede" /> : null}
-                <div className="faq">
-                  {faq.map((item) => (
-                    <details key={item.question}>
-                      <summary>{item.question}</summary>
-                      <RichText text={item.answer} as="div" className="faq-answer" />
-                    </details>
-                  ))}
-                </div>
-              </section>
+              <div key={id} className="band">
+                <section className="shell section">
+                  <h2>{String(section.title)}</h2>
+                  {section.body ? <RichText text={String(section.body)} as="p" className="section-lede" /> : null}
+                  <div className="faq">
+                    {faq.map((item) => (
+                      <details key={item.question}>
+                        <summary>{item.question}</summary>
+                        <RichText text={item.answer} as="div" className="faq-answer" />
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              </div>
             );
           }
           if (id === "get-started") {
