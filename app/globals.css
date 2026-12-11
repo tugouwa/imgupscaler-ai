@@ -1,46 +1,341 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above swaps Tailwind's own scales for its names (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them), so p-4, max-w-5xl
-   and md: do not exist here. The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+/* Image Upscaler — the site's own look ("safelight workbench").
+   The platform's frame.css owns the geometry: the page's grid lines, the
+   spacing and type scale, control sizes, the band. It carries no colour of
+   its own; this sheet owns every look — the darkroom palette, the two
+   typefaces, flat amber controls, and the tone steps between surfaces.
+   No gradients, no glows, no drawn divider lines: surfaces separate by one
+   tone step, sections by space, and the only drawn line inside the tool is
+   the before/after slider's own. */
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+:root {
+  /* Bridge names the kit's rules and the Paywall cards read onto this
+     design's tokens. */
+  --text-muted: var(--text-quiet);
+  --radius-control: var(--radius-small);
+  --type-heading: var(--font-display);
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+p { text-wrap: pretty; }
+
+a {
+  color: var(--secondary);
+  text-decoration-color: color-mix(in srgb, var(--secondary) 40%, transparent);
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--text); }
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* The skip link is the page's first control. */
+.ss-skip {
+  position: fixed;
+  inset-inline-start: 12px;
+  top: -56px;
+  z-index: 80;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 16px;
+  border-radius: var(--radius-small);
+  text-decoration: none;
+  transition: top 120ms ease;
+}
+.ss-skip:focus { top: 12px; color: var(--on-accent); }
+
+/* ── Chrome: the header row ─────────────────────────────────────────── */
+.ss-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text);
+  text-decoration: none;
+}
+.ss-brand:hover { color: var(--text); }
+.ss-brand img { width: 28px; height: 28px; flex: none; }
+
+.ss-header-nav a:not(.ss-primary) {
+  color: var(--text-quiet);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 6px;
+}
+.ss-header-nav a:not(.ss-primary):hover { color: var(--text); }
+.ss-header-nav a[aria-current="page"]:not(.ss-primary) { color: var(--accent); font-weight: 600; }
+
+/* The header's one primary action, sized for the row. */
+.ss-header .ss-primary { min-height: 40px; padding-inline: 18px; font-size: 15px; }
+
+/* The phone drawer and the dropdowns are real floats: the kit gives them
+   surface and shadow; the look inside is this sheet's. */
+.ss-header-drawer a:not(.ss-primary) {
+  color: var(--text-quiet);
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+.ss-header-drawer a:not(.ss-primary):hover { background: var(--surface-alt); color: var(--text); }
+.ss-header-drawer a[aria-current="page"]:not(.ss-primary) { color: var(--accent); font-weight: 600; }
+
+/* ── First screen: the drawing's left-set headline over the full tool ── */
+.ss-hero > .ss-hero-head {
+  align-items: flex-start;
+  text-align: left;
+}
+.ss-hero-lead { color: var(--text-quiet); }
+
+/* ── Tool bench ─────────────────────────────────────────────────────── */
+/* The frame splits like the drawing: input 5, stage 7. */
+@container ss-tool (min-width: 46rem) {
+  .ss-tool-body[data-split] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+.ss-file-name {
+  color: var(--text-quiet);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ss-drop svg { width: 26px; height: 26px; stroke: var(--secondary); fill: none; }
+.ss-drop.dragover { border-color: var(--accent); background: var(--surface-alt); }
+/* The label is the one control; its inner visual button must not swallow the click. */
+.ss-drop button.ss-secondary { pointer-events: none; }
+
+.ss-scale-label { color: var(--text-quiet); font-size: 15px; font-weight: 600; margin: 0; }
+.ss-scale-pair { display: flex; flex-wrap: wrap; gap: 10px; }
+.ss-scale-pair button.ss-secondary { min-height: 44px; min-width: 64px; padding-inline: 16px; font-size: 15px; }
+
+.ss-privacy-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-quiet);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+.ss-privacy-line svg { flex: none; width: 16px; height: 16px; stroke: var(--accent); fill: none; margin-top: 2px; }
+
+/* Output format: the select is styled in the family; its chevron is drawn as
+   an inline SVG in the markup (no url(), no data:). */
+.ss-select-wrap { position: relative; display: inline-flex; inline-size: 100%; }
+.ss-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  padding-inline-end: 40px;
+}
+.ss-select-wrap .ss-select-chevron {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  inline-size: 14px;
+  block-size: 14px;
+  stroke: var(--text-quiet);
+  fill: none;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ── Stage: empty → working → result ────────────────────────────────── */
+.ss-stage { position: relative; }
+.ss-stage.ss-checker {
+  background-image: conic-gradient(var(--surface-alt) 25%, var(--surface) 0 50%, var(--surface-alt) 0 75%, var(--surface) 0);
+  background-size: 28px 28px;
+}
+.ss-stage-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  margin: 0;
+  color: var(--text-quiet);
+  font-size: 15.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+.ss-progress {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  margin: 0;
+}
+.ss-progress-bar { block-size: 10px; border-radius: 999px; background: var(--background); overflow: hidden; }
+.ss-progress-fill { block-size: 100%; border-radius: inherit; background: var(--accent); transition: width 200ms ease; }
+.ss-progress-label { margin: 0; font-weight: 600; }
+.ss-progress-stages { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.stage-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--background);
+  border-radius: 999px;
+  color: var(--text-quiet);
+  font-size: 14px;
+  padding: 6px 12px;
+}
+.stage-chip.done { color: var(--accent); font-weight: 600; }
+
+/* Before / after: the result is the picture. */
+.ss-stage-media { padding: 16px; display: grid; gap: 12px; }
+.ss-compare { position: relative; margin: 0; }
+.ss-compare-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-small);
+  background: var(--surface-alt);
+}
+.ss-compare-before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  border-radius: var(--radius-small) 0 0 var(--radius-small);
+}
+.ss-compare-before img { display: block; block-size: auto; max-inline-size: none; }
+/* The slider's line and thumb: the one drawn line in the tool, and it moves. */
+.ss-slider-line {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 2px;
+  background: #ffffff;
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+.ss-slider-thumb {
+  position: absolute;
+  top: 50%;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: color-mix(in srgb, #0a0e12 40%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.ss-range { inline-size: 100%; accent-color: var(--accent); }
+
+.ss-stage-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ss-stage-download-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ── Sections below the tool ────────────────────────────────────────── */
+.ss-lead { color: var(--text-quiet); max-inline-size: 620px; }
+
+.ss-figure { margin: 0; display: grid; gap: 8px; }
+.ss-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+.ss-figcaption { font-size: 13.5px; color: var(--text-quiet); margin: 0; line-height: 1.5; }
+
+/* How it works: a plainly numbered list, its steps in the drawing's order. */
+.ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 14px; }
+.ss-steps li { color: var(--text-quiet); padding-inline-start: 6px; }
+.ss-steps li::marker { color: var(--accent); font-weight: 700; }
+.ss-steps strong { color: var(--text); font-weight: 600; }
+
+/* Cards: a surface one tone step from the page, no outline. */
+.ss-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.ss-card h3 { font-size: 18px; }
+.ss-card p { color: var(--text-quiet); font-size: 15px; line-height: 1.55; margin: 0; }
+
+/* Questions: plain rows, the marker in the accent. */
+.ss-faq { display: flex; flex-direction: column; }
+.ss-faq details { padding: 14px 0; }
+.ss-faq summary { font-weight: 600; cursor: pointer; color: var(--text); min-height: 32px; }
+.ss-faq summary::marker { color: var(--accent); }
+.ss-faq summary::-webkit-details-marker { color: var(--accent); }
+.ss-faq p { color: var(--text-quiet); margin: 8px 0 0; max-inline-size: 60ch; }
+
+.ss-aside-note {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
+  color: var(--text-quiet);
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+.ss-aside-note strong { color: var(--text); }
+
+/* The closing: band ground, the one action back at the tool. */
+.ss-closing .ss-closing-action { align-items: center; }
+.ss-alt-cta {
+  color: var(--text-quiet);
+  font-weight: 500;
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ss-alt-cta:hover { color: var(--text); }
+.ss-closing-note { color: var(--text-quiet); font-size: 15px; margin: 0; }
+
+/* ── Footer ─────────────────────────────────────────────────────────── */
+.ss-footer-head {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 15.5px;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+.ss-footer a { color: var(--text-quiet); text-decoration: none; padding-block: 6px; }
+.ss-footer a:hover { color: var(--text); }
+.ss-footer a[aria-current="page"] { color: var(--accent); }
+
+/* ── Motion: results arrive; nothing else pulses ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ss-progress-fill { transition: none; }
+  .ss-skip { transition: none; }
 }

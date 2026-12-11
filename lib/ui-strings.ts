@@ -1,54 +1,116 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Words the site's own code writes for a visitor: states, error messages and
+// their fixes, aria-labels, the header's and the footer's small words, and
+// everything the upscale tool says while it works. This module imports
+// nothing, so a client component that does import it ships only these
+// strings, never lib/site-config.json.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export type UiStrings = typeof en;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+const en = {
+  // ── Chrome ──────────────────────────────────────────────────────────────
+  skipLink: "Skip to content",
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+  navCta: "Upscale now",
+  homeLead:
+    "Drop in a small image and download a clean enlargement — processed on your device, never uploaded.",
+  faqAsideTitle: "The privacy line is on the tool card, not in this FAQ,",
+  faqAsideBody:
+    "because it is the first thing a visitor decides: the free lane never sends your file anywhere.",
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  // ── Contact form ────────────────────────────────────────────────────────
+  contactIntro:
+    "Tell us what broke, or what you need — the form below reaches the owner's inbox.",
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Your message was stored. We reply by email.",
+  contactFailed: "Something went wrong storing your message — try again in a minute.",
+  contactAlert: "Expect a reply within a few days; billing questions take priority.",
+
+  // ── Upscale tool ────────────────────────────────────────────────────────
+  toolLabel: "Upscale an image",
+  dropHint: "or drop a JPG, PNG or WebP here",
+  chooseFile: "Choose file",
+  replaceFile: "Choose another file",
+  scaleLabel: "Scale",
+  scale2x: "2x",
+  scale4x: "4x",
+  startScale: "Upscale {s}x",
+  startNotReady: "Add an image",
+  working: "Upscaling…",
+  progressLabel: "Progress",
+  progressStage: "Enlarging blocks — {pct}%",
+  chipModel: "Model loaded",
+  chipBlocks: "Blocks enlarged",
+  chipStitch: "Stitching output",
+  privacyOnDevice: "Runs on your device — the file is never uploaded.",
+  stageEmpty: "Your before / after comparison will appear here once you run an image.",
+  resultAlt: "{name} enlarged {s}x",
+  before: "Original",
+  after: "Enlarged",
+  downloadFormat: "Download {format} · {w}×{h}",
+  reset: "Start over",
+  moreOptions: "More options",
+  outputFormat: "Output format",
+  dragOver: "Drop the image here",
+  errorInvalid: "That file is not an image the browser can open. Try a JPG, PNG or WebP.",
+  errorRuntime:
+    "The enlargement could not finish — your browser ran out of memory. Try the 2x size or a smaller photo.",
+
+  // ── Paid moments (the site's selling funnel) ────────────────────────────
+  limitTitle: "Your free upscale this month is used up",
+  limitFree: "Free",
+  limitPaid: "Pro",
+  limitWorkaround:
+    "Your result from this session stays above, and the free count resets next month.",
+  cloudTitle: "Want it in seconds, not minutes?",
+  cloudBullet1: "Cloud GPU lane: the same image lands in seconds",
+  cloudBullet2: "Batch up to 8 images at once",
+  cloudBullet3: "100 credits a month — 1 credit = 1 upscaled image",
+  cloudButton: "Try the cloud lane — $1.99 first month",
+  cloudTerms: "Then $9/mo. Cancel anytime.",
+  batchTitle: "Dropping several images at once?",
+  batchBullet1: "The batch lane upscales up to 8 images in one run",
+  batchBullet2: "Runs on cloud GPUs — your own device stops being the limit",
+  batchBullet3: "Comes with 100 credits a month",
+  batchButton: "See the cloud plans",
+  batchTerms: "Pro is $1.99 for your first month, then $9/mo.",
+  offerNotNow: "Not now",
+
+  // ── Pricing page ────────────────────────────────────────────────────────
+  billingLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  billingYearSave: "Save 17%",
+  planMostPopular: "Most popular",
+  planFirstMonth: "first month",
+  planPerMonth: "per month",
+  planOnce: "once",
+  planThen: "then {price}/mo",
+  planBilledYearly: "billed {price} yearly",
+  planSaveCompared: "Save {amount} compared to monthly",
+  planNoSaving: "No difference compared to monthly",
+  planFirstMonthSaving: "Saves {amount} on the first month",
+  tableCheckedPrefix: "Prices and allowances checked",
+
+  // ── Legal documents ─────────────────────────────────────────────────────
+  onThisPage: "On this page",
+  backToProduct: "Upscale an image",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+export type UiLanguage = "en";
+
+const dictionaries: Record<UiLanguage, UiStrings> = { en };
+
+export function uiStringsFor(language?: string): UiStrings {
+  return dictionaries[(language as UiLanguage) ?? "en"] ?? en;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Replaces {placeholders} in a string template with values. */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return template.replace(/\{(\w+)\}/g, (whole, key: string) =>
+    key in values ? String(values[key]) : whole,
+  );
 }

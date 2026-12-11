@@ -36,7 +36,7 @@
     {
       "id": "how-messages-are-handled",
       "title": "How your message is handled",
-      "body": "The form sends your message to the site's own mailbox, where the owner reads every one. Expect a reply within a few days; billing questions take priority. Nothing you send is added to any mailing list."
+      "body": "The form sends your message to the site's own mailbox, where the owner reads every one. Nothing you send is added to any mailing list."
     }
   ],
   "schema": {

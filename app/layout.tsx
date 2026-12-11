@@ -7,6 +7,16 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+// The two typefaces, self-hosted through the bundle (a build-time fontsource
+// import: no runtime request, no CSP dependency, family names exactly as the
+// recipe's tokens spell them — "Familjen Grotesk", "Hanken Grotesk").
+import "@fontsource/familjen-grotesk/500.css";
+import "@fontsource/familjen-grotesk/600.css";
+import "@fontsource/familjen-grotesk/700.css";
+import "@fontsource/hanken-grotesk/400.css";
+import "@fontsource/hanken-grotesk/500.css";
+import "@fontsource/hanken-grotesk/600.css";
+import "@fontsource/hanken-grotesk/700.css";
 
 export const metadata = {
   title: "Shipsite Generated Site",
