@@ -116,7 +116,8 @@ a:hover { color: var(--text); }
   align-items: flex-start;
   text-align: left;
 }
-.ss-hero-lead { color: var(--text-quiet); }
+.ss-hero-lead { color: var(--text-quiet); max-inline-size: 80ch; }
+.ss-pricing-lead, .ss-pricing-head p { color: var(--text-quiet); max-inline-size: 80ch; }
 
 /* ── Tool bench ─────────────────────────────────────────────────────── */
 /* The frame splits like the drawing: input 5, stage 7. */
@@ -348,6 +349,34 @@ a:hover { color: var(--text); }
 .ss-footer a { color: var(--text-quiet); text-decoration: none; padding-block: 6px; }
 .ss-footer a:hover { color: var(--text); }
 .ss-footer a[aria-current="page"] { color: var(--accent); }
+
+/* ── Document pages (privacy, terms, cookies, refund): the page's index as an
+   aside, prose reading at 80ch — the layout kit's measure rule for a doc ── */
+.ss-doc-hero p { max-inline-size: 80ch; }
+.ss-doc { display: grid; gap: var(--ss-group); }
+.ss-doc-toc { align-self: start; min-inline-size: 0; }
+.ss-doc-toc-head { font-weight: 600; color: var(--text); margin: 0 0 8px; }
+.ss-doc-toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ss-doc-toc a { color: var(--text-quiet); text-decoration: none; padding-block: 4px; }
+.ss-doc-toc a:hover { color: var(--text); }
+.ss-doc-body { min-inline-size: 0; display: flex; flex-direction: column; gap: 28px; max-inline-size: 80ch; }
+.ss-doc-section h2 { font-size: 21px; margin: 0 0 10px; }
+.ss-doc-section p { color: var(--text-quiet); line-height: 1.6; margin: 0; }
+.ss-doc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ss-doc-list strong { color: var(--text); font-weight: 600; }
+.ss-doc-list li { color: var(--text-quiet); line-height: 1.6; }
+.ss-doc-back { margin: 8px 0 0; }
+@media (min-width: 64em) {
+  .ss-doc { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); align-items: start; }
+  .ss-doc-body { grid-column: 2; }
+  .ss-doc-toc { position: sticky; top: 24px; }
+}
+
+/* ── Contact page: its reading text shares the document measure (80ch); the
+   form keeps its own width ── */
+.ss-doc-lead { max-inline-size: 80ch; }
+.ss-contact-note { max-inline-size: 80ch; }
+.ss-contact-alert { max-inline-size: 80ch; }
 
 /* ── Motion: results arrive; nothing else pulses ────────────────────── */
 @media (prefers-reduced-motion: reduce) {

@@ -18,7 +18,7 @@
     {
       "id": "method",
       "title": "How we compare: a rerunnable method",
-      "body": "A free lane only deserves the word if it passes four tests at once: it costs nothing to try, the download carries no watermark, no full-screen ads stand between you and the result, and your file is not shipped off to a server. So we measure one job — one JPG or PNG photo, upscaled 4x — through each free lane the same way, and log four numbers: cost to try, bytes uploaded, watermark on the download, and seconds until the finished file saves. The method is rerunnable: the site's own 2x/4x free image upscaler is embedded near the bottom of this page, so you can rerun the on-device half of the measurement on your own image and check every \"this site\" number. Where the paid sites genuinely win, we say so too — see [Quality: edges, texture and faces](#quality) and [The comparison table](#comparison-table).",
+      "body": "A free lane only deserves the word if it passes four tests at once: it costs nothing to try, the download carries no watermark, no full-screen ads stand between you and the result, and your file is not shipped off to a server. So we measure one job — one JPG or PNG photo, upscaled 4x — through each free lane the same way, and log four numbers: cost to try, bytes uploaded, watermark on the download, and seconds until the finished file saves. The method is rerunnable: the site's own 2x/4x free image upscaler is embedded just below on this page, so you can rerun the on-device half of the measurement on your own image and check every \"this site\" number. Where the paid sites genuinely win, we say so too — see [Quality: edges, texture and faces](#quality) and [The comparison table](#comparison-table).",
       "items": [
         {
           "title": "One image, one job",
@@ -33,6 +33,11 @@
           "body": "The tool embedded below is the exact code the on-device measurements come from, running in your browser. Rerun it on your own image and the \"this site\" numbers become your numbers."
         }
       ]
+    },
+    {
+      "id": "try-tool",
+      "title": "Try our tool on your own image",
+      "body": "A comparison is only as good as the tool behind it, so here is ours: this site's 2x/4x free image upscaler runs right on this page, just below. Drop in a JPG or PNG, pick a scale, and the finished file downloads full-size — no watermark, no upload, no sign-up. One image to rescue before delivery? This is the fastest honest path to it."
     },
     {
       "id": "privacy",
@@ -188,11 +193,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "try-tool",
-      "title": "Try our tool on your own image",
-      "body": "The comparison above is only as good as the tool behind it, so here it is: this site's 2x/4x free image upscaler runs right on this page. Drop in a JPG or PNG, pick a scale, and the finished file downloads full-size — no watermark, no upload, no sign-up. One image to rescue before delivery? This is the fastest honest path to it."
     }
   ],
   "faq": [

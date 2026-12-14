@@ -22,7 +22,7 @@ export default function PlansArea({ h1, lead, head, free, monthly, yearly, pack,
   return (
     <section id="plans" className="ss-pricing-plans">
       <header className="ss-pricing-hero">
-        <h1>{h1}</h1>
+        <h1 className="text-display">{h1}</h1>
         <p className="ss-pricing-lead">{lead}</p>
       </header>
       {head}
