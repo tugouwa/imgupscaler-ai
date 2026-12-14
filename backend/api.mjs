@@ -202,7 +202,7 @@ async function payPlan(env) {
     provider: "waffo",
     mode: keys.mode,
     keysBound,
-    entry_offer: { tier_id: "pro", label: "Pro — $1.99 for your first month (new customers only), then $9.90/month" },
+    entry_offer: { tier_id: "pro", label: "Pro — $1.99 for your first month (new customers only), then $9/month" },
     plans: plans.map((p) => ({
       id: p.id,
       name: p.name,
