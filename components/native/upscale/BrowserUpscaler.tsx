@@ -368,7 +368,7 @@ export default function BrowserUpscaler({
   }, [result, outFormat]);
 
   // The pricing contract's entry offer: Pro's first month at $1.99, then
-  // $9.90/mo — the lowest-friction paid way in, straight to its checkout.
+  // $9/mo — the lowest-friction paid way in, straight to its checkout.
   const offer: PaywallOffer = {
     id: "pro-intro",
     tierId: "pro",

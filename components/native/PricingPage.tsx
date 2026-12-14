@@ -18,7 +18,6 @@ type PlanItem = { title: string; body: string };
 type TierHeader = {
   price: string;
   period?: string;
-  struck?: string;
   thenLine?: string;
   billed?: string;
   saving?: string;
@@ -41,11 +40,7 @@ function PlanCard({ item, header, cta, recommended, t }: {
         </span>
         {header.period ? <span className="ss-price-period">{header.period}</span> : null}
       </p>
-      {header.struck ? (
-        <p className="ss-plan-then">
-          <s>${header.struck}</s> {header.thenLine}
-        </p>
-      ) : null}
+      {header.thenLine ? <p className="ss-plan-then">{header.thenLine}</p> : null}
       {header.billed ? <p className="ss-plan-billed">{header.billed}</p> : null}
       <div className="ss-plan-body">
         <RichInline text={item.body} />
@@ -97,9 +92,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           header={{
             price: "1.99",
             period: t.planFirstMonth,
-            struck: "9.90",
-            thenLine: formatMessage(t.planThen, { price: "$9.90" }),
-            saving: formatMessage(t.planFirstMonthSaving, { amount: "$7.91" }),
+            thenLine: formatMessage(t.planThen, { price: "$9" }),
+            saving: formatMessage(t.planFirstMonthSaving, { amount: "$7.01" }),
           }}
           cta={ctaFor("pro")}
           recommended
@@ -125,7 +119,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             price: "7.50",
             period: t.planPerMonth,
             billed: formatMessage(t.planBilledYearly, { price: "$90" }),
-            saving: formatMessage(t.planSaveCompared, { amount: "$28.80" }),
+            saving: formatMessage(t.planSaveCompared, { amount: "$18.00" }),
           }}
           cta={ctaFor("pro-annual")}
           recommended
