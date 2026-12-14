@@ -112,8 +112,40 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Public hashed CSS survives a deploy gap: a copy of every public stylesheet
+// the Worker serves with 200 goes into the edge cache, and a production 404
+// for the exact same hashed URL (an asset the new deployment expects but the
+// assets layer has not picked up yet) is answered with that cached copy
+// instead of a MIME-less miss. Never anything else: preview and dev are
+// untouched, only GET without query, Authorization or Range, only the hashed
+// CSS names (/_next/static/chunks, /_next/static/css, /__shipsite/static,
+// with the recipe-styles prefix), and only a copy this Worker itself stored
+// (X-Shipsite-Style: 1, text/css). Cache availability never blocks delivery.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // API routes are never slash-redirected (contract: a POST keeps its path).
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
@@ -126,7 +158,11 @@ export default {
     }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    const fetched = await env.ASSETS.fetch(request);
+    // Public hashed CSS cache/restore (production only). Awaited before any
+    // response header is applied, so a restored cached copy is served with
+    // this Worker's security headers, its own body and its own status.
+    const response = await retainedStyle(request, fetched, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
