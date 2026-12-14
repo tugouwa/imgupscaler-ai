@@ -21,7 +21,8 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     plausible?: (event: string, options?: { props?: Record<string, string | number | boolean> }) => void;
-    clarity?: (action: string, ...args: unknown[]) => void;
+    // Microsoft Clarity's loader stub carries a queue of pre-load calls.
+    clarity?: ((action: string, ...args: unknown[]) => void) & { q?: unknown[] };
   }
 }
 
