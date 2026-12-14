@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Image Upscaler Plans",
-  "description": "Pro from $9 a month for 100 cloud credits, Studio for 8x output and a priority queue, or a $14.99 credit pack that never expires. Secure checkout, cancel anytime.",
+  "description": "Pro $1.99 for your first month, then $9.90/month, for 100 cloud credits; Studio for 8x output and a priority queue; or a $14.99 credit pack that never expires. Secure checkout, cancel anytime.",
   "h1": "Image Upscaler pricing and plans",
   "heroText": "These plans are for creators and shop owners who enlarge images every week and want the heavy jobs off their own device. The free tool on the home page stays free — plans buy the faster cloud service: more volume, bigger output, batch upscaling and a queue that starts your jobs first.",
   "ctas": [
@@ -57,7 +57,7 @@
         },
         {
           "title": "Pro — for weekly creators",
-          "body": "$1.99 for your first month, then $9/mo (new customers, one per customer). Fast cloud upscaling that finishes in seconds instead of on your device's clock, 100 cloud credits a month (1 credit = 1 upscaled image), batch up to 8 images at once, ad-free workspace. Annual view: $7.50/mo billed $90 yearly — save 17%."
+          "body": "$1.99 for your first month, then $9.90/month (new customers, one per customer). Fast cloud upscaling that finishes in seconds instead of on your device's clock, 100 cloud credits a month (1 credit = 1 upscaled image), batch up to 8 images at once, ad-free workspace. Annual view: $7.50/mo billed $90 yearly — save $28.80 a year (24%)."
         },
         {
           "title": "Studio — for shops and deadlines",
@@ -202,7 +202,7 @@
           {
             "@type": "Offer",
             "name": "Pro monthly",
-            "price": "9.00",
+            "price": "9.90",
             "priceCurrency": "USD",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",

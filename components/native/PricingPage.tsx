@@ -97,9 +97,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           header={{
             price: "1.99",
             period: t.planFirstMonth,
-            struck: "9",
-            thenLine: formatMessage(t.planThen, { price: "$9" }),
-            saving: formatMessage(t.planFirstMonthSaving, { amount: "$7.01" }),
+            struck: "9.90",
+            thenLine: formatMessage(t.planThen, { price: "$9.90" }),
+            saving: formatMessage(t.planFirstMonthSaving, { amount: "$7.91" }),
           }}
           cta={ctaFor("pro")}
           recommended
@@ -125,7 +125,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             price: "7.50",
             period: t.planPerMonth,
             billed: formatMessage(t.planBilledYearly, { price: "$90" }),
-            saving: formatMessage(t.planSaveCompared, { amount: "$18" }),
+            saving: formatMessage(t.planSaveCompared, { amount: "$28.80" }),
           }}
           cta={ctaFor("pro-annual")}
           recommended
