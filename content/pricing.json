@@ -5,35 +5,35 @@
   "heroText": "These plans are for creators and shop owners who enlarge images every week and want the heavy jobs off their own device. The free tool on the home page stays free — plans buy the faster cloud service: more volume, bigger output, batch upscaling and a queue that starts your jobs first.",
   "ctas": [
     {
-      "label": "Get Pro — $1.99 first month, then $9/month (coming soon)",
+      "label": "Get Pro (coming soon)",
   "href": "/pricing/",
   "primary": true,
   "action": "soon",
   "product": "pro"
     },
     {
-      "label": "Get Pro annual — $90 a year, 2 months free (coming soon)",
+      "label": "Get Pro annual (coming soon)",
   "href": "/pricing/",
   "primary": false,
   "action": "soon",
   "product": "pro-annual"
     },
     {
-      "label": "Get Studio — $19/month (coming soon)",
+      "label": "Get Studio (coming soon)",
   "href": "/pricing/",
   "primary": false,
   "action": "soon",
   "product": "studio"
     },
     {
-      "label": "Get Studio annual — $190 a year (coming soon)",
+      "label": "Get Studio annual (coming soon)",
   "href": "/pricing/",
   "primary": false,
   "action": "soon",
   "product": "studio-annual"
     },
     {
-      "label": "Buy 100 credits — $14.99 once (coming soon)",
+      "label": "Buy the credit pack (coming soon)",
   "href": "/pricing/",
   "primary": false,
   "action": "soon",
@@ -57,7 +57,7 @@
         },
         {
           "title": "Pro — for weekly creators",
-          "body": "$1.99 for your first month, then $9/month (new customers, one per customer). Fast cloud upscaling that finishes in seconds instead of on your device's clock, 100 cloud credits a month (1 credit = 1 upscaled image), batch up to 8 images at once, ad-free workspace. Annual view: $7.50/mo billed $90 yearly — save $18.00 a year (17%)."
+          "body": "Fast cloud upscaling that finishes in seconds instead of on your device's clock, 100 cloud credits a month (1 credit = 1 upscaled image), batch up to 8 images at once, ad-free workspace. The price above is the intro rate for new customers, one per customer. Annual view: $7.50/mo billed $90 yearly — save $18.00 a year (17%)."
         },
         {
           "title": "Studio — for shops and deadlines",
@@ -65,7 +65,7 @@
         },
         {
           "title": "100 Credits — for an occasional batch",
-          "body": "$14.99 once. 100 cloud credits that never expire ($0.15 a credit), batch up to 8 images at once, ad-free workspace. Nothing renews."
+          "body": "Credits that never expire ($0.15 a credit), batch up to 8 images at once, ad-free workspace. Nothing renews."
         }
       ]
     },
@@ -180,7 +180,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "The $1.99 first month is charged once and covered by the refund terms in the [refund policy](/refund/); later months can be cancelled so nothing further is billed. A credit pack is a one-time purchase and follows the same policy."
+      "answer": "The discounted first month is charged once and covered by the refund terms in the [refund policy](/refund/); later months can be cancelled so nothing further is billed. A credit pack is a one-time purchase and follows the same policy."
     },
     {
       "question": "What happens when my credits run out?",
