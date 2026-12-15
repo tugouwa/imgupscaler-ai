@@ -8,10 +8,17 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
 import { DataTable } from "./DataTable";
 import BrowserUpscaler from "./upscale/BrowserUpscaler";
+import { LaneFigure, PathFigure, CheckFigure, RefundFigure } from "./figures";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 export default function ComparisonPage({ content, config }: NativeRouteProps) {
+  const figureFor: Record<string, React.ReactNode> = {
+    privacy: <LaneFigure />,
+    "free-limits": <PathFigure />,
+    quality: <CheckFigure />,
+    "refund-support": <RefundFigure />,
+  };
   return (
     <>
       <SiteHeader config={config} />
@@ -36,6 +43,7 @@ export default function ComparisonPage({ content, config }: NativeRouteProps) {
             title={section.title}
             lead={section.body ? <RichInline text={section.body} /> : undefined}
           >
+            {figureFor[section.id]}
             {section.id === "try-tool" ? (
               <BrowserUpscaler strings={uiStringsFor("en")} />
             ) : null}

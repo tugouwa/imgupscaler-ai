@@ -8,6 +8,7 @@
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
+import { BillingFlowFigure } from "./figures";
 import { DataTable } from "./DataTable";
 import PlansArea from "./pricing/PlansArea";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
@@ -192,12 +193,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             title={faq.title}
             lead={faq.body}
             aside={
-              trust ? (
-                <div className="ss-trust">
+              <>
+                {trust ? (
+                  <div className="ss-trust">
                   <h3>{trust.title}</h3>
                   <RichInline text={trust.body} />
-                </div>
-              ) : null
+                  </div>
+                ) : null}
+                <BillingFlowFigure />
+              </>
             }
           >
             <div className="ss-faq">

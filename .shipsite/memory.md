@@ -14,7 +14,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-15 · Site launches free first: the pricing page's five paid plans (Pro, Pro yearly, Studio, Studio yearly, 100-credit pack) show "Coming soon" instead of buy buttons until the payment platform is connected. The free tier keep — why: A repair round found leftover buy-button wiring on the pricing page while payments are not connected yet; it failed the launch check until every paid CTA was turned back into a non-clickable "Coming soon" placeholder. Connect payments first, then restore the b (from run_98f15cc4-468)
 
 ## Open issues
 - 2026-12-15 · Paid checkout wiring is complete in the working tree (content/pricing.json 5 ctas action "checkout" → /api/pay/checkout?plan=…, components/native/PricingPage.tsx renders anchors with data-shipsite-checkout/data-product,  — why: Owner request 付费入口 (P25/B1) is blocked only by the platform floor free_first_entry_points, because the owner has not added GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in unconnected keeps the site free-first); it ships as soon as the owner adds the sign-in key (from run_2a6e2279-043)

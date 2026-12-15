@@ -286,14 +286,16 @@ a:hover { color: var(--text); }
 .ss-lead { color: var(--text-quiet); max-inline-size: 620px; }
 
 .ss-figure { margin: 0; display: grid; gap: 8px; }
-.ss-figure img {
+.ss-figure img,
+.ss-figure svg {
   display: block;
   inline-size: 100%;
   block-size: auto;
   border-radius: var(--radius);
   background: var(--surface-alt);
 }
-.ss-figcaption { font-size: 13.5px; color: var(--text-quiet); margin: 0; line-height: 1.5; }
+.ss-figcaption,
+.ss-figure figcaption { font-size: 13.5px; color: var(--text-quiet); margin: 0; line-height: 1.5; }
 
 /* How it works: a plainly numbered list, its steps in the drawing's order. */
 .ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 14px; }
