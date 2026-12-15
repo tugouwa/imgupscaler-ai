@@ -1,9 +1,10 @@
 // The pricing page: four plan cards side by side on one desktop screen, the
 // monthly/yearly switch over the two subscription cards (both sets stay in
 // the page's HTML), the comparison table with its check date, and the
-// billing FAQ with the trust line beside it. Every price on this page is the
-// pricing contract's own number — the same figure checkout charges for that
-// plan — and each paid plan's call to action goes to that plan's checkout.
+// billing FAQ with the trust line beside it. The site launches free first:
+// every paid plan's call to action is a non-clickable "Coming soon"
+// placeholder (action "soon") until the payment platform is connected —
+// no link into any checkout route. The free tier's CTA is the one real link.
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
