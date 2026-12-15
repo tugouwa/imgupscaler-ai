@@ -237,7 +237,19 @@ async function payCheckout(request, env, url) {
     // The checkout exists as of this line: the Worker records it itself
     // (owner-accounts.md "Events" — checkout_* is never a page-reported event).
     await writeWorkerEvent(env, "checkout_started", "/pricing/", { plan: planId, mode: keys.mode });
-    return json({ checkout_url: result.checkoutUrl ?? result.checkout_url, plan: planId, mode: keys.mode });
+    const checkoutUrl = result.checkoutUrl ?? result.checkout_url;
+    // A visitor who clicks a pricing-page link follows the redirect to the
+    // hosted checkout; a fetch() caller still reads the JSON body.
+    const wantsHtml =
+      (request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate" ||
+      (request.headers.get("accept") || "").includes("text/html");
+    if (wantsHtml && checkoutUrl) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: checkoutUrl, "Cache-Control": "no-store" },
+      });
+    }
+    return json({ checkout_url: checkoutUrl, plan: planId, mode: keys.mode });
   } catch (err) {
     console.warn(`checkout_failed: ${err?.message ?? err}`);
     return json(errorBody("checkout_failed", "The checkout provider refused the request."), 502);
@@ -257,6 +269,7 @@ async function payWebhook(request, env) {
   // Waffo signs every webhook with its own key, one fixed pair per environment:
   // the Test key on the preview, the Production key on production.
   const sig = request.headers.get("x-waffo-signature") || "";
+  const keys = payKeys(env);
   let event;
   try {
     event = client.webhooks.verify(raw, sig, { environment: keys.mode === "test" ? "test" : "prod" });

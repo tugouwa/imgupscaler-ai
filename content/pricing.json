@@ -5,39 +5,34 @@
   "heroText": "These plans are for creators and shop owners who enlarge images every week and want the heavy jobs off their own device. The free tool on the home page stays free — plans buy the faster cloud service: more volume, bigger output, batch upscaling and a queue that starts your jobs first.",
   "ctas": [
     {
-      "label": "Get Pro (coming soon)",
-  "href": "/pricing/",
-  "primary": true,
-  "action": "soon",
-  "product": "pro"
+      "label": "Get Pro — $1.99 first month, then $9/month",
+      "href": "/api/pay/checkout?plan=pro",
+      "primary": true,
+      "product": "pro"
     },
     {
-      "label": "Get Pro annual (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "pro-annual"
+      "label": "Get Pro annual",
+      "href": "/api/pay/checkout?plan=pro-annual",
+      "primary": false,
+      "product": "pro-annual"
     },
     {
-      "label": "Get Studio (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "studio"
+      "label": "Get Studio",
+      "href": "/api/pay/checkout?plan=studio",
+      "primary": false,
+      "product": "studio"
     },
     {
-      "label": "Get Studio annual (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "studio-annual"
+      "label": "Get Studio annual",
+      "href": "/api/pay/checkout?plan=studio-annual",
+      "primary": false,
+      "product": "studio-annual"
     },
     {
-      "label": "Buy the credit pack (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "pack-100"
+      "label": "Buy the credit pack (one-time)",
+      "href": "/api/pay/checkout?plan=pack-100",
+      "primary": false,
+      "product": "pack-100"
     },
     {
       "label": "Try the free tool",
