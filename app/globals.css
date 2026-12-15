@@ -16,6 +16,10 @@
   --text-muted: var(--text-quiet);
   --radius-control: var(--radius-small);
   --type-heading: var(--font-display);
+  /* One reading measure site-wide: the kit's .ss-head and every lead share
+     the 620px column the paragraphs already use, so reading text and its
+     headings share one right edge on every route. */
+  --ss-lead: 620px;
 }
 
 html {
@@ -39,6 +43,8 @@ h1, h2, h3, h4 {
 }
 
 p { text-wrap: pretty; }
+/* Titles and leads break between phrases, so no last line dangles. */
+h1, h2, h3, .ss-lead { text-wrap: balance; }
 
 a {
   color: var(--secondary);
@@ -117,7 +123,10 @@ a:hover { color: var(--text); }
   text-align: left;
 }
 .ss-hero-lead { color: var(--text-quiet); max-inline-size: 80ch; }
-.ss-pricing-lead, .ss-pricing-head p { color: var(--text-quiet); max-inline-size: 80ch; }
+.ss-pricing-lead, .ss-pricing-head p { color: var(--text-quiet); max-inline-size: 62ch; }
+/* Nothing sits beside the pricing page's opening text: centre the column
+   in the container instead of leaving the right half empty. */
+.ss-pricing-hero { max-inline-size: 62ch; margin-inline: auto; }
 
 /* ── Tool bench ─────────────────────────────────────────────────────── */
 /* The frame splits like the drawing: input 5, stage 7. */
@@ -189,11 +198,10 @@ a:hover { color: var(--text); }
 }
 
 /* ── Stage: empty → working → result ────────────────────────────────── */
+/* The stage is a flat fill, never a checkerboard or a card inside the
+   tool's frame: the transparency checkerboard, where a result needs one,
+   is drawn in code as an inline <svg> pattern of two flat surface tones. */
 .ss-stage { position: relative; }
-.ss-stage.ss-checker {
-  background-image: conic-gradient(var(--surface-alt) 25%, var(--surface) 0 50%, var(--surface-alt) 0 75%, var(--surface) 0);
-  background-size: 28px 28px;
-}
 .ss-stage-empty {
   position: absolute;
   inset: 0;

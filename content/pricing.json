@@ -5,39 +5,34 @@
   "heroText": "These plans are for creators and shop owners who enlarge images every week and want the heavy jobs off their own device. The free tool on the home page stays free — plans buy the faster cloud service: more volume, bigger output, batch upscaling and a queue that starts your jobs first.",
   "ctas": [
     {
-      "label": "Get Pro (coming soon)",
-  "href": "/pricing/",
-  "primary": true,
-  "action": "soon",
-  "product": "pro"
+      "label": "Coming soon",
+      "href": "",
+      "action": "soon",
+      "product": "pro"
     },
     {
-      "label": "Get Pro annual (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "pro-annual"
+      "label": "Coming soon",
+      "href": "",
+      "action": "soon",
+      "product": "pro-annual"
     },
     {
-      "label": "Get Studio (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "studio"
+      "label": "Coming soon",
+      "href": "",
+      "action": "soon",
+      "product": "studio"
     },
     {
-      "label": "Get Studio annual (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "studio-annual"
+      "label": "Coming soon",
+      "href": "",
+      "action": "soon",
+      "product": "studio-annual"
     },
     {
-      "label": "Buy the credit pack (coming soon)",
-  "href": "/pricing/",
-  "primary": false,
-  "action": "soon",
-  "product": "pack-100"
+      "label": "Coming soon",
+      "href": "",
+      "action": "soon",
+      "product": "pack-100"
     },
     {
       "label": "Try the free tool",

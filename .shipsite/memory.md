@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-15 · Paid checkout is enabled in copy but not yet chargeable: Waffo store STO_0xR3ZGJXMwWA9BD950t9ET has 12 wrong-price duplicate products to archive, contract products not yet created, TIER_PRODUCTS in backend/api.mjs still  (from run_7cc000ce-1ea)
 - 2026-12-10 · 设计阶段 render_draft 连续两轮被 owner_browser_unavailable:daily_allowance_spent 挡住：首页草稿已通过 self_check_draft（empty/working/done 三态），首屏渲染待浏览器配额恢复后由下一轮（建站前）补渲染。 — why: 站长 Cloudflare 浏览器日配额耗尽，平台限制非设计缺陷；设计契约本身已通过 check_design（0 findings）。 (from run_f6b1981a-38d-design)
 - 2026-12-08 · render_draft 与 browse 在本站被 owner_browser_unavailable:daily_allowance_spent 挡住：首页草稿已写入运行记录并通过 self_check_draft，后续轮次先用 self_check_draft，浏览器配额恢复后再补渲染。 — why: 站长 Cloudflare 浏览器日配额耗尽，渲染属平台限制非设计缺陷；设计契约本身已通过 check_design。 (from run_d19e3392-9a4-design)
 

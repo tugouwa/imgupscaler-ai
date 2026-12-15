@@ -1308,7 +1308,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-EWF0DW0NXC"
+    "ga4": "G-EWF0DW0NXC",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "photo-upscaler.com"
+    }
   },
   "googleSiteVerification": "3QOpPrnMvpP9MR_fAyKUcLRMiTsEQDzIcUPQnLkblw0"
 }

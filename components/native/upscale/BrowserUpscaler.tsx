@@ -498,7 +498,7 @@ export default function BrowserUpscaler({
       </div>
 
       <div className="ss-tool-part">
-        <div className="ss-stage ss-checker" aria-live="polite">
+        <div className="ss-stage" aria-live="polite">
           {phase === "empty" && !error ? <p className="ss-stage-empty">{t.stageEmpty}</p> : null}
           {phase === "working" ? (
             <div className="ss-progress">
