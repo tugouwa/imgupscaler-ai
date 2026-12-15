@@ -8,10 +8,11 @@ import { HeroTool, Section } from "@/components/Layout";
 import BrowserUpscaler from "./upscale/BrowserUpscaler";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich, RichInline } from "./Rich";
+import { DataTable } from "./DataTable";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { UiStrings } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import type { PageImage, PageSection } from "@/lib/content";
+import type { PageImage, PageSection, PageTable } from "@/lib/content";
 
 function Figure({ image }: { image: PageImage }) {
   return (
@@ -78,6 +79,19 @@ function UseCases({ section }: { section: PageSection }) {
   );
 }
 
+// Every cell states a fact the site's copy already states (the free tier on
+// the pricing page, the tool's own labels): one table is the eye's landing
+// place for the Questions section.
+const glanceTable: PageTable = {
+  columns: ["What", "The free browser tool"],
+  rows: [
+    { cells: ["Scale", "2x or 4x"] },
+    { cells: ["Formats in", "JPG, PNG or WebP"] },
+    { cells: ["Download", "Full-resolution PNG, no watermark"] },
+    { cells: ["Where it runs", "In your browser — the file never leaves your device"] },
+  ],
+};
+
 function Questions({
   section,
   faq,
@@ -93,9 +107,12 @@ function Questions({
       title={section.title}
       lead={section.body}
       aside={
-        <p className="ss-aside-note">
-          <strong>{t.faqAsideTitle}</strong> {t.faqAsideBody}
-        </p>
+        <>
+          <DataTable table={glanceTable} />
+          <p className="ss-aside-note">
+            <strong>{t.faqAsideTitle}</strong> {t.faqAsideBody}
+          </p>
+        </>
       }
     >
       <div className="ss-faq">

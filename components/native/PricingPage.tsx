@@ -166,11 +166,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           strings={{ label: t.billingLabel, monthly: t.billingMonthly, yearly: t.billingYearly, yearSave: t.billingYearSave }}
         />
         {comparison ? (
-          <Section
-            id="comparison"
-            title={comparison.title}
-            lead={<RichInline text={comparison.body} />}
-          >
+          <Section id="comparison" title={comparison.title}>
             {comparison.table ? (
               <DataTable
                 table={comparison.table}
@@ -184,6 +180,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 }
               />
             ) : null}
+            <p className="ss-lead">
+              <RichInline text={comparison.body} />
+            </p>
           </Section>
         ) : null}
         {faq ? (
