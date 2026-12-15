@@ -56,7 +56,45 @@
           "title": "Free use needs no account",
           "body": "No sign-up, no card, no e-mail handed over before the first run — and nothing about your image left anywhere to link an account back to."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where your image goes on each lane",
+        "columns": [
+          "Question",
+          "Free lane on this site",
+          "Typical paid cloud tools"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Bytes uploaded",
+              "0 — the upscale runs in a Web Worker inside your browser",
+              "Your file is sent to their server"
+            ]
+          },
+          {
+            "cells": [
+              "Stored or seen by us",
+              "Never — nothing is left to link an account back to",
+              "A server-side copy of your original"
+            ]
+          },
+          {
+            "cells": [
+              "Account or card first",
+              "No sign-up, no card, no e-mail",
+              "Often a sign-up before the free run"
+            ]
+          },
+          {
+            "cells": [
+              "Where uploading happens",
+              "Nowhere on the free lane; the paid cloud lane labels it before you choose it",
+              "Uploading is how the work gets done"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "free-limits",
@@ -79,7 +117,45 @@
           "title": "The wait you trade",
           "body": "About 22 seconds passed before a free download unlocked on the cloud tools we tested. The on-device run finished the same 4x test image in about 10 seconds; your device's speed decides, so we publish the measurement rather than promise a clock."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the free run costs and asks",
+        "columns": [
+          "What you check before a run",
+          "This site's free lane",
+          "Typical paid sites' free lane"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cost to try",
+              "First use free — no sign-up, no card, no download gate",
+              "Free with limits; the clean output sits behind a paid plan"
+            ]
+          },
+          {
+            "cells": [
+              "The download",
+              "Full size, no watermark, no resolution wall",
+              "Often a small, blurred version until you pay"
+            ]
+          },
+          {
+            "cells": [
+              "Ads in the way",
+              "None",
+              "Full-screen ads, often more than once per file"
+            ]
+          },
+          {
+            "cells": [
+              "Wait before download, 4x",
+              "About 10 seconds in our run — your device decides",
+              "About 22 seconds before the download unlocked"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "quality",
@@ -102,7 +178,45 @@
           "title": "Where the paid cloud wins",
           "body": "Beyond 4x, print-size output and batches of files are cloud-GPU territory, and cloud work spares your battery, your memory and an older laptop. The free browser lane stops at 4x, on purpose."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What upscales cleanly, and what to check",
+        "columns": [
+          "Content",
+          "How the on-device model handles it",
+          "What to do before delivery"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Edges, text, architecture",
+              "Reconstructs hard boundaries cleanly at 2x and 4x",
+              "Ship it after a normal look"
+            ]
+          },
+          {
+            "cells": [
+              "Fur, foliage, film grain",
+              "Can come out smoother than the original on any upscaler",
+              "Check the result at 100% before you ship it"
+            ]
+          },
+          {
+            "cells": [
+              "Small faces",
+              "Upscale plausibly but not magically on any tool",
+              "Judge them at 100%; for flawless portraits a hand-corrected pass still wins"
+            ]
+          },
+          {
+            "cells": [
+              "Beyond 4x, print sizes, batches",
+              "Not on the free browser lane — it stops at 4x, on purpose",
+              "That is cloud-GPU territory, on the paid plans"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "refund-support",
@@ -121,7 +235,38 @@
           "title": "Support conduct",
           "body": "Questions go through the contact form to a monitored inbox, and refund requests are answered within a few days. No ticket black hole, no paywall in front of support."
         }
-      ]
+      ],
+      "table": {
+        "caption": "After a charge: the conduct this page promises",
+        "columns": [
+          "Moment",
+          "What happens here",
+          "The conduct buyers fear"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cancelling",
+              "Stops all future renewals immediately; you keep what the period you paid for covers",
+              "Countdown timers that reset"
+            ]
+          },
+          {
+            "cells": [
+              "A charge gone wrong",
+              "A refund through the contact form, under the refund terms",
+              "A blurred preview holding the clean file hostage"
+            ]
+          },
+          {
+            "cells": [
+              "Asking for a refund",
+              "Answered within a few days, through a monitored inbox",
+              "A ticket black hole, a paywall in front of support"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "comparison-table",
