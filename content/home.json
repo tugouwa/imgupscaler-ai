@@ -19,23 +19,23 @@
     {
       "id": "how-it-works",
       "title": "How the upscale works",
-      "body": "Four steps, all of them on your own machine.",
+      "body": "Three steps, no software to install. Everything happens on your device.",
       "steps": [
         {
           "title": "Add your image",
-          "body": "Drop in a JPG or PNG, or click to pick one from your folder. Nothing is sent anywhere yet."
+          "body": "Drop in a JPG or PNG, or click to pick one from your folder. The file opens straight into the page — nothing is sent anywhere yet."
         },
         {
           "title": "Choose 2x or 4x",
-          "body": "2x stays close to the original; 4x when you need a much larger file from a small source."
+          "body": "Pick 2x upscale for a doubling that stays close to the original, or 4x when you need a much larger file from a small source."
         },
         {
           "title": "Run the upscale",
-          "body": "An open-source ESRGAN neural model rebuilds edges and texture as it enlarges — locally, so a large 4x pass can take a minute."
+          "body": "An ESRGAN neural model, an open-source image restoration network with about 38,000 stars on GitHub, reconstructs edges and texture while it enlarges. It runs locally, so a 4x pass on a large image can take a minute on an older machine."
         },
         {
           "title": "Download, no watermark",
-          "body": "Save the full-resolution result as a PNG — complete, unmarked, never uploaded."
+          "body": "Save the full-resolution result as a PNG. It is your image, complete and unmarked, and it was never uploaded in the first place."
         }
       ],
       "image": {
@@ -48,15 +48,15 @@
     {
       "id": "use-cases",
       "title": "What people enlarge",
-      "body": "The same free 2x and 4x passes serve very different jobs.",
+      "body": "The same free 2x and 4x passes serve very different jobs. Here is where the result earns its keep.",
       "items": [
         {
           "title": "Anime art and illustrations",
-          "body": "Line art and flat colour survive enlargement well, so edges stay crisp instead of smearing into blur."
+          "body": "Line art and flat colour survive enlargement well, so an anime image upscaler pass keeps edges crisp instead of smearing them into blur."
         },
         {
           "title": "Shop product photos",
-          "body": "A phone snapshot turned into a 4x file meets marketplace resolution requirements."
+          "body": "A phone snapshot turned into a 4x file meets marketplace resolution requirements and still looks sharp at listing size."
         },
         {
           "title": "Old prints and scans",
@@ -64,7 +64,7 @@
         },
         {
           "title": "Batch upscaling for deadlines",
-          "body": "One image at a time is the free path. For a whole set, the paid plans batch up to 8 images on our server — see the [plans](/pricing/)."
+          "body": "One image at a time is the free path. When a whole set needs work, the paid plans add batch upscaling of up to 8 images on our server — see the [plans](/pricing/) for that."
         }
       ]
     },
@@ -88,19 +88,23 @@
   "faq": [
     {
       "question": "What happens to my image on the paid cloud service?",
-      "answer": "The free upscale never uploads anything. Paid plans run your image through a stronger cloud model and return it as a temporary download link — details on the [privacy page](/privacy/)."
+      "answer": "The free upscale never uploads anything. The paid plans are different: they send your image to our server, which uses a stronger cloud model that finishes large jobs faster than a phone or laptop can. The file is processed for that request and the result is handed back through a temporary download link. Details are on the [privacy page](/privacy/)."
+    },
+    {
+      "question": "How long does a 4x upscale take?",
+      "answer": "It depends on your device and the image size: a small file finishes in seconds, a large one can take a minute or two of visible progress. This is slower than paid rivals, which is the price of the file never leaving your machine — independent testers logged a roughly 22-second wait on a rival cloud tool on 16 Oct 2026 ([the review](https://realtest.org/zh/reviews/image-upscaler/imgupscaler.com/))."
     },
     {
       "question": "Can I use the upscaled images commercially?",
-      "answer": "Yes — in a shop listing, a print run or client work, on the same terms as the original file, provided you hold the rights to the source image. Specifics in the [terms of service](/terms/)."
+      "answer": "Yes. The result is yours to use in a shop listing, a print run or client work, on the same terms as the original file. You must hold the rights to the source image — an enlarged photo of someone else's copyrighted work is still their work. The specifics live in the [terms of service](/terms/)."
     },
     {
       "question": "What if a result looks wrong?",
-      "answer": "Write through the form on the [contact page](/contact/) with the file's rough size and what you expected to see; a wrong-looking result is also worth a retry at 2x before 4x."
+      "answer": "Enlargement can misjudge detail on unusual images, and if it does we want to know. Write through the form on the [contact page](/contact/) and include the original file's rough size and what you expected the result to show. Wrong-looking results are also worth a retry at 2x before trying 4x."
     },
     {
       "question": "Why does a very small image come out soft?",
-      "answer": "AI upscaling reconstructs plausible detail; it cannot invent detail that was never captured. A tiny, pixelated source gets a clean enlargement but not readable faces or text — sharp sources come out dramatically better."
+      "answer": "AI image upscaling reconstructs plausible detail; it cannot invent detail that was never captured. A tiny, heavily pixelated source gets a smooth, clean enlargement rather than readable faces or text. Sources that are reasonably sharp to begin with — most screenshots, scans and phone photos — come out dramatically better."
     }
   ],
   "schema": {
@@ -128,6 +132,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The free upscale never uploads anything. The paid plans send your image to our server, which uses a stronger cloud model; it is processed for that request and the result comes back through a temporary download link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a 4x upscale take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on your device and image size, from seconds for a small file to a minute or two of visible progress for a large one."
             }
           },
           {
