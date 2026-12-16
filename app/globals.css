@@ -128,6 +128,46 @@ a:hover { color: var(--text); }
    in the container instead of leaving the right half empty. */
 .ss-pricing-hero { max-inline-size: 62ch; margin-inline: auto; }
 
+/* ── Billing switch: a segmented control with a pressed state ──────────
+   Two separate buttons, one gap between them, and the selected one takes
+   the flat amber fill so pressed and resting read apart at a glance. */
+.ss-billing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: var(--space-m);
+}
+.ss-billing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 18px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-quiet);
+  background: var(--surface-alt);
+  border: 1px solid var(--border, #ccc);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+.ss-billing-btn:hover { color: var(--text); border-color: var(--secondary); }
+.ss-billing-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-billing-btn.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.ss-billing-save {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
 /* ── Tool bench ─────────────────────────────────────────────────────── */
 /* The frame splits like the drawing: input 5, stage 7. */
 @container ss-tool (min-width: 46rem) {

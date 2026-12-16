@@ -223,6 +223,19 @@
       "navLabel": "Comparison",
       "lastModified": "2026-12-11",
       "canonical": "/comparison/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Image Upscaler – A Free Browser-Based Image Upscaler",
+      "description": "Who is behind Image Upscaler and how the free browser-based upscaler works: your image is enlarged on your own device, nothing is uploaded, no account is needed, and the tool is free to try.",
+      "index": true,
+      "navLabel": "About us",
+      "lastModified": "2026-12-15",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -1272,6 +1285,10 @@
       "title": "Support",
       "links": [
         {
+          "label": "About us",
+          "href": "/about/"
+        },
+        {
           "label": "Contact",
           "href": "/contact/"
         },
@@ -1301,9 +1318,8 @@
   ],
   "footerNote": "Image Upscaler is an independent site run by its owner and is not affiliated with ImgUpscaler, iLoveIMG or Upscayl. Enlargement reconstructs detail by prediction; results depend on your source image.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },
