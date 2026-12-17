@@ -179,6 +179,33 @@ a:hover { color: var(--text); }
   background: color-mix(in srgb, currentColor 16%, transparent);
 }
 
+/* ── Plan cards on .ss-plans (the kit's grid): the billing switch keeps both
+   subscription sets in the page's HTML, one per slot, and each visible slot
+   passes its cards through to the grid so four cards sit side by side ── */
+.ss-plan-slot { display: contents; }
+.ss-plan-slot[hidden] { display: none; }
+.ss-plan-flag {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ss-plan-saving { font-size: var(--step--1); font-weight: 600; color: var(--accent); }
+.ss-plan-body { color: var(--text-quiet); }
+/* The paid plans' placeholder until payments connect: it holds the action
+   slot but reads as a notice, not a button. */
+.ss-plan-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--ss-control, 44px);
+  color: var(--text-quiet);
+  font-weight: 600;
+  border: 1px dashed color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: var(--radius-small, 8px);
+}
+
 /* ── Tool bench ─────────────────────────────────────────────────────── */
 /* The frame splits like the drawing: input 5, stage 7. */
 @container ss-tool (min-width: 46rem) {

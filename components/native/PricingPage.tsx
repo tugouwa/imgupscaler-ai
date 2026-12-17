@@ -33,32 +33,34 @@ function PlanCard({ item, header, cta, recommended, t }: {
   t: ReturnType<typeof uiStringsFor>;
 }) {
   return (
-    <article className={"ss-plan" + (recommended ? " is-recommended" : "")}>
+    <article className="ss-plan" data-featured={recommended ? "" : undefined}>
       {recommended ? <p className="ss-plan-flag">{t.planMostPopular}</p> : null}
       <h3 className="ss-plan-name">{item.title}</h3>
       <p className="ss-plan-price">
-        <span className="ss-price-big">
+        <span className="ss-plan-amount">
           ${header.price}
         </span>
-        {header.period ? <span className="ss-price-period">{header.period}</span> : null}
+        {header.period ? <span className="ss-plan-period">{header.period}</span> : null}
       </p>
-      {header.thenLine ? <p className="ss-plan-then">{header.thenLine}</p> : null}
-      {header.billed ? <p className="ss-plan-billed">{header.billed}</p> : null}
+      {header.thenLine ? <p className="ss-plan-terms">{header.thenLine}</p> : null}
+      {header.billed ? <p className="ss-plan-terms">{header.billed}</p> : null}
       <div className="ss-plan-body">
         <RichInline text={item.body} />
       </div>
-      {cta ? (
-        cta.action === "soon" ? (
-          <p className="ss-plan-cta ss-plan-soon">{cta.label}</p>
-        ) : (
-          <a
-            className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
-            href={cta.href}
-          >
-            {cta.label}
-          </a>
-        )
-      ) : null}
+      <div className="ss-plan-action">
+        {cta ? (
+          cta.action === "soon" ? (
+            <p className="ss-plan-cta ss-plan-soon">{cta.label}</p>
+          ) : (
+            <a
+              className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
+              href={cta.href}
+            >
+              {cta.label}
+            </a>
+          )
+        ) : null}
+      </div>
       {header.saving ? <p className="ss-plan-saving">{header.saving}</p> : null}
     </article>
   );
@@ -116,7 +118,13 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     <>
       {items[1] ? (
         <PlanCard
-          item={items[1]}
+          // A19: the monthly card below keeps the approved body ("300 cloud credits a
+          // month…"); the yearly card restates only its own billing change, so the
+          // fact is stated once on the page.
+          item={{
+            ...items[1],
+            body: formatMessage(t.planYearlyBody, { price: "$90", monthly: "$9" }),
+          }}
           header={{
             price: "7.50",
             period: t.planPerMonth,
@@ -130,7 +138,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       ) : null}
       {items[2] ? (
         <PlanCard
-          item={items[2]}
+          item={{
+            ...items[2],
+            body: formatMessage(t.planYearlyBody, { price: "$190", monthly: "$19" }),
+          }}
           header={{
             price: "15.83",
             period: t.planPerMonth,

@@ -91,6 +91,7 @@ const en = {
   planThen: "{price}/month after",
   planBilledYearly: "billed {price} yearly",
   planSaveCompared: "Save {amount} compared to monthly",
+  planYearlyBody: "The same plan with one change: a single bill of {price} a year instead of {monthly} every month.",
   planNoSaving: "No difference compared to monthly",
   planFirstMonthSaving: "Saves {amount} on the first month",
   tableCheckedPrefix: "Prices and allowances checked",

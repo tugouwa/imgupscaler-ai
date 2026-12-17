@@ -1317,13 +1317,13 @@
     }
   ],
   "footerNote": "Image Upscaler is an independent site run by its owner and is not affiliated with ImgUpscaler, iLoveIMG or Upscayl. Enlargement reconstructs detail by prediction; results depend on your source image.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-EWF0DW0NXC",
     "cloudflare": "6f549ffddff549ac869e78b7df718621",

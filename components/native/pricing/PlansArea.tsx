@@ -45,7 +45,9 @@ export default function PlansArea({ h1, lead, head, free, monthly, yearly, pack,
           <span className="ss-billing-save">{strings.yearSave}</span>
         </button>
       </div>
-      <div className="ss-plans-grid">
+      {/* The kit's .ss-plans grid lays the cards out; the slots pass their
+          cards through to it with display:contents. */}
+      <div className="ss-plans">
         {free}
         <div className="ss-plan-slot" hidden={billing !== "month"}>{monthly}</div>
         <div className="ss-plan-slot" hidden={billing !== "year"}>{yearly}</div>
