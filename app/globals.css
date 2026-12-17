@@ -48,10 +48,21 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
 
 a {
   color: var(--secondary);
+  /* A link is distinguishable without colour alone (preflight inherits
+     `none`): every body link keeps its underline. */
+  text-decoration-line: underline;
   text-decoration-color: color-mix(in srgb, var(--secondary) 40%, transparent);
   text-underline-offset: 3px;
 }
 a:hover { color: var(--text); }
+
+/* `overflow-wrap: anywhere` is inherited from some content wrappers, and on a
+   table cell it does worse than break long words: it lowers the column's
+   min-content width, so an auto-layout column collapses below its longest word
+   and cell text is squeezed to a few characters a line (/comparison at 390px).
+   Cells keep normal wrapping; a table too wide for the screen scrolls inside
+   its .ss-scroll box instead. */
+:where(main, .ss-section, .ss-container, .ss-tool) :where(th, td) { overflow-wrap: normal; }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
 

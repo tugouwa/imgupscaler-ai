@@ -15,8 +15,8 @@ export function DataTable({
   checked?: React.ReactNode;
 }) {
   return (
-    <div className="ss-table-wrap">
-      <table className="ss-table">
+    <div className="ss-scroll">
+      <table>
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
           <tr>
