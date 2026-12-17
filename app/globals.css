@@ -56,6 +56,14 @@ a {
 }
 a:hover { color: var(--text); }
 
+/* `overflow-wrap: anywhere` is inherited from some content wrappers, and on a
+   table cell it does worse than break long words: it lowers the column's
+   min-content width, so an auto-layout column collapses below its longest word
+   and cell text is squeezed to a few characters a line (/comparison at 390px).
+   Cells keep normal wrapping; a table too wide for the screen scrolls inside
+   its .ss-scroll box instead. */
+:where(main, .ss-section, .ss-container, .ss-tool) :where(th, td) { overflow-wrap: normal; }
+
 ::selection { background: var(--accent); color: var(--on-accent); }
 
 /* The skip link is the page's first control. */
