@@ -15,8 +15,8 @@ import type { NativeRouteProps } from "./registry";
 export default function ComparisonPage({ content, config }: NativeRouteProps) {
   const figureFor: Record<string, React.ReactNode> = {
     privacy: <LaneFigure />,
-    "free-limits": <PathFigure />,
-    quality: <CheckFigure />,
+    "free-quotas": <PathFigure />,
+    verdict: <CheckFigure />,
     "refund-support": <RefundFigure />,
   };
   return (
@@ -25,7 +25,7 @@ export default function ComparisonPage({ content, config }: NativeRouteProps) {
       <main id="main">
         <div className="ss-hero">
           <header className="ss-hero-head">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             <p className="ss-hero-lead">
               <RichInline text={content.heroText} />
             </p>
