@@ -1323,8 +1323,10 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-EWF0DW0NXC",
+    "cloudflare": "6f549ffddff549ac869e78b7df718621",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "photo-upscaler.com"
