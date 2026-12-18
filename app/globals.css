@@ -279,7 +279,7 @@ a:hover { color: var(--text); }
 /* The stage is a flat fill, never a checkerboard or a card inside the
    tool's frame: the transparency checkerboard, where a result needs one,
    is drawn in code as an inline <svg> pattern of two flat surface tones. */
-.ss-stage { position: relative; }
+.ss-stage { position: relative; min-block-size: clamp(12rem, 36svh, 20rem); }
 .ss-stage-empty {
   position: absolute;
   inset: 0;

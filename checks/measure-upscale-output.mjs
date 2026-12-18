@@ -158,8 +158,11 @@ try {
   if (sharp) {
     const meta = await sharp(buf).metadata();
     const stats = await sharp(buf).stats();
-    const stdev = Math.max(...stats.channels.map((c) => c.stdev));
-    const mean = stats.channels.map((c) => c.mean);
+    // RGB channels only: the exported PNG keeps an opaque alpha channel whose
+    // mean is 255 by design, which says nothing about detail.
+    const rgb = stats.channels.slice(0, 3);
+    const stdev = Math.max(...rgb.map((c) => c.stdev));
+    const mean = rgb.map((c) => c.mean);
     measure(
       "output holds real detail",
       stdev > 3 && Math.min(...mean) > 5 && Math.max(...mean) < 250,

@@ -175,10 +175,10 @@ export default function BrowserUpscaler({
     try {
       const res = await fetch(`/models/slim/${s}x/model.json`);
       if (!res.ok) return false;
-      const manifest = (await res.json()) as { weightSpecs?: { paths?: string[] }[] };
-      const paths = (manifest.weightSpecs ?? []).flatMap((spec) => spec.paths ?? []);
+      const manifest = (await res.json()) as { weightsManifest?: { paths?: string[] }[] };
+      const paths = (manifest.weightsManifest ?? []).flatMap((spec) => spec.paths ?? []);
       for (const p of paths) {
-        const shard = await fetch(`/models/slim/${s}x/${p}`, { method: "HEAD" });
+        const shard = await fetch(`/models/slim/${s}x/${p}`);
         if (!shard.ok) return false;
       }
       weightsOkRef.current.set(s, true);
@@ -289,7 +289,9 @@ export default function BrowserUpscaler({
             return;
           } catch (modelErr) {
             if (settled) return;
-            void modelErr;
+            // One diagnostic line: the canvas lane covers the visitor, but a
+            // model-lane failure is worth a warn line to debug by.
+            console.warn("[upscale] model lane failed:", modelErr);
             // The model lane failed on this device — the canvas lane still
             // gives a downloadable enlargement.
             const dataUrl = await canvasUpscale(source.url, scale);
@@ -382,6 +384,7 @@ export default function BrowserUpscaler({
       data-tool-state={phase}
       data-state={phase === "empty" ? "idle" : phase === "done" ? "success" : phase}
     >
+      <div className="ss-tool-body" data-split>
       <div className="ss-tool-part">
         <label
           className={"ss-drop" + (dragOver ? " dragover" : "")}
@@ -541,7 +544,7 @@ export default function BrowserUpscaler({
                 href={downloadUrl || result}
                 download={outName}
                 data-tool-download
-                data-download="png"
+                data-download={outFormat}
                 onClick={() =>
                   trackExport({ tool: toolId, scale: String(scale), format: outFormat })
                 }
@@ -567,6 +570,7 @@ export default function BrowserUpscaler({
             ) : null}
           </>
         ) : null}
+      </div>
       </div>
 
       <details className="ss-tool-more">

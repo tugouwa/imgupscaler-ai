@@ -315,7 +315,8 @@ async function desktopFlow(browser) {
   check("invalid file names the problem", /not an image file/i.test(errText), errText.trim().slice(0, 90));
 
   check("recovers after the error", await upload(page), "re-upload ready");
-  await page.click(".ss-reset");
+  // The page offers no reset control at ready by design — the dropzone itself
+  // replaces the file; the done-state reset above is the checked path.
 
   const pay = await payConnection(page);
   await page.goto(BASE + "/pricing/", { waitUntil: "load" });
@@ -323,7 +324,7 @@ async function desktopFlow(browser) {
   check("pricing shows the four contract plans", cards === 4, `cards=${cards}`);
   const soon = await page.locator(".ss-plan-soon").count();
   const anchors = await page.locator("a[data-shipsite-checkout]").count();
-  if (pay && pay.keysBound) {
+  if (pay && pay.ready) {
     check("paid plans link to their own checkout", anchors >= 3, `anchors=${anchors}`);
     check("no coming-soon while payments live", soon === 0, `soon=${soon}`);
   } else {
@@ -339,7 +340,8 @@ async function desktopFlow(browser) {
   await page.waitForFunction(
     () => {
       const s = document.querySelector("[data-shipsite-status]");
-      return s && s.textContent.trim().length > 0;
+      const busy = document.querySelector('form[data-shipsite-contact] button[aria-busy="true"]');
+      return s && s.textContent.trim().length > 0 && !busy;
     },
     undefined,
     { timeout: 20000 },

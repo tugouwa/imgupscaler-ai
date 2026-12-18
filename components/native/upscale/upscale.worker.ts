@@ -3,7 +3,7 @@
 // never freezes the page: the main thread sends the visitor's pixels, this
 // worker loads the weights from this same origin, patches and predicts, and
 // reports progress as it goes. Nothing leaves the device.
-import type { GraphModel, Tensor3D, Tensor4D } from "@tensorflow/tfjs";
+import type { LayersModel, Tensor3D, Tensor4D } from "@tensorflow/tfjs";
 
 type RunMessage = {
   type: "run";
@@ -15,7 +15,7 @@ type RunMessage = {
 };
 
 let tf: typeof import("@tensorflow/tfjs") | null = null;
-let model: GraphModel | null = null;
+let model: LayersModel | null = null;
 let modelScale = 0;
 
 const PATCH = 64; // patch size, padding included (as UpscalerJS runs ESRGAN-slim)
@@ -31,12 +31,11 @@ async function ensureModel(scale: 2 | 4, path: string): Promise<void> {
     await tf.setBackend("cpu");
   }
   await tf.ready();
-  model = await tf.loadGraphModel(path, { fromTFHub: false });
+  // The weights are Keras layers-format models ("keras_version" and
+  // "model_config" in model.json), so they load as a LayersModel —
+  // tf.loadGraphModel rejects that format and every run fell back to canvas.
+  model = await tf.loadLayersModel(path);
   modelScale = scale;
-}
-
-function clamp(v: number, lo: number, hi: number): number {
-  return Math.min(Math.max(v, lo), hi);
 }
 
 self.onmessage = async (e: MessageEvent<RunMessage>) => {
@@ -52,16 +51,30 @@ self.onmessage = async (e: MessageEvent<RunMessage>) => {
     const outW = w * s;
     const outH = h * s;
 
-    // Pad a small source so every patch is a full 64x64 (Real-ESRGAN weights
-    // are trained on that size).
-    const padW = Math.max(0, PATCH - w);
-    const padH = Math.max(0, PATCH - h);
-    let input: Tensor3D = t.tensor3d(new Uint8Array(msg.pixels), [h, w, 3]);
-    if (padW || padH) {
-      input = t.tidy(() => input.pad([[0, padH], [0, padW], [0, 0]])) as Tensor3D;
+    // Pad so every patch is a full 64x64 (the weights are trained on that
+    // size) and keeps its PAD context: PAD before, and enough after that the
+    // last start still fills a patch. Without the trailing pad the last row
+    // and column clamp backwards and the content crop offset goes negative,
+    // which throws and drops the whole run to the canvas lane.
+    const lastCol = Math.floor((w - 1) / STRIDE) * STRIDE;
+    const lastRow = Math.floor((h - 1) / STRIDE) * STRIDE;
+    // The page hands us the canvas's RGBA pixels; the model reads RGB.
+    const rgba = new Uint8Array(msg.pixels);
+    const rgb = new Uint8Array(h * w * 3);
+    for (let i = 0, j = 0; j < rgb.length; i += 4, j += 3) {
+      rgb[j] = rgba[i];
+      rgb[j + 1] = rgba[i + 1];
+      rgb[j + 2] = rgba[i + 2];
     }
-    const paddedW = w + padW;
-    const paddedH = h + padH;
+    let input: Tensor3D = t.tensor3d(rgb, [h, w, 3]);
+    input = t.tidy(
+      () =>
+        input.pad([
+          [PAD, Math.max(0, lastRow + PATCH - PAD - h)],
+          [PAD, Math.max(0, lastCol + PATCH - PAD - w)],
+          [0, 0],
+        ]) as Tensor3D,
+    );
 
     const normed = t.tidy(() => input.div(t.scalar(255))) as Tensor3D;
     input.dispose();
@@ -78,17 +91,13 @@ self.onmessage = async (e: MessageEvent<RunMessage>) => {
 
     for (const cy of rowStarts) {
       for (const cx of colStarts) {
-        const px = clamp(cx - PAD, 0, paddedW - PATCH);
-        const py = clamp(cy - PAD, 0, paddedH - PATCH);
         const pred = t.tidy(() => {
-          const patch = t.slice(normed, [py, px, 0], [PATCH, PATCH, 3]).reshape([1, PATCH, PATCH, 3]);
+          // Patches are cut from the padded tensor at the content start, so
+          // every patch fits and keeps PAD context on all sides; the content
+          // pixels sit at one constant offset in every patch's output.
+          const patch = t.slice(normed, [cy, cx, 0], [PATCH, PATCH, 3]).reshape([1, PATCH, PATCH, 3]);
           const res = model!.predict(patch) as Tensor4D;
-          // Content pixels inside this patch, in output resolution.
-          const crop = t.slice(
-            res,
-            [0, (PAD - (cy - py)) * s, (PAD - (cx - px)) * s, 0],
-            [1, STRIDE * s, STRIDE * s, 3]
-          );
+          const crop = t.slice(res, [0, PAD * s, PAD * s, 0], [1, STRIDE * s, STRIDE * s, 3]);
           return crop.squeeze([0]) as Tensor3D;
         });
         const data = pred.dataSync() as Float32Array;

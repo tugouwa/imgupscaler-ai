@@ -212,11 +212,27 @@ async function payPlan(env) {
 
 async function payCheckout(request, env, url) {
   const planId = url.searchParams.get("plan") || "";
-  if (!PLAN_IDS.includes(planId)) return json(errorBody("unknown_plan", `No plan named "${planId}".`), 400);
+  const productId = TIER_PRODUCTS[planId];
+  // A visitor who opens a checkout address in a browser (payments not yet
+  // connected, an unknown plan, a provider refusal) lands on the pricing page
+  // instead of a raw JSON error; a fetch() caller still reads the JSON body.
+  const wantsHtml =
+    (request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate" ||
+    (request.headers.get("accept") || "").includes("text/html");
+  const humanPage = (reason) =>
+    Response.redirect(new URL(`/pricing/?checkout=${reason}`, url.origin).toString(), 302);
+  if (!PLAN_IDS.includes(planId)) {
+    return wantsHtml
+      ? humanPage("unknown_plan")
+      : json(errorBody("unknown_plan", `No plan named "${planId}".`), 400);
+  }
   const client = await waffoClient(env);
   const keys = payKeys(env);
-  if (!client || !keys.storeId) return json(errorBody("waffo_not_connected", "Checkout is not connected yet. Please try again later."), 503);
-  const productId = TIER_PRODUCTS[planId];
+  if (!client || !keys.storeId || !productId) {
+    return wantsHtml
+      ? humanPage("not_connected")
+      : json(errorBody("waffo_not_connected", "Checkout is not connected yet. Please try again later."), 503);
+  }
   const session = await getSession(env, request);
   try {
     const result = await client.checkout.authenticated.create({
@@ -234,9 +250,6 @@ async function payCheckout(request, env, url) {
     const checkoutUrl = result.checkoutUrl ?? result.checkout_url;
     // A visitor who clicks a pricing-page link follows the redirect to the
     // hosted checkout; a fetch() caller still reads the JSON body.
-    const wantsHtml =
-      (request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate" ||
-      (request.headers.get("accept") || "").includes("text/html");
     if (wantsHtml && checkoutUrl) {
       return new Response(null, {
         status: 302,
@@ -246,7 +259,9 @@ async function payCheckout(request, env, url) {
     return json({ checkout_url: checkoutUrl, plan: planId, mode: keys.mode });
   } catch (err) {
     console.warn(`checkout_failed: ${err?.message ?? err}`);
-    return json(errorBody("checkout_failed", "The checkout provider refused the request."), 502);
+    return wantsHtml
+      ? humanPage("failed")
+      : json(errorBody("checkout_failed", "The checkout provider refused the request."), 502);
   }
 }
 
@@ -525,7 +540,9 @@ export async function handleApi(request, env, url) {
     if (request.method === "GET" && path === "/api/_site/stats") return cors(await siteStats(env));
     if (request.method === "GET" && path === "/api/pay/status") {
       const keys = payKeys(env);
-      const products = Object.values(TIER_PRODUCTS);
+      // owner-accounts.md: "products" is the tier -> product-id map checkout
+      // charges with, so a later run can verify each tier's product exists.
+      const products = TIER_PRODUCTS;
       // Ready means a checkout can really complete: keys bound and every plan
       // the tool sells has its product on the payment platform. The store's
       // old wrong-priced products are archived and the contract's products are
