@@ -62,6 +62,96 @@ function vendorForward(name: string, props: EventProps): void {
   } catch {}
 }
 
+// Delivery of the site's own events. A queued sendBeacon proves nothing (it
+// can be silently dropped, e.g. across a deploy window), and a fetch whose
+// status is never checked loses transient failures for good — so delivery
+// here is: keepalive fetch first with its status checked, sendBeacon as the
+// fallback, and an in-memory retry with backoff for transient failures.
+// Aggregate privacy forbids browser storage for measurement, so the retry
+// queue lives in memory only; the pagehide / hidden flush below is the last
+// chance for anything unsent when the page goes away.
+const EVENT_URL = "/api/_site/events";
+// The first try plus three backoff retries (about 1s, 2s, 4s).
+const MAX_TRIES = 4;
+
+type PendingEvent = { body: string; tries: number };
+
+const pendingEvents: PendingEvent[] = [];
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+let flushInFlight = false;
+let unloadFlushRegistered = false;
+
+function beacon(body: string): boolean {
+  try {
+    return Boolean(navigator.sendBeacon?.(EVENT_URL, new Blob([body], { type: "application/json" })));
+  } catch {
+    return false;
+  }
+}
+
+function flushPending(): void {
+  if (typeof window === "undefined" || flushInFlight || flushTimer !== null || !pendingEvents.length) return;
+  flushInFlight = true;
+  const item = pendingEvents[0];
+  void fetch(EVENT_URL, {
+    method: "POST",
+    body: item.body,
+    keepalive: true,
+    headers: { "Content-Type": "application/json" },
+  })
+    .then((res) => {
+      const delivered = res.ok;
+      // A 4xx (except 408/429) is the endpoint refusing this event: retrying
+      // cannot help. A network error or 5xx is transient: retry with backoff.
+      const refused = !delivered && res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429;
+      if (delivered || refused || item.tries + 1 >= MAX_TRIES) {
+        pendingEvents.shift();
+      } else {
+        item.tries += 1;
+      }
+      void res.body?.cancel();
+    })
+    .catch(() => {
+      item.tries += 1;
+      if (item.tries >= MAX_TRIES) {
+        const idx = pendingEvents.indexOf(item);
+        if (idx !== -1) pendingEvents.splice(idx, 1);
+      }
+    })
+    .finally(() => {
+      flushInFlight = false;
+      if (!pendingEvents.length) return;
+      const backoffMs = Math.min(1000 * 2 ** Math.max(item.tries - 1, 0), 4000);
+      flushTimer = setTimeout(() => {
+        flushTimer = null;
+        flushPending();
+      }, backoffMs);
+    });
+}
+
+function flushOnHide(): void {
+  if (typeof document !== "undefined" && document.visibilityState === "visible" && !pendingEvents.length) return;
+  if (flushTimer !== null) {
+    clearTimeout(flushTimer);
+    flushTimer = null;
+  }
+  // Last chance for everything unsent: a queued beacon is the best the page
+  // can promise here. Anything mid-fetch carries keepalive and may still land.
+  while (pendingEvents.length) {
+    const item = pendingEvents.shift()!;
+    beacon(item.body);
+  }
+}
+
+function registerHideFlush(): void {
+  if (unloadFlushRegistered || typeof window === "undefined") return;
+  unloadFlushRegistered = true;
+  window.addEventListener("pagehide", flushOnHide);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushOnHide();
+  });
+}
+
 function send(name: string, props: EventProps): void {
   if (typeof window === "undefined" || workerOnly.has(name)) return;
   const path = currentPath();
@@ -71,13 +161,9 @@ function send(name: string, props: EventProps): void {
   if (!knownEvents.has(name)) return;
   if (!workerOnly.has(name)) {
     const body = JSON.stringify({ name, path, props, sid: "" });
-    const url = "/api/_site/events";
-    try {
-      if (navigator.sendBeacon?.(url, new Blob([body], { type: "application/json" }))) return;
-    } catch {}
-    void fetch(url, { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } })
-      .then((res) => res.body?.cancel())
-      .catch(() => {});
+    pendingEvents.push({ body, tries: 0 });
+    registerHideFlush();
+    flushPending();
   }
 }
 
