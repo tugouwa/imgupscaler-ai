@@ -1,48 +1,58 @@
 {
   "title": "Contact Image Upscaler",
-  "description": "Write to the team behind Image Upscaler: a wrong upscale result, a missing feature, a billing question or a privacy request. Messages go straight to the owner.",
+  "description": "Write about a wrong result, a missing feature, billing or privacy. Tell us what you ran and what you expected.",
   "h1": "Contact Image Upscaler",
-  "heroText": "Image Upscaler is an independent site run by its owner, and your message goes straight to that person. Use the form below for anything about the tool or your account, and include the details listed in each section so your message can be answered without a follow-up round.",
-  "ctas": [],
+  "heroText": "Write through the form on this page. Include the details listed for your kind of message and the owner will reply.",
+  "ctas": [
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Most messages fall into one of the four kinds below. Pick the one that fits and include what it asks for.",
+      "id": "what-to-write",
+      "title": "What to write",
+      "body": "The form reaches the owner directly. Pick the message type below and include its details.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If a 4x upscale came out soft, blocky or differently colored, attach the original image and the result, and say what you expected. Note your browser and device, since the free tool runs on your hardware and some older devices struggle with high image resolution inputs."
+          "body": "Include the image's original size, the scale you chose and the result you expected."
         },
         {
-          "title": "A feature that is missing",
-          "body": "Requests for formats, scales or workflow changes are welcome. Say what job you were trying to finish, such as old photo restoration or product photo enhancement, and what step got in the way."
+          "title": "Billing and plans",
+          "body": "Include the email address you paid with and the date of the charge."
         },
         {
-          "title": "A billing or plan question",
-          "body": "For a charge, a cancelled plan or unused credits, first check the [refund and cancellation policy](/refund/), which covers the common cases. If it does not answer yours, include the email you paid with and the date of the charge."
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish, not just the button you wanted."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Ask for your account or messages to be deleted and include the email tied to them. The [privacy policy](/privacy/) explains what the site stores and why."
+          "title": "Privacy or deletion",
+          "body": "Say what data concerns you; account records are deleted on request."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "Two things come up that are outside what the owner can do: judging who owns the rights to a particular photo, and giving legal or professional photography advice. If you are unsure whether you may upscale an image online, check the [terms of service](/terms/) or ask the rights holder; the owner cannot decide it for you."
-    },
-    {
-      "id": "how-messages-are-handled",
-      "title": "How your message is handled",
-      "body": "The form sends your message to the site's own mailbox, where the owner reads every one. Nothing you send is added to any mailing list."
+      "id": "cannot-help",
+      "title": "What the site cannot help with",
+      "body": "It cannot recover a file you did not save, and it does not give legal advice about image rights. For how the tool works before writing, the [about page](/about/) covers the basics."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Image Upscaler",
-    "url": "https://site.example/contact/"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact Image Upscaler",
+        "url": "https://photo-upscaler.com/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Image Upscaler",
+          "url": "https://photo-upscaler.com/"
+        }
+      }
+    ]
   }
 }

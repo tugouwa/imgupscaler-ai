@@ -50,12 +50,12 @@ const en = {
   resultAlt: "{name} enlarged {s}x",
   before: "Original",
   after: "Enlarged",
-  downloadFormat: "Download {format} · {w}×{h}",
+  downloadFormat: "Download {format} · {w} × {h}",
   reset: "Start over",
   moreOptions: "More options",
   outputFormat: "Output format",
   dragOver: "Drop the image here",
-  errorInvalid: "That file is not an image the browser can open. Try a JPG, PNG or WebP.",
+  errorInvalid: "That file is not an image file the browser can open. Try a JPG, PNG or WebP.",
   errorRuntime:
     "The enlargement could not finish — your browser ran out of memory. Try the 2x size or a smaller photo.",
 

@@ -1,77 +1,140 @@
 {
-  "title": "How to Enlarge an Image Without Losing Quality",
-  "description": "Why small images blur when enlarged, how browser ESRGAN upscaling keeps edges, 2x vs 4x, and a checked 400×300 → 1600×1200 example you can rerun yourself.",
+  "title": "How to Enlarge an Image Without Losing Quality (Free)",
+  "description": "Enlarge an image without losing quality in four steps: pick the right resolution target, choose 2x or 4x, run a free browser tool, and save in the right format.",
   "h1": "How to Enlarge an Image Without Losing Quality",
-  "heroText": "To enlarge an image without losing quality, use super-resolution rather than plain resizing: a model that rebuilds the detail a small image should have, instead of interpolation that stretches the pixels it does. That is how you upscale an image without losing quality — and it is how you enlarge a photo without losing quality when the only copy you have is the small one. This guide explains why small images go soft, how an upscaler running in your browser keeps edges crisp, which scale to pick, and a worked 400×300 → 1600×1200 example you can rerun. The tool is embedded just below, so you can try as you read.",
+  "heroText": "Enlarging usually blurs an image because stretching the same pixels spreads them thinner. The fix is to generate new pixels rather than stretch old ones: an AI model predicts the detail that would be there at a larger size. Below is the shortest reliable way to do it, free, with the file staying on your device. When you are ready, [the tool on the home page](/) does a 2x or 4x upscale in one step.",
   "ctas": [
     {
-      "label": "See how it compares with paid sites",
-      "href": "/comparison/"
+      "label": "Upscale an image now",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "why-images-blur",
-      "title": "Why small images blur when you enlarge them",
-      "body": "A small image holds a fixed number of pixels. When a plain resize stretches it to a larger canvas, the extra pixels do not exist in the file — the software has to invent every one of them by averaging its neighbours. Averaging is fine for flat colour, but it is exactly wrong at the places you care about: an edge between dark and light becomes a gradual smear, text goes mushy, thin lines dissolve. That is the blur you see when you simply drag a corner in an image editor. This is why the question of what image upscaling is matters at all: it is the difference between inventing pixels by averaging and predicting them from what the image shows."
-    },
-    {
-      "id": "how-upscaling-keeps-edges",
-      "title": "How a browser upscaler keeps edges",
-      "body": "Super-resolution flips the approach. Instead of averaging, an ESRGAN-family model — trained on many pairs of small and large images — predicts what detail should exist along each edge and draws it back in: sharp boundaries, recovered texture, text that stays legible. This site runs ESRGAN-slim through UpscalerJS, and the whole model, about 0.95 MB for the 4x version, loads into your browser. The work happens on your device: your image is never uploaded, and the finished file downloads full-size with no watermark. Nothing sits in a queue on someone else's server, because there is no server in the loop — the same on-device design we verified byte-by-byte in our [comparison of free upscalers](/comparison/).",
-      "items": [
+      "id": "check-the-source",
+      "title": "Start from the source",
+      "body": "Enlarging magnifies whatever the file already contains, so the source decides the ceiling.",
+      "steps": [
         {
-          "title": "Prediction, not averaging",
-          "body": "The model looks at a patch of pixels and asks what a sharper version of this patch should look like, then reconstructs it. Edges are where prediction beats averaging most visibly."
+          "title": "Check the image resolution",
+          "body": "Find the pixel size, not the file size: a 1200 x 900 file has 1.08 million pixels whatever its megabytes say. A 4x upscale turns 1200 x 900 into 4800 x 3600."
         },
         {
-          "title": "Runs where your image already is",
-          "body": "Because inference happens in your browser, the file stays on your device from pick to download — there is nothing to upload and nothing to wait for on a remote queue."
+          "title": "Judge the blur",
+          "body": "Zoom to 100 percent. A photo that is sharp at 100 percent enlarges well; one that is already soft or has visible JPEG noise carries those flaws into the larger size."
+        },
+        {
+          "title": "Avoid re-saving a JPEG",
+          "body": "Every JPEG save re-compresses the image. Work from the original file, not one downloaded from a thumbnail or messaging app that has compressed it twice."
         }
       ]
     },
     {
       "id": "choose-2x-or-4x",
-      "title": "2x or 4x: which scale to pick",
-      "body": "Pick 2x when the image is already close to the size you need, or when you are working with a photo where subtle gradations matter and doubling is enough to clear a platform's resolution check. Pick 4x when the source is very small or the destination is large — a 400-pixel-wide product shot destined for a full-width page, for instance. The trade-off is time: the 4x model does more work on your device, so it takes longer to finish than a 2x run on the same image. If you are unsure, try 2x first; you can always rerun at 4x."
-    },
-    {
-      "id": "checked-example",
-      "title": "A checked example: 400×300 → 1600×1200",
-      "body": "Here is the run end to end, so you know exactly what to expect before you try it yourself. Take a 400×300 image — a typical thumbnail or old listing photo — open the tool below, and choose the 4x scale. The output is 1600×1200: sixteen times the pixel area, edges intact, ready for a listing or a page that rejected the original. On our own measured run in headless Chromium, a 128×128 test image at 4x completed in about 10 seconds on-device; a 400×300 source does more work, so expect somewhat longer, and the exact time depends on your device. We publish the measured figure for this size as soon as we rerun it on the live build rather than quoting a guess. Rerun the same numbers yourself in the embedded tool and compare.",
+      "title": "Choose 2x or 4x",
+      "body": "The multiplier sets both the result and the risk. How this site compares with the alternatives on each point is in [our comparison of upscaler tools](/comparison/):",
       "items": [
         {
-          "title": "Input: 400×300",
-          "body": "A small source — fine for a thumbnail, rejected by most platforms as a main image."
+          "title": "2x upscale for sharpening and screens",
+          "body": "A 2x upscale doubles each side, doubles the pixel count per side and keeps the character of the original. It is the safer choice for a photo that is only slightly small."
         },
         {
-          "title": "Scale: 4x",
-          "body": "The model rebuilds the image at four times each dimension; the 4x model file is about 0.95 MB and loads in the browser."
-        },
-        {
-          "title": "Output: 1600×1200",
-          "body": "Sixteen times the pixels of the original, downloaded full-size with no watermark."
+          "title": "4x upscale for small sources and print",
+          "body": "A 4x upscale turns a 500-pixel-wide file into 2000 pixels, enough for a web page or a small print. The larger the jump, the more the model has to invent, so 4x from a tiny thumbnail can smooth fine textures."
         }
       ]
     },
     {
-      "id": "when-plain-resizing-is-enough",
-      "title": "When plain resizing is enough",
-      "body": "Super-resolution earns its keep when you are going up in size and need the pixels you do not have. Going down, it adds nothing: downscaling already has all the information it needs, and an ordinary resize handles it well. The same is true when the destination is smaller than the source and you only need fewer pixels — a 2000-pixel-wide image heading for a 400-pixel slot does not need its detail rebuilt first. Use super-resolution for the up direction; save plain resizing for the down direction. That honest boundary is also why we say plainly where upscaling cannot help: a model can rebuild plausible detail, but it cannot recover detail the camera never captured."
+      "id": "run-and-save",
+      "title": "Run it and save it right",
+      "body": "Steps for a typical file:",
+      "steps": [
+        {
+          "title": "Open the tool",
+          "body": "The tool on the home page runs in your browser. Nothing is uploaded; the file is processed on your device."
+        },
+        {
+          "title": "Pick 2x or 4x and run it",
+          "body": "Choose the multiplier from the previous section and start. A full-resolution result arrives in seconds for most files."
+        },
+        {
+          "title": "Save as PNG when transparency matters",
+          "body": "JPEG flattens transparent areas to a solid colour. If your image has a transparent background, save the result as a PNG so the PNG transparency survives; for ordinary photos, JPEG keeps the file small."
+        }
+      ]
+    },
+    {
+      "id": "print-300-dpi",
+      "title": "Print at 300 dpi",
+      "body": "Print quality is an image resolution question: a printer wants about 300 dots per inch. Divide the pixel size by 300 to get the largest print in inches. A 4800 x 3600 result from a 4x upscale prints sharply at 16 x 12 inches (about 40 x 30 cm). The same file is far more than any screen needs, which is why upscaled photos look flawless on a monitor long before they look flawless on paper."
+    },
+    {
+      "id": "limits",
+      "title": "What enlarging cannot fix",
+      "body": "Set expectations before you spend time on it:",
+      "items": [
+        {
+          "title": "Motion blur stays motion blur",
+          "body": "Enlarging sharpens the edges the model can see. A photo blurred when it was taken stays blurred at any size."
+        },
+        {
+          "title": "Tiny sources lose fine texture",
+          "body": "From a 200-pixel thumbnail, a 4x upscale produces a clean image, but not one with real eyelashes or fabric weave. Work from the largest file you have."
+        },
+        {
+          "title": "Text and logos need care",
+          "body": "The model redraws fine lettering from prediction. Check small text on the result before using it."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Try it on your own image",
+      "body": "Pick your multiplier, open the browser tool, and judge the result on a file you already know well."
     }
   ],
   "faq": [
     {
-      "question": "How do I increase image resolution?",
-      "answer": "Open the image in a super-resolution upscaler rather than a plain resize, pick the scale you need — 2x if it is close to the target size, 4x if it is far off — and download the result. The steps above walk through it with a checked example."
+      "question": "Should I upscale before or after editing a photo?",
+      "answer": "Upscale last. Crop, correct colour and retouch at the original size, where the file is small and fast to work on, then enlarge the finished version. The model then enlarges your final image instead of an intermediate one you will change again."
     },
     {
-      "question": "Can I enlarge an image online?",
-      "answer": "Yes — the tool embedded on this page enlarges an image online in your browser, with no account and nothing to install. If you want to see how its free lane compares with the paid sites, our [comparison page](/comparison/) has the measured numbers."
+      "question": "What resolution do I need for a 20 cm wide print?",
+      "answer": "At 300 dpi, 20 cm is about 8 inches, so you need roughly 2400 pixels across. A 600-pixel-wide source needs a 4x upscale to get there; a 1200-pixel one needs only 2x."
     },
     {
-      "question": "Does upscaling really not lose quality?",
-      "answer": "Enlarging always adds pixels that were not in the file; super-resolution predicts them from the image instead of averaging, so edges and text stay sharp where plain resizing smears. What it cannot do is invent detail the original never captured — a very blurry source stays a reconstruction of a very blurry source."
+      "question": "Does a bigger file size mean better quality?",
+      "answer": "No. Enlarging adds pixels, and the file grows with them, but quality depends on how believable the added detail is. Compare the result with the original at the same visual size instead of trusting the megabyte count."
+    },
+    {
+      "question": "Is the tool mentioned here free to use?",
+      "answer": "Yes. The 2x and 4x tool runs in your browser with no sign-up and no watermark, and the file never leaves your device."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Enlarge an Image Without Losing Quality",
+    "author": {
+      "@type": "Organization",
+      "name": "Image Upscaler",
+      "url": "https://photo-upscaler.com/"
+    },
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I upscale before or after editing a photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upscale last: crop, correct and retouch at the original size, then enlarge the finished version."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

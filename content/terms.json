@@ -1,45 +1,34 @@
 {
-  "title": "Terms of Service – Image Upscaler",
-  "description": "The terms for using Image Upscaler: submit only images you own or are licensed to use, no prohibited content, and what happens when a rule is broken.",
+  "title": "Terms of Service — Image Upscaler",
+  "description": "The terms for using Image Upscaler: what you may upload, what you must own, acceptable use, and what happens on breach.",
   "h1": "Terms of Service",
-  "heroText": "By using Image Upscaler you agree to the terms below. They cover what you may submit, what the site does with your images, and what paid plans include.",
+  "heroText": "These terms cover the Image Upscaler tool and site at photo-upscaler.com. By using the tool you accept them.",
   "ctas": [],
   "sections": [
     {
-      "id": "using-the-service",
-      "title": "Using the service",
-      "body": "The free tool enlarges images on your own device and costs nothing. Paid plans add cloud tasks on stronger hardware, as described on the [pricing page](/pricing/). You are responsible for the images you submit and for the results you download."
-    },
-    {
-      "id": "images-you-submit",
-      "title": "Images you submit",
-      "body": "You must own the images you submit or hold a license that permits you to enlarge them. Submitting someone else's work without permission — a product photo enhancement you did not shoot, or a scan of a print you do not hold rights to — is a breach of these terms. The consequences are suspension of your account, termination without refund, and, where the rights holder requires it, deletion of results produced from the material."
+      "id": "your-content",
+      "title": "Your images and your rights",
+      "body": "You keep the rights to the images you submit. You confirm that you own each image or hold a licence to use and enlarge it, and you accept responsibility for every file you process here."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "You may not submit images of minors in inappropriate contexts, material that is unlawful in the visitor's or the site's jurisdiction, content that impersonates a real person, or material used to deceive (fake product shots, false documents). Prohibited use is detected by review when reported: anyone can report a concern through the [contact form](/contact/), and the owner acts on reports by suspending the account involved while the report is checked."
+      "body": "Do not submit images of real people in private or intimate contexts without their consent, sexual content involving minors, content that is illegal in your country, or material whose rights you do not hold. Reports and questions go through the contact page form; we review reports and act on the files we can verify. Breach of these terms leads to suspension or termination of access, and no refund is given for a plan ended for breach."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans",
-      "body": "Plan prices, allowances and billing periods are those stated on the pricing page. Subscription credits reset each cycle; pack credits never expire. Cancelling stops future renewals, and the [refund and cancellation policy](/refund/) governs refunds."
-    },
-    {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The service is provided as is. Upscaling adds detail by prediction and will not recover detail that was never captured, so results may differ from what you expect. The site is not liable for losses caused by a result you relied on commercially."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time. The owner can suspend or terminate access for a breach of these terms, and a terminated account forfeits unused subscription credits, as the [terms of service](/terms/) set out."
+      "id": "liability",
+      "title": "No warranty, limits of liability",
+      "body": "The tool is provided as is, without any warranty about the result of a given file. To the fullest extent the law allows, the site is not liable for indirect damages or for lost data arising from your use of the tool."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "url": "https://site.example/terms/"
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "Image Upscaler",
+      "url": "https://photo-upscaler.com/"
+    }
   }
 }

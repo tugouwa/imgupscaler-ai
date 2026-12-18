@@ -1,189 +1,131 @@
 {
-  "title": "Pricing – Image Upscaler Plans",
-  "description": "Pro $1.99 for your first month, then $9/month, for 100 cloud credits; Studio for 8x output and a priority queue; or a $14.99 credit pack that never expires. Secure checkout, cancel anytime.",
-  "h1": "Image Upscaler pricing and plans",
-  "heroText": "These plans are for creators and shop owners who enlarge images every week and want the heavy jobs off their own device. The free tool on the home page stays free — plans buy the faster cloud service: more volume, bigger output, batch upscaling and a queue that starts your jobs first.",
+  "title": "Image Upscaler Pricing — Pro $8/mo or a $3.99 Credit Pack",
+  "description": "Free on your own device, Pro at $8 a month for 20 cloud upscales, or a $3.99 credit pack of 5 that never expires.",
+  "h1": "Pricing — free on your device, Pro for the cloud",
+  "heroText": "Image Upscaler pricing has two kinds of plan: use the tool free on your own device, or pay for cloud results when a job is worth speeding up. Every card below is the whole commitment.",
   "ctas": [
     {
-      "label": "Coming soon",
-      "href": "",
-      "action": "soon",
-      "product": "pro"
-    },
-    {
-      "label": "Coming soon",
-      "href": "",
-      "action": "soon",
-      "product": "pro-annual"
-    },
-    {
-      "label": "Coming soon",
-      "href": "",
-      "action": "soon",
-      "product": "studio"
-    },
-    {
-      "label": "Coming soon",
-      "href": "",
-      "action": "soon",
-      "product": "studio-annual"
-    },
-    {
-      "label": "Coming soon",
-      "href": "",
-      "action": "soon",
-      "product": "pack-100"
-    },
-    {
-      "label": "Try the free tool",
+      "label": "Try the tool free",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose a plan",
-      "body": "One free tier and three paid ways to buy the faster cloud service. Pick by volume.",
+      "title": "The plans",
+      "body": "Every plan uses the same tool. What money changes is where the work happens.",
       "items": [
         {
-          "title": "Free — for trying it once",
-          "body": "$0. One free 2x/4x upscale per month on your own device: no sign-up, no watermark, images never leave your device."
+          "title": "Free — $0",
+          "body": "The whole tool on your own device, no sign-in. Free use spends no credits and adds no watermark."
         },
         {
-          "title": "Pro — for weekly creators",
-          "body": "Fast cloud upscaling that finishes in seconds instead of on your device's clock, 100 cloud credits a month (1 credit = 1 upscaled image), batch up to 8 images at once, ad-free workspace. The price above is the intro rate for new customers, one per customer."
+          "title": "Pro — $8 a month",
+          "body": "20 cloud upscales a month. Your file goes to a stronger cloud model and comes back fast. Suits weekly use."
         },
         {
-          "title": "Studio — for shops and deadlines",
-          "body": "Everything in Pro with three times the volume: 300 cloud credits a month, 8x output for print-size results, and a priority queue that starts your jobs first."
+          "title": "Pro yearly — $80 a year",
+          "body": "The same 20 cloud upscales a month, billed $80 yearly — about $6.67 a month, saving 17% against the monthly plan."
         },
         {
-          "title": "100 Credits — for an occasional batch",
-          "body": "Credits that never expire ($0.15 a credit), batch up to 8 images at once, ad-free workspace. Nothing renews."
+          "title": "Credit pack — $3.99 once",
+          "body": "5 cloud upscales in total, never expiring. Nothing renews. Suits an occasional big job."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What differs between the tiers",
-      "body": "Every tier shares the free on-device 2x/4x upscale. The cloud service is what you are comparing. For the full side-by-side, the [comparison page](/comparison/) puts the free browser tool next to the paid sites' free lanes: wait time, ads, uploads and watermarks.",
-      "items": [
-        {
-          "title": "One line of trust",
-          "body": "Secure checkout by card, Apple Pay or Google Pay. Cancel anytime."
-        }
-      ],
+      "title": "What differs between plans",
+      "body": "The rows below are the only differences.",
       "table": {
-        "caption": "Plan comparison for Image Upscaler",
+        "caption": "Plan differences",
         "columns": [
-          "What you get",
           "Free",
-          "Pro",
-          "Studio",
-          "100 Credits"
+          "Pro monthly",
+          "Pro yearly",
+          "Credit pack"
         ],
         "rows": [
           {
             "cells": [
-              "On-device 2x/4x upscale",
-              "1 per month",
-              "Included",
-              "Included",
-              "Included"
+              "Where the result is made",
+              "Your device",
+              "Cloud",
+              "Cloud"
             ],
             "status": "working"
           },
           {
             "cells": [
-              "Cloud credits",
+              "Cloud upscales",
+              "0",
+              "20 a month",
+              "20 a month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Allowance",
+              "Not needed",
+              "Resets each month",
+              "Resets each month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Renews",
+              "Never",
+              "Monthly until cancelled",
+              "Yearly until cancelled"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sign-in",
               "None",
-              "100 a month",
-              "300 a month",
-              "100, once"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "8x output for print sizes",
-              "No",
-              "No",
-              "Yes",
-              "No"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Batch up to 8 images",
-              "No",
-              "Yes",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Priority queue",
-              "No",
-              "No",
-              "Yes",
-              "No"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Credits expire",
-              "—",
-              "Monthly reset",
-              "Monthly reset",
-              "Never"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Ad-free workspace",
-              "No",
-              "Yes",
-              "Yes",
-              "Yes"
+              "With purchase",
+              "With purchase"
             ],
             "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-10"
+        ]
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How the cloud service is metered, and what happens when you stop paying."
+      "body": "How the money side works. The refund and cookie pages hold the full terms."
+    },
+    {
+      "id": "cta",
+      "title": "Start with the free tool",
+      "body": "The tool itself costs nothing and runs on the [home page](/) right now. If a question about a plan remains, write through the [contact page](/contact/). Payments run through a hosted card checkout; your card details stay with the payment provider."
     }
   ],
   "faq": [
     {
-      "question": "What is a cloud credit?",
-      "answer": "One credit buys one successful cloud upscaled image, on any paid plan. Subscription credits reset at the start of each billing month; unused ones do not roll over. The one-time pack's credits never expire, so a quiet month costs you nothing."
+      "question": "What counts as one cloud upscale?",
+      "answer": "Each image job the cloud model handles uses one credit from your allowance. The free tool never uses credits: it runs on your own device."
     },
     {
-      "question": "How do I cancel a subscription?",
-      "answer": "From the billing page in your account, at any time, without giving a reason. Cancelling stops the next charge and keeps your credits and features until the end of the period you have paid for. Cancellation and refunds are spelled out in the [refund policy](/refund/)."
+      "question": "When does the Pro allowance reset?",
+      "answer": "Your 20 monthly cloud upscales reset at the start of each billing cycle, monthly or yearly."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "The discounted first month is charged once and covered by the refund terms in the [refund policy](/refund/); later months can be cancelled so nothing further is billed. A credit pack is a one-time purchase and follows the same policy."
+      "question": "How do I cancel Pro?",
+      "answer": "Cancel any time from your account. The plan stays active to the end of the period you paid for, then stops renewing."
     },
     {
-      "question": "What happens when my credits run out?",
-      "answer": "The tool tells you plainly that this month's cloud allowance is used up — no silent failures. You can wait for the monthly reset, move up to a larger plan, or buy a one-time pack if you need the extra volume only now and then."
+      "question": "Do you refund?",
+      "answer": "Refunds follow the [refund policy](/refund/). If a charge looks wrong, write via the [contact page](/contact/) with the email you paid with."
     },
     {
-      "question": "Is subscribing cheaper than buying packs?",
-      "answer": "Yes, noticeably. A Pro subscription works out to a lower cost per credit than the $14.99 pack, which is why the pack suits occasional use and the subscription suits anyone who enlarges weekly. If you only upscale a batch once in a while, the pack's never-expiring credits are the simpler buy."
+      "question": "Which plan is cheapest per image?",
+      "answer": "Pro works out at $0.40 a cloud upscale, the yearly plan at about $0.33, and the pack at $0.80."
     }
   ],
   "schema": {
@@ -192,64 +134,36 @@
       {
         "@type": "Product",
         "name": "Image Upscaler Pro",
-        "description": "Cloud upscaling plan: 100 cloud credits a month, batch up to 8 images, ad-free workspace.",
+        "description": "Cloud image upscaling subscription",
+        "brand": {
+          "@type": "Brand",
+          "name": "Image Upscaler"
+        },
+        "url": "https://photo-upscaler.com/pricing/",
         "offers": [
           {
             "@type": "Offer",
-            "name": "Pro monthly",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "1.99",
-              "priceCurrency": "USD",
-              "name": "First month for new customers"
-            }
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "8",
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
-            "price": "90.00",
+            "price": "80",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Studio monthly",
-            "price": "19.00",
+            "name": "Credit pack",
+            "price": "3.99",
             "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "190.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "100 Credits pack (one-time)",
-            "price": "14.99",
-            "priceCurrency": "USD"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a cloud credit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One credit buys one successful cloud upscaled image. Subscription credits reset each billing month; pack credits never expire."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "From the billing page in your account, anytime, without a reason; the next charge stops and paid features last until the end of the period."
-            }
           }
         ]
       }

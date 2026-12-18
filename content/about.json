@@ -1,34 +1,59 @@
 {
-  "title": "About Image Upscaler – A Free Browser-Based Image Upscaler",
-  "description": "Who is behind Image Upscaler and how the free browser-based upscaler works: your image is enlarged on your own device, nothing is uploaded, no account is needed, and the tool is free to try.",
+  "title": "About Image Upscaler — Who Runs This Site",
+  "description": "Image Upscaler is an independent site run by its owner. How the tool works, what it does not do, and how to reach us.",
   "h1": "About Image Upscaler",
-  "heroText": "Image Upscaler is a browser-based image upscaler: it enlarges JPG, PNG and WebP images 2x or 4x on your own device, with no account, no upload and no watermark.",
-  "ctas": [],
+  "heroText": "Image Upscaler is an independent site run by its owner, built for one task: enlarging an image without sign-ups, watermarks or uploads.",
+  "ctas": [
+    {
+      "label": "Read the pricing",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "who-we-are",
-      "title": "Who we are",
-      "body": "Image Upscaler is an independent site built around one job: making small images big again. The tool is browser-based, so there is nothing to install and no account needed — open the page, drop in a photo and download the enlarged result. The free tool is free to use with no sign-up wall in front of it, and it adds no watermark to your image."
+      "id": "how-results-made",
+      "title": "How results are made",
+      "body": "The free tool runs an ESRGAN neural model in your browser: your file is processed on your device and never leaves it. Paid plans use a stronger cloud model, and only that lane sends your image to the site's server, for processing during your request. If you find yourself upscaling weekly, the [paid plans](/pricing/) are the faster path."
     },
     {
-      "id": "how-the-tool-works",
-      "title": "How the tool works",
-      "body": "When you upscale an image here, the work happens in the browser on your own device. A Real-ESRGAN neural model is fetched once and runs locally, so your photo is enlarged by your own hardware. Nothing is uploaded: the file never leaves your device, which is why the tool is private by design and why the result carries no compression from an upload. The site never sees, stores or counts the files you enlarge this way."
+      "id": "limits",
+      "title": "What it does and does not do",
+      "body": "The tool does one job well and leaves the rest to other software.",
+      "items": [
+        {
+          "title": "Needs a recent browser",
+          "body": "The on-device model wants a current Chrome, Edge or Firefox; older browsers fall back to a slower software mode."
+        },
+        {
+          "title": "Big files take time",
+          "body": "Large images are processed in chunks, so a big photo can take a minute on an older device."
+        },
+        {
+          "title": "One job only",
+          "body": "No retouching, background removal or video work: the site does enlarging and leaves the rest to other tools."
+        }
+      ]
     },
     {
-      "id": "why-we-built-it",
-      "title": "Why we built it",
-      "body": "Enlarging an image without losing quality is a small, recurring need — an old photo, a screenshot, a graphic that arrives too small — and most tools turn it into an obstacle course of sign-ups, upload queues and watermarks. We wanted a way to enlarge images without losing quality that anyone could use on the spot, so the tool runs entirely in your browser and the free tool costs nothing to try. If you want to see how that compares, read the [comparison of the free browser tool with the paid sites](/comparison/)."
-    },
-    {
-      "id": "how-to-reach-us",
-      "title": "How to reach us",
-      "body": "Questions, feedback, a bug report or a takedown request: write to us through the [contact form](/contact/) and we answer by email."
+      "id": "who-runs",
+      "title": "Who runs it",
+      "body": "The site is run by its owner as an independent project — no company, no team and no affiliation with the upscalers it compares. Privacy is the reason the free tool never uploads anything: your file stays on your device from start to finish. Questions go through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About Image Upscaler"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About Image Upscaler",
+        "url": "https://photo-upscaler.com/about/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Image Upscaler",
+          "url": "https://photo-upscaler.com/"
+        }
+      }
+    ]
   }
 }

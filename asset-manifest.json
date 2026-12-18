@@ -7,13 +7,16 @@
     "/images/product-flatlay.png",
     "/images/scan-prints.png",
     "/images/vision-manifest.json",
-    "/images/entities/on-device-2x-4x-upscale.svg",
-    "/images/entities/cloud-credits.svg",
-    "/images/entities/8x-output-for-print-sizes.svg",
-    "/images/entities/batch-up-to-8-images.svg",
-    "/images/entities/priority-queue.svg",
-    "/images/entities/credits-expire.svg",
-    "/images/entities/ad-free-workspace.svg"
+    "/images/entities/where-the-result-is-made.svg",
+    "/images/entities/cloud-upscales.svg",
+    "/images/entities/allowance.svg",
+    "/images/entities/renews.svg",
+    "/images/entities/sign-in.svg",
+    "/images/entities/row-image-upscaler.svg",
+    "/images/entities/row-imgupscaler.svg",
+    "/images/entities/row-iloveimg.svg",
+    "/images/entities/row-imgupscaler-ai.svg",
+    "/images/entities/row-upscayl.svg"
   ],
   "missing": []
 }

@@ -220,6 +220,7 @@ export default function BrowserUpscaler({
       probe.onerror = () => {
         accept(0, 0);
         setError(t.errorInvalid);
+        setPhase("error");
       };
       probe.src = url;
       if (!/^image\/(png|jpeg|webp)$/i.test(file.type)) {
@@ -394,6 +395,7 @@ export default function BrowserUpscaler({
       data-capability="browser-upscale"
       data-operation="file-transform"
       data-tool-state={phase}
+      data-state={phase === "empty" ? "idle" : phase === "done" ? "success" : phase}
     >
       <div className="ss-tool-part">
         <label
@@ -450,11 +452,11 @@ export default function BrowserUpscaler({
               <input
                 type="radio"
                 name={`${toolId}-scale`}
-                value={String(s)}
+                value={`${s}x`}
                 checked={scale === s}
                 onChange={() => setScale(s as 2 | 4)}
                 data-tool-input="scale"
-                data-tool-input-value={String(s)}
+                data-tool-input-value={`${s}x`}
               />
               {s === 2 ? t.scale2x : t.scale4x}
             </label>
@@ -464,6 +466,7 @@ export default function BrowserUpscaler({
           type="button"
           className="ss-primary ss-run"
           data-tool-primary
+          data-jtbd-action="upscale"
           aria-disabled={!ready}
           onClick={() => {
             if (ready) run();
