@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the upscale works",
-      "body": "Three steps, no software to install. Everything happens on your device.",
+      "body": "Three steps, no software to install. The page itself is the image upscaler, so everything happens on your device.",
       "steps": [
         {
           "title": "Add your image",
@@ -48,7 +48,7 @@
     {
       "id": "use-cases",
       "title": "What people enlarge",
-      "body": "The same free 2x and 4x passes serve very different jobs. Here is where the result earns its keep.",
+      "body": "The same free 2x and 4x passes serve very different jobs. What an image upscaler can recover depends on the source — here is where the result earns its keep.",
       "items": [
         {
           "title": "Anime art and illustrations",
@@ -76,7 +76,7 @@
     {
       "id": "start",
       "title": "Start your first upscale",
-      "body": "The tool is at the top of this page.",
+      "body": "The image upscaler is at the top of this page.",
       "items": [
         {
           "title": "Upscale my image now",
