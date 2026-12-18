@@ -2,7 +2,7 @@
   "title": "How to Enlarge an Image Without Losing Quality",
   "description": "Why small images blur when enlarged, how browser ESRGAN upscaling keeps edges, 2x vs 4x, and a checked 400×300 → 1600×1200 example you can rerun yourself.",
   "h1": "How to Enlarge an Image Without Losing Quality",
-  "heroText": "To enlarge an image without losing quality, use super-resolution rather than plain resizing: a model that rebuilds the detail a small image should have, instead of interpolation that stretches the pixels it does. That is how you upscale an image without losing quality — and it is how you enlarge a photo without losing quality when the only copy you have is the small one. This guide explains why small images go soft, how an upscaler running in your browser keeps edges crisp, which scale to pick, and a worked 400×300 → 1600×1200 example you can rerun. The tool is embedded just below, so you can try as you read.",
+  "heroText": "To enlarge an image without losing quality, use super-resolution rather than plain resizing: a model that rebuilds the detail a small image should have, instead of interpolation that stretches the pixels it does. That is how you upscale an image without losing quality — and it is how you enlarge a photo without losing quality when the only copy you have is the small one. This guide explains why small images go soft, how an upscaler running in your browser keeps edges crisp, which scale to pick, and a worked 400×300 → 1600×1200 example you can rerun. The tool is embedded on this page, so you can try as you read.",
   "ctas": [
     {
       "label": "See how it compares with paid sites",
