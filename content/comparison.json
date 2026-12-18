@@ -226,7 +226,7 @@
     {
       "id": "try-tool",
       "title": "Try 2x/4x right on this page",
-      "body": "Here is the tool behind the numbers: this page embeds the site's own free image upscaler. Drop in a JPG or PNG, pick 2x or 4x, and the finished file downloads full-size — no registration, no upload, no watermark. It is the exact code the measurements come from, running in your browser, so the \"this site\" numbers become your numbers.",
+      "body": "Here is the tool behind the numbers: this page embeds the site's own free [image upscaler](/). Drop in a JPG or PNG, pick 2x or 4x, and the finished file downloads full-size — no registration, no upload, no watermark. It is the exact code the measurements come from, running in your browser, so the \"this site\" numbers become your numbers.",
       "table": null
     },
     {
