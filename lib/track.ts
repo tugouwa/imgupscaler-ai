@@ -33,7 +33,10 @@ export const analyticsTags: AnalyticsTags =
 
 const isProduction = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
 
-const workerOnly = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
+// trial_task is written only by the Worker, at the cloud job's final
+// settlement (backend/api.mjs → backend/trial-task.mjs): a page-reported
+// completion is never server evidence, so the browser never sends it.
+const workerOnly = new Set(["checkout_started", "checkout_completed", "purchase", "refund", "trial_task"]);
 const knownEvents = new Set(["page_view", "cta_click", "tool_job", "task_start", "task_complete", "task_error", "export", "checkout", "checkout_started", "checkout_completed", "purchase"]);
 
 let lastPath = "";

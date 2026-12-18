@@ -11,6 +11,8 @@
 //     PAYMENT_TEST_* keys, production with the live PAYMENT_* keys, chosen by
 //     SHIPSITE_ENVIRONMENT, never by sniffing.
 
+import { recordTrialTask } from "./trial-task.mjs";
+
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const SESSION_COOKIE = "iu_session";
 
@@ -345,13 +347,76 @@ async function upscaleCloud(request, env) {
   }
 }
 
+// Poll the provider for one prediction. Returns null when there is no key, no
+// provider id or the upstream cannot be reached: settlement then waits — a
+// terminal state is only ever established from the provider's own answer,
+// never from a page claim or an elapsed time.
+async function pollPrediction(env, providerJobId) {
+  if (!env.REPLICATE_API_TOKEN || !providerJobId || typeof providerJobId !== "string") return null;
+  try {
+    const res = await fetch(`https://api.replicate.com/v1/predictions/${encodeURIComponent(providerJobId)}`, {
+      headers: { authorization: `Bearer ${env.REPLICATE_API_TOKEN}` },
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+// The trial_task measurement (backend/trial-task.mjs): one server-only row per
+// logical job, written here — at the job's final settlement, the only place a
+// terminal state exists from reliable server evidence. Fields the site cannot
+// verify honestly stay null (recordTrialTask does the mapping): no entitlement
+// reservation exists in this build (access "unknown"), no provider cost is
+// reported, and there is no free 30-day allowance policy (allowance, hit,
+// covered_from null). Device-lane work has no server evidence at all, so it
+// records nothing. INSERT OR IGNORE + the hash id make replays no-ops.
+// Probes, QA visits, tests and samples are excluded; the owner's own use
+// cannot be distinguished server-side and is not measured beyond that.
+async function settleTrialTask(env, request, job, outcome) {
+  try {
+    if (!env.DB || !env.SHIPSITE_PROJECT_ID) return;
+    const probe = request.headers.get("x-shipsite-probe") === "1" || !!request.headers.get("x-shipsite-qa-visit");
+    await recordTrialTask(env.DB, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      jobId: String(job.id),
+      outcome,
+      completedAt: new Date().toISOString(),
+      analyticsAllowed: true, // the site measures anonymously (aggregate, no sid)
+      production: env.SHIPSITE_ENVIRONMENT === "production",
+      realVisitor: !probe,
+      probe,
+    });
+  } catch (err) {
+    console.warn(`trial_task_settle_failed: ${err?.message ?? err}`);
+  }
+}
+
 async function upscaleJob(request, env, url, jobId) {
   const session = await getSession(env, request);
   if (!env.DB || !jobId) return json(errorBody("not_found", "No such job."), 404);
   const job = await env.DB.prepare("SELECT * FROM upscale_jobs WHERE id = ?").bind(jobId).first();
   // A job that is not the caller's does not exist (contract: non-owner → 404).
   if (!job || job.user_id !== session?.user_id) return json(errorBody("not_found", "No such job."), 404);
-  return json({ job_id: job.id, status: job.status, scale: job.scale, result_url: job.result_url ?? null });
+  let status = job.status;
+  let resultUrl = job.result_url ?? null;
+  // Read the provider's own answer once per status read and settle the job the
+  // moment it is terminal. A "succeeded" prediction only counts as ok when the
+  // delivery is actually usable (a result URL); otherwise it settles as error.
+  if (!["succeeded", "failed", "canceled"].includes(status)) {
+    const pred = await pollPrediction(env, job.provider_job_id);
+    if (pred && ["succeeded", "failed", "canceled"].includes(pred.status)) {
+      const out = Array.isArray(pred.output) ? pred.output[0] : pred.output;
+      const usable = pred.status === "succeeded" && typeof out === "string" && /^https?:\/\//i.test(out);
+      status = pred.status;
+      resultUrl = usable ? out : null;
+      await env.DB.prepare("UPDATE upscale_jobs SET status = ?, result_url = ? WHERE id = ?")
+        .bind(status, resultUrl, job.id).run();
+      await settleTrialTask(env, request, job, usable ? "ok" : "error");
+    }
+  }
+  return json({ job_id: job.id, status, scale: job.scale, result_url: resultUrl ?? null });
 }
 
 async function contact(request, env) {
@@ -428,11 +493,12 @@ async function writeWorkerEvent(env, name, path, props) {
 }
 
 // The browser sends task_start, task_complete, export, page_view and the rest
-// here; checkout_started, checkout_completed, purchase and refund are written
-// only by the Worker itself (checkout route / payment webhook), never accepted
-// from a page: a payment the page reported is no payment.
+// here; checkout_started, checkout_completed, purchase, refund and trial_task
+// are written only by the Worker itself (checkout route / payment webhook /
+// the cloud job's final settlement), never accepted from a page: a payment or
+// a measurement the page reported is not one.
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
-const WORKER_ONLY_EVENTS = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
+const WORKER_ONLY_EVENTS = new Set(["checkout_started", "checkout_completed", "purchase", "refund", "trial_task"]);
 const EVENT_PROP_KEY = /^[a-z][a-z0-9_]{0,39}$/;
 
 // Rate-limit per visitor in this isolate: QA's x-shipsite-qa-visit header when

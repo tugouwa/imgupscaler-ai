@@ -1113,12 +1113,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1443,6 +1437,12 @@
     }
   ],
   "footerNote": "Questions about a result or a charge: hello@photo-upscaler.com, or the form on our Contact page. Image Upscaler is an independent site run by its owner — no team, no company behind it — and is not affiliated with ImgUpscaler, Img.Upscaler, iLoveIMG or Upscayl.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-EWF0DW0NXC",
     "cloudflare": "6f549ffddff549ac869e78b7df718621",
@@ -1450,5 +1450,6 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "photo-upscaler.com"
     }
-  }
+  },
+  "googleSiteVerification": "3QOpPrnMvpP9MR_fAyKUcLRMiTsEQDzIcUPQnLkblw0"
 }
