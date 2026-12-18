@@ -1,8 +1,8 @@
 {
-  "/images/hero-workbench.png": {
-    "src": "/images/derived/share/hero-workbench.23a60725.1200x630.jpg",
+  "/images/old-photos.png": {
+    "src": "/images/derived/share/old-photos.87e4657d.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "23a6072513ac5350518cc87ca1b840effcdf490c23f077416774c766aeee2948"
+    "sha": "87e4657dec4ead5f2645843cf99eaaade793e540eca99f1ef5dc24b8baf20bbf"
   }
 }

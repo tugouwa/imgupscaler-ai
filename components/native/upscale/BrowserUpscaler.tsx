@@ -9,42 +9,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatMessage, uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { taskStart, taskComplete, taskError, trackExport } from "@/lib/track";
-import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
+import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 
 type Phase = "empty" | "working" | "done" | "error";
 type Source = { url: string; name: string; w: number; h: number; bytes: number };
 type Stage = "model" | "blocks" | "stitch";
 type OutFormat = "png" | "jpg";
-
-// The free allowance is one 2x/4x upscale a month, counted in this browser
-// (localStorage). It is a paywall trigger, never a block: the free path always
-// finishes and downloads. Clearing the browser's storage resets the count —
-// a boundary the pricing page states plainly.
-const FREE_PER_MONTH = 1;
-const QUOTA_KEY = "iu_free_upscale_month";
-
-function monthKey(): string {
-  return new Date().toISOString().slice(0, 7);
-}
-
-function quotaUsed(): boolean {
-  try {
-    const raw = window.localStorage.getItem(QUOTA_KEY);
-    if (!raw) return false;
-    const q = JSON.parse(raw) as { month: string };
-    return q.month === monthKey();
-  } catch {
-    return false;
-  }
-}
-
-function markQuotaUsed(): void {
-  try {
-    window.localStorage.setItem(QUOTA_KEY, JSON.stringify({ month: monthKey(), used: 1 }));
-  } catch {
-    // Private-mode storage: the count then lives for this session only.
-  }
-}
 
 // The model lane runs in a Web Worker (see upscale.worker.ts) so a long
 // inference never freezes the page; a timeout only guards a worker that
@@ -153,8 +123,8 @@ export default function BrowserUpscaler({
   const [outFormat, setOutFormat] = useState<OutFormat>("png");
   const [split, setSplit] = useState(50);
   const [error, setError] = useState("");
-  const [showLimit, setShowLimit] = useState(false);
-  const [showBatch, setShowBatch] = useState(false);
+  const [outLane, setOutLane] = useState<"model" | "canvas">("model");
+  const [payReady, setPayReady] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const blobUrlRef = useRef<string>("");
   const resultUrlRef = useRef<string>("");
@@ -175,6 +145,27 @@ export default function BrowserUpscaler({
       document.documentElement.removeAttribute("data-state");
     };
   }, [phase]);
+
+  // The result card offers the pricing contract's entry pack only when the
+  // payment platform is actually connected on this deployment. Until the
+  // owner's payment keys are bound, the free tool is the whole product and no
+  // paid card shows (free-first launch).
+  useEffect(() => {
+    let dead = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/pay/status");
+        if (!res.ok) return;
+        const status = (await res.json()) as { keysBound?: boolean };
+        if (!dead && status.keysBound) setPayReady(true);
+      } catch {
+        // Status unreachable: no paid card this session.
+      }
+    })();
+    return () => {
+      dead = true;
+    };
+  }, []);
 
   // Preflight: confirm the model topology AND the weight shard files it names
   // actually exist on this origin before spending any time in the model lane.
@@ -199,7 +190,6 @@ export default function BrowserUpscaler({
 
   const takeFiles = useCallback(
     (files: FileList) => {
-      if (files.length > 1) setShowBatch(true);
       const file = files[0];
       if (!file) return;
       // Any file is accepted so the primary action stays pressable (P17: the
@@ -236,7 +226,6 @@ export default function BrowserUpscaler({
   // error). The job itself always runs — the free allowance never blocks it.
   const run = useCallback(() => {
     if (!source || phase === "working") return;
-    if (quotaUsed()) setShowLimit(true);
     const attemptId = taskStart({ tool: toolId, scale: String(scale), bytes: source.bytes });
     setPhase("working");
     setProgress(0);
@@ -248,6 +237,7 @@ export default function BrowserUpscaler({
       setPhase("error");
     };
     const finishBlob = (blob: Blob, lane: "model" | "canvas") => {
+      setOutLane(lane);
       if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
       const url = URL.createObjectURL(blob);
       resultUrlRef.current = url;
@@ -264,9 +254,6 @@ export default function BrowserUpscaler({
         out_w: source.w * scale,
         out_h: source.h * scale,
       });
-      if (!quotaUsed()) markQuotaUsed();
-      setShowLimit(false);
-      setShowBatch(false);
     };
     void (async () => {
       let img: HTMLImageElement;
@@ -340,7 +327,6 @@ export default function BrowserUpscaler({
     setProgress(0);
     setStage("model");
     setSplit(50);
-    setShowBatch(false);
     if (resultUrlRef.current) {
       URL.revokeObjectURL(resultUrlRef.current);
       resultUrlRef.current = "";
@@ -368,16 +354,15 @@ export default function BrowserUpscaler({
     };
   }, [result, outFormat]);
 
-  // The pricing contract's entry offer: Pro's first month at $1.99, then
-  // $9/mo — the lowest-friction paid way in, straight to its checkout.
+  // The pricing contract's entry offer: the credit pack, its cheapest paid
+  // tier — one-time $3.99 for 5 cloud upscales, straight to its checkout.
   const offer: PaywallOffer = {
-    id: "pro-intro",
-    tierId: "pro",
+    id: "pack-entry",
+    tierId: "credit-pack",
     button: t.cloudButton,
     terms: t.cloudTerms,
-    href: "/api/pay/checkout?plan=pro",
+    href: "/api/pay/checkout?plan=credit-pack",
   };
-  const fmtUpscales = (v: number) => (v === 1 ? "1 upscale" : `${v} upscales`);
   const outW = source ? source.w * scale : 0;
   const outH = source ? source.h * scale : 0;
   const outName = source
@@ -433,15 +418,6 @@ export default function BrowserUpscaler({
             }}
           />
         </label>
-        {showBatch && phase === "empty" ? (
-          <OfferCard
-            moment="export"
-            offer={offer}
-            title={t.batchTitle}
-            bullets={[t.batchBullet1, t.batchBullet2, t.batchBullet3]}
-            trust="cloud"
-          />
-        ) : null}
         <p className="ss-scale-label">{t.scaleLabel}</p>
         <div className="ss-scale-pair" role="radiogroup" aria-label={t.scaleLabel}>
           {[2, 4].map((s) => (
@@ -486,18 +462,6 @@ export default function BrowserUpscaler({
           </svg>
           <span>{t.privacyOnDevice}</span>
         </p>
-        {showLimit && quotaUsed() && (phase === "working" || phase === "error") ? (
-          <LimitCard
-            offer={offer}
-            title={t.limitTitle}
-            limit={{ free: FREE_PER_MONTH, paid: 100, unit: "upscale" }}
-            freeLabel={t.limitFree}
-            paidLabel={t.limitPaid}
-            workaround={t.limitWorkaround}
-            formatValue={fmtUpscales}
-            trust="cloud"
-          />
-        ) : null}
       </div>
 
       <div className="ss-tool-part">
@@ -538,7 +502,7 @@ export default function BrowserUpscaler({
           ) : null}
           {phase === "done" && source && result ? (
             <div className="ss-stage-media">
-              <figure className="ss-compare" data-tool-output data-state="success">
+              <figure className="ss-compare" data-tool-output data-state="success" data-lane={outLane}>
                 <img
                   src={result}
                   alt={formatMessage(t.resultAlt, { name: source.name, s: String(scale) })}
@@ -592,13 +556,15 @@ export default function BrowserUpscaler({
                 {t.reset}
               </button>
             </div>
-            <OfferCard
-              moment="result"
-              offer={offer}
-              title={t.cloudTitle}
-              bullets={[t.cloudBullet1, t.cloudBullet2, t.cloudBullet3]}
-              trust="cloud"
-            />
+            {payReady ? (
+              <OfferCard
+                moment="result"
+                offer={offer}
+                title={t.cloudTitle}
+                bullets={[t.cloudBullet1, t.cloudBullet2, t.cloudBullet3]}
+                trust="cloud"
+              />
+            ) : null}
           </>
         ) : null}
       </div>

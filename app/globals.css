@@ -324,7 +324,13 @@ a:hover { color: var(--text); }
 .ss-compare-img {
   display: block;
   inline-size: 100%;
-  block-size: auto;
+  /* A fixed pane: any source aspect lands on the first screen, and tiny
+     results (the 1×1 sample upscaled) stay a readable picture instead of
+     stretching into a full-width square. object-fit: contain letterboxes the
+     picture; the before image gets the same box, so the seam stays
+     pixel-aligned. */
+  block-size: min(56vh, 440px);
+  object-fit: contain;
   border-radius: var(--radius-small);
   background: var(--surface-alt);
 }
@@ -334,7 +340,7 @@ a:hover { color: var(--text); }
   overflow: hidden;
   border-radius: var(--radius-small) 0 0 var(--radius-small);
 }
-.ss-compare-before img { display: block; block-size: auto; max-inline-size: none; }
+.ss-compare-before img { display: block; block-size: min(56vh, 440px); max-inline-size: none; object-fit: contain; }
 /* The slider's line and thumb: the one drawn line in the tool, and it moves. */
 .ss-slider-line {
   position: absolute;
@@ -359,6 +365,16 @@ a:hover { color: var(--text); }
 
 .ss-stage-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ss-stage-download-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* On a phone the done state hides the input column: the result, its compare
+   slider and the downloads take the screen, and "Start over" restores the
+   inputs (design render corrections, 2026-12-18). */
+@media (max-width: 640px) {
+  [data-tool-state="done"] .ss-tool-body > .ss-tool-part:first-child,
+  .ss-hero-tool[data-state="done"] .ss-tool-body > .ss-tool-part:first-child {
+    display: none;
+  }
+}
 
 /* ── Sections below the tool ────────────────────────────────────────── */
 .ss-lead { color: var(--text-quiet); max-inline-size: 620px; }

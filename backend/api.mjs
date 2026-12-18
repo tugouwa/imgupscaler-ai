@@ -97,17 +97,13 @@ async function waffoClient(env) {
   return new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
 }
 
-const PLAN_IDS = ["pro", "pro-annual", "studio", "studio-annual", "pack-100", "pack-300"];
-// This site's own Waffo products (store STO_0xR3ZGJXMwWA9BD950t9ET), tagged
-// shipsite_project_id=prj_c5ba4119-8e6 in their metadata. One product per tier.
-const TIER_PRODUCTS = {
-  pro: "PROD_4vLP25bsG4ot6wFZTg9zuk",
-  "pro-annual": "PROD_0tRKbQJEvNqvhuvDE0Zcfw",
-  studio: "PROD_2JVuMGPZukikc6VYal1VZI",
-  "studio-annual": "PROD_2AdSkmMtviEvDF7qIUQDvs",
-  "pack-100": "PROD_6PnEvejZ6zRwr9PZX2yjr5",
-  "pack-300": "PROD_4FgCU9X6Nj9SgObDRGHOK8",
-};
+const PLAN_IDS = ["pro", "pro-annual", "credit-pack"];
+// This site's Waffo products (store STO_0xR3ZGJXMwWA9BD950t9ET), tagged
+// shipsite_project_id=$SHIPSITE_PROJECT_ID and shipsite_tier_id=<tier id> in
+// their metadata. One product per tier of the pricing contract, created and
+// wired here when the payment platform is connected (the store's earlier
+// products priced an abandoned scheme and are archived, not reused).
+const TIER_PRODUCTS = {};
 
 async function plansFromDb(env) {
   if (!env.DB) return [];
@@ -202,7 +198,8 @@ async function payPlan(env) {
     provider: "waffo",
     mode: keys.mode,
     keysBound,
-    entry_offer: { tier_id: "pro", label: "Pro — $1.99 for your first month (new customers only), then $9/month" },
+    // The contract's entry offer: the credit pack, its cheapest paid tier.
+    entry_offer: { tier_id: "credit-pack", label: "Credit pack — 5 cloud upscales for $3.99, one-time, never expires" },
     plans: plans.map((p) => ({
       id: p.id,
       name: p.name,
@@ -226,9 +223,6 @@ async function payCheckout(request, env, url) {
       productId,
       currency: "USD",
       buyerIdentity: session?.user_id || `guest:${crypto.randomUUID()}`,
-      // Pro's intro price ($1.99 first month) is a Waffo promotion code
-      // (perCustomerLimit 1, so it applies to a buyer's first purchase only).
-      ...(planId === "pro" ? { promotionCode: "PRO199" } : {}),
       metadata: {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
         shipsite_tier_id: planId,

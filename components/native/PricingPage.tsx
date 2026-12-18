@@ -1,11 +1,12 @@
 // The pricing page: four plan cards side by side on one desktop screen, the
 // monthly/yearly switch over the two subscription cards (both sets stay in
-// the page's HTML), the comparison table with its check date, and the
-// billing FAQ with the trust line beside it. The site launches free first:
-// every paid plan's call to action is a non-clickable "Coming soon"
-// placeholder (action "soon") until the payment platform is connected —
-// no link into any checkout route. The free tier's CTA is the one real link.
-import { Section } from "@/components/Layout";
+// the page's HTML), the differences table with the credit pack's own column,
+// and the billing FAQ. The site launches free first (owner decision): until
+// the payment platform is connected, every paid card's call to action is a
+// non-clickable "Coming soon" placeholder — no link into any checkout route.
+// When the copy carries a checkout cta for a tier, the card renders that
+// tier's own checkout link with the funnel attributes instead.
+import { Closing, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
 import { BillingFlowFigure } from "./figures";
@@ -20,7 +21,6 @@ type PlanItem = { title: string; body: string };
 type TierHeader = {
   price: string;
   period?: string;
-  thenLine?: string;
   billed?: string;
   saving?: string;
 };
@@ -37,54 +37,66 @@ function PlanCard({ item, header, cta, recommended, t }: {
       {recommended ? <p className="ss-plan-flag">{t.planMostPopular}</p> : null}
       <h3 className="ss-plan-name">{item.title}</h3>
       <p className="ss-plan-price">
-        <span className="ss-plan-amount">
-          ${header.price}
-        </span>
+        <span className="ss-plan-amount">${header.price}</span>
         {header.period ? <span className="ss-plan-period">{header.period}</span> : null}
       </p>
-      {header.thenLine ? <p className="ss-plan-terms">{header.thenLine}</p> : null}
       {header.billed ? <p className="ss-plan-terms">{header.billed}</p> : null}
       <div className="ss-plan-body">
         <RichInline text={item.body} />
       </div>
       <div className="ss-plan-action">
-        {cta ? (
-          cta.action === "soon" ? (
-            <p className="ss-plan-cta ss-plan-soon">{cta.label}</p>
-          ) : (
-            <a
-              className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
-              href={cta.href}
-            >
-              {cta.label}
-            </a>
-          )
-        ) : null}
+        {cta && cta.product ? (
+          // The tier's own checkout link, straight to that plan's checkout
+          // (never to the pricing page). Renders only once the copy carries
+          // the tier's cta; until then the card shows "Coming soon".
+          <a
+            className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
+            href={cta.href}
+            data-shipsite-checkout=""
+            data-product={cta.product}
+            data-shipsite-cta=""
+            data-shipsite-moment="page"
+            data-shipsite-offer={cta.product}
+          >
+            {cta.label}
+          </a>
+        ) : cta ? (
+          <a className="ss-primary ss-plan-cta" href={cta.href}>
+            {cta.label}
+          </a>
+        ) : (
+          <p className="ss-plan-cta ss-plan-soon">{t.planComingSoon}</p>
+        )}
       </div>
       {header.saving ? <p className="ss-plan-saving">{header.saving}</p> : null}
     </article>
   );
 }
 
-export default function PricingPage({ route, content, config }: NativeRouteProps) {
+export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
   const plans = content.sections.find((section: PageSection) => section.id === "plans");
   const comparison = content.sections.find((section: PageSection) => section.id === "comparison");
   const faq = content.sections.find((section: PageSection) => section.id === "faq");
+  const closing = content.sections.find((section: PageSection) => section.id === "cta");
   const items = (plans?.items ?? []) as PlanItem[];
   const ctaFor = (product?: string) =>
     product
       ? (content.ctas.find((cta) => cta.product === product) ?? null)
       : (content.ctas.find((cta) => !cta.product) ?? null);
+  const primaryCta = content.ctas.find((cta) => cta.primary) ?? null;
 
+  // The pricing contract's four plans: Free $0 on the visitor's device, Pro
+  // $8 a month (20 cloud upscales), Pro yearly $80 a year ($6.67 a month,
+  // $16 saved), Credit pack $3.99 once (5 cloud upscales, never expires).
   const freeCard = items[0] ? (
     <PlanCard item={items[0]} header={{ price: "0" }} cta={ctaFor(undefined)} t={t} />
   ) : null;
   const packCard = items[3] ? (
     <PlanCard
       item={items[3]}
-      header={{ price: "14.99", period: t.planOnce, saving: t.planNoSaving }}
-      cta={ctaFor("pack-100")}
+      header={{ price: "3.99", period: t.planOnce }}
+      cta={ctaFor("credit-pack")}
       t={t}
     />
   ) : null;
@@ -93,22 +105,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       {items[1] ? (
         <PlanCard
           item={items[1]}
-          header={{
-            price: "1.99",
-            period: t.planFirstMonth,
-            thenLine: formatMessage(t.planThen, { price: "$9" }),
-            saving: formatMessage(t.planFirstMonthSaving, { amount: "$7.01" }),
-          }}
+          header={{ price: "8", period: t.planPerMonth }}
           cta={ctaFor("pro")}
           recommended
-          t={t}
-        />
-      ) : null}
-      {items[2] ? (
-        <PlanCard
-          item={items[2]}
-          header={{ price: "19", period: t.planPerMonth, saving: t.planNoSaving }}
-          cta={ctaFor("studio")}
           t={t}
         />
       ) : null}
@@ -116,39 +115,16 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   );
   const yearly = (
     <>
-      {items[1] ? (
-        <PlanCard
-          // A19: the monthly card below keeps the approved body ("300 cloud credits a
-          // month…"); the yearly card restates only its own billing change, so the
-          // fact is stated once on the page.
-          item={{
-            ...items[1],
-            body: formatMessage(t.planYearlyBody, { price: "$90", monthly: "$9" }),
-          }}
-          header={{
-            price: "7.50",
-            period: t.planPerMonth,
-            billed: formatMessage(t.planBilledYearly, { price: "$90" }),
-            saving: formatMessage(t.planSaveCompared, { amount: "$18.00" }),
-          }}
-          cta={ctaFor("pro-annual")}
-          recommended
-          t={t}
-        />
-      ) : null}
       {items[2] ? (
         <PlanCard
-          item={{
-            ...items[2],
-            body: formatMessage(t.planYearlyBody, { price: "$190", monthly: "$19" }),
-          }}
+          item={items[2]}
           header={{
-            price: "15.83",
+            price: "6.67",
             period: t.planPerMonth,
-            billed: formatMessage(t.planBilledYearly, { price: "$190" }),
-            saving: formatMessage(t.planSaveCompared, { amount: "$38" }),
+            billed: formatMessage(t.planBilledYearly, { price: "$80" }),
+            saving: formatMessage(t.planSaveCompared, { amount: "$16" }),
           }}
-          cta={ctaFor("studio-annual")}
+          cta={ctaFor("pro-annual")}
           t={t}
         />
       ) : null}
@@ -161,8 +137,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       {plans.body ? <p><RichInline text={plans.body} /></p> : null}
     </div>
   ) : null;
-
-  const trust = comparison?.items?.[0] ?? null;
 
   return (
     <>
@@ -181,17 +155,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         {comparison ? (
           <Section id="comparison" title={comparison.title}>
             {comparison.table ? (
-              <DataTable
-                table={comparison.table}
-                checked={
-                  comparison.table.lastCheckedAt ? (
-                    <>
-                      {t.tableCheckedPrefix}{" "}
-                      <time dateTime={comparison.table.lastCheckedAt}>{comparison.table.lastCheckedAt}</time>.
-                    </>
-                  ) : undefined
-                }
-              />
+              <DataTable table={comparison.table} featuredColumn={2} />
             ) : null}
             <p className="ss-lead">
               <RichInline text={comparison.body} />
@@ -199,22 +163,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </Section>
         ) : null}
         {faq ? (
-          <Section
-            id="faq"
-            title={faq.title}
-            lead={faq.body}
-            aside={
-              <>
-                {trust ? (
-                  <div className="ss-trust">
-                  <h3>{trust.title}</h3>
-                  <RichInline text={trust.body} />
-                  </div>
-                ) : null}
-                <BillingFlowFigure />
-              </>
-            }
-          >
+          <Section id="faq" title={faq.title} lead={faq.body} aside={<BillingFlowFigure />}>
             <div className="ss-faq">
               {(content.faq ?? []).map((entry, index) => (
                 <details key={entry.question} open={index === 0}>
@@ -226,6 +175,18 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               ))}
             </div>
           </Section>
+        ) : null}
+        {closing ? (
+          <Closing
+            id="cta"
+            title={closing.title}
+            line={<RichInline text={closing.body} />}
+            action={
+              primaryCta ? (
+                <a className="ss-primary" href={primaryCta.href}>{primaryCta.label}</a>
+              ) : null
+            }
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />

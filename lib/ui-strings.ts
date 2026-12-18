@@ -59,41 +59,27 @@ const en = {
   errorRuntime:
     "The enlargement could not finish — your browser ran out of memory. Try the 2x size or a smaller photo.",
 
-  // ── Paid moments (the site's selling funnel) ────────────────────────────
-  limitTitle: "Your free upscale this month is used up",
-  limitFree: "Free",
-  limitPaid: "Pro",
-  limitWorkaround:
-    "Your result from this session stays above, and the free count resets next month.",
+  // ── Paid moment: the card under a finished result. Entry offer = the
+  //    credit pack, the pricing contract's cheapest paid tier. ─────────────
   cloudTitle: "Want it in seconds, not minutes?",
-  cloudBullet1: "Cloud GPU lane: the same image lands in seconds",
-  cloudBullet2: "Batch up to 8 images at once",
-  cloudBullet3: "100 credits a month — 1 credit = 1 upscaled image",
-  cloudButton: "Get Pro — $1.99 for your first month",
-  cloudTerms: "Then $9/mo. Cancel anytime.",
-  batchTitle: "Dropping several images at once?",
-  batchBullet1: "The batch lane upscales up to 8 images in one run",
-  batchBullet2: "Runs on cloud GPUs — your own device stops being the limit",
-  batchBullet3: "Comes with 100 credits a month",
-  batchButton: "See the cloud plans",
-  batchTerms: "Pro is $1.99 for your first month, then $9/mo.",
+  cloudBullet1: "The cloud lane enlarges the same image in seconds",
+  cloudBullet2: "5 cloud upscales for $3.99 — no subscription",
+  cloudBullet3: "Credits never expire — use them any time",
+  cloudButton: "Buy 5 cloud upscales — $3.99",
+  cloudTerms: "One-time payment — nothing renews.",
   offerNotNow: "Not now",
 
   // ── Pricing page ────────────────────────────────────────────────────────
   billingLabel: "Billing period",
   billingMonthly: "Monthly",
   billingYearly: "Yearly",
-  billingYearSave: "Save up to 24%",
+  billingYearSave: "Save 17%",
   planMostPopular: "Most popular",
-  planFirstMonth: "first month",
+  planComingSoon: "Coming soon",
   planPerMonth: "per month",
   planOnce: "once",
-  planThen: "{price}/month after",
   planBilledYearly: "billed {price} yearly",
   planSaveCompared: "Save {amount} compared to monthly",
-  planYearlyBody: "The same plan with one change: a single bill of {price} a year instead of {monthly} every month.",
-  planNoSaving: "No difference compared to monthly",
-  planFirstMonthSaving: "Saves {amount} on the first month",
   tableCheckedPrefix: "Prices and allowances checked",
 
   // ── Legal documents ─────────────────────────────────────────────────────

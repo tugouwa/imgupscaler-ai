@@ -41,6 +41,7 @@
       "table": {
         "caption": "Plan differences",
         "columns": [
+          "",
           "Free",
           "Pro monthly",
           "Pro yearly",
@@ -52,6 +53,7 @@
               "Where the result is made",
               "Your device",
               "Cloud",
+              "Cloud",
               "Cloud"
             ],
             "status": "working"
@@ -61,7 +63,8 @@
               "Cloud upscales",
               "0",
               "20 a month",
-              "20 a month"
+              "20 a month",
+              "5 in total"
             ],
             "status": "working"
           },
@@ -70,7 +73,8 @@
               "Allowance",
               "Not needed",
               "Resets each month",
-              "Resets each month"
+              "Resets each month",
+              "Never expires"
             ],
             "status": "working"
           },
@@ -79,7 +83,8 @@
               "Renews",
               "Never",
               "Monthly until cancelled",
-              "Yearly until cancelled"
+              "Yearly until cancelled",
+              "Never"
             ],
             "status": "working"
           },
@@ -87,6 +92,7 @@
             "cells": [
               "Sign-in",
               "None",
+              "With purchase",
               "With purchase",
               "With purchase"
             ],
