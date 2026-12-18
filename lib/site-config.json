@@ -236,6 +236,17 @@
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "canonical": "/about/"
+    },
+    {
+      "path": "/enlarge-image-without-losing-quality/",
+      "contentKey": "enlarge-image-without-losing-quality",
+      "role": "guide",
+      "title": "How to Enlarge an Image Without Losing Quality",
+      "description": "Why small images blur when enlarged, how browser ESRGAN upscaling keeps edges, 2x vs 4x, and a checked 400×300 → 1600×1200 example you can rerun yourself.",
+      "index": true,
+      "navLabel": "Enlarge without quality loss",
+      "lastModified": "2026-12-18",
+      "canonical": "/enlarge-image-without-losing-quality/"
     }
   ],
   "nav": [
@@ -250,6 +261,10 @@
     {
       "label": "Comparison",
       "href": "/comparison/"
+    },
+    {
+      "label": "Enlarge without quality loss",
+      "href": "/enlarge-image-without-losing-quality/"
     },
     {
       "label": "Contact",

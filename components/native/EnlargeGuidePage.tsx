@@ -1,0 +1,75 @@
+// The enlarge guide (content/enlarge-image-without-losing-quality.json): an
+// answer-first guide that proves its method with the site's own on-device
+// engine. Same family as /comparison/: shared header/footer, hero classes,
+// Section, Cards and FAQ composition carry the look — no page-local styles,
+// no new dependency. Every word renders from the approved copy verbatim; the
+// tool is embedded in its own section directly under the hero, where the
+// copy promises it ("The tool is embedded just below").
+import { Cards, Section } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { RichInline } from "./Rich";
+import BrowserUpscaler from "./upscale/BrowserUpscaler";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+
+export default function EnlargeGuidePage({ content, config }: NativeRouteProps) {
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <div className="ss-hero">
+          <header className="ss-hero-head">
+            <h1 className="text-display">{content.h1}</h1>
+            <p className="ss-hero-lead">
+              <RichInline text={content.heroText} />
+            </p>
+            {(content.ctas ?? []).map((cta) => (
+              <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"} href={cta.href}>
+                {cta.label}
+              </a>
+            ))}
+          </header>
+        </div>
+        <Section id="try-it">
+          <BrowserUpscaler strings={uiStringsFor("en")} />
+        </Section>
+        {content.sections.map((section) => (
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={section.body ? <RichInline text={section.body} /> : undefined}
+          >
+            {section.items?.length ? (
+              <Cards>
+                {section.items.map((item) => (
+                  <article key={item.title} className="ss-card">
+                    <h3>{item.title}</h3>
+                    <p>
+                      <RichInline text={item.body} />
+                    </p>
+                  </article>
+                ))}
+              </Cards>
+            ) : null}
+          </Section>
+        ))}
+        {content.faq?.length ? (
+          <Section id="faq" title="Questions about enlarging an image without losing quality">
+            <div className="ss-faq">
+              {content.faq.map((entry, index) => (
+                <details key={entry.question} open={index === 0}>
+                  <summary>{entry.question}</summary>
+                  <p>
+                    <RichInline text={entry.answer} />
+                  </p>
+                </details>
+              ))}
+            </div>
+          </Section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
