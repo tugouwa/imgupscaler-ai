@@ -4,8 +4,9 @@
 // and the billing FAQ. The site launches free first (owner decision): until
 // the payment platform is connected, every paid card's call to action is a
 // non-clickable "Coming soon" placeholder — no link into any checkout route.
-// When the copy carries a checkout cta for a tier, the card renders that
-// tier's own checkout link with the funnel attributes instead.
+// When payments connect (products created, keys bound), restore each tier's
+// own checkout anchor in PlanCard, straight to that plan's checkout with the
+// funnel attributes; the code is in this file's git history.
 import { Closing, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
@@ -45,22 +46,15 @@ function PlanCard({ item, header, cta, recommended, t }: {
         <RichInline text={item.body} />
       </div>
       <div className="ss-plan-action">
-        {cta && cta.product ? (
-          // The tier's own checkout link, straight to that plan's checkout
-          // (never to the pricing page). Renders only once the copy carries
-          // the tier's cta; until then the card shows "Coming soon".
-          <a
-            className={(recommended ? "ss-primary" : "ss-secondary") + " ss-plan-cta"}
-            href={cta.href}
-            data-shipsite-checkout=""
-            data-product={cta.product}
-            data-shipsite-cta=""
-            data-shipsite-moment="page"
-            data-shipsite-offer={cta.product}
-          >
-            {cta.label}
-          </a>
-        ) : cta ? (
+        {cta && !cta.product ? (
+          // The free card's plain link into the tool. A paid card gets no cta
+          // from the copy (the copy carries no checkout cta while the site
+          // launches free first), so it falls through to "Coming soon": no
+          // link into any checkout route until payments connect. When they
+          // do, restore each tier's own checkout anchor here — straight to
+          // that plan's checkout, never to the pricing page, with the funnel
+          // attributes (cta, moment, offer, product) — from this file's git
+          // history.
           <a className="ss-primary ss-plan-cta" href={cta.href}>
             {cta.label}
           </a>

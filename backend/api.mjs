@@ -525,11 +525,20 @@ export async function handleApi(request, env, url) {
     if (request.method === "GET" && path === "/api/_site/stats") return cors(await siteStats(env));
     if (request.method === "GET" && path === "/api/pay/status") {
       const keys = payKeys(env);
+      const products = Object.values(TIER_PRODUCTS);
+      // Ready means a checkout can really complete: keys bound and every plan
+      // the tool sells has its product on the payment platform. The store's
+      // old wrong-priced products are archived and the contract's products are
+      // not created yet, so ready stays false and the site keeps its free-first
+      // state — no checkout control renders anywhere until payments connect.
+      const ready =
+        !!(keys.merchantId && keys.privateKey) && PLAN_IDS.every((id) => TIER_PRODUCTS[id]);
       return json({
         keysBound: !!(keys.merchantId && keys.privateKey),
         mode: keys.mode,
+        ready,
         project: env.SHIPSITE_PROJECT_ID ?? "",
-        products: Object.values(TIER_PRODUCTS),
+        products,
       });
     }
     return json(errorBody("not_found", "No such API route."), 404);

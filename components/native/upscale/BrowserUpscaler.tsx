@@ -156,8 +156,8 @@ export default function BrowserUpscaler({
       try {
         const res = await fetch("/api/pay/status");
         if (!res.ok) return;
-        const status = (await res.json()) as { keysBound?: boolean };
-        if (!dead && status.keysBound) setPayReady(true);
+        const status = (await res.json()) as { keysBound?: boolean; ready?: boolean };
+        if (!dead && status.ready) setPayReady(true);
       } catch {
         // Status unreachable: no paid card this session.
       }
