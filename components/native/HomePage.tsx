@@ -37,9 +37,15 @@ function HowItWorks({ section }: { section: PageSection }) {
       aside={section.image ? <Figure image={section.image} /> : null}
     >
       <ol className="ss-steps">
-        {(section.steps ?? []).map((step) => (
+        {(section.steps ?? []).map((step, index) => (
           <li key={step.title}>
-            <strong>{step.title}</strong> <RichInline text={step.body} />
+            <span className="ss-step-title">
+              <span className="ss-step-n" aria-hidden="true">{index + 1}</span>
+              {step.title}
+            </span>
+            <span className="ss-step-body">
+              <RichInline text={step.body} />
+            </span>
           </li>
         ))}
       </ol>
