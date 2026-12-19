@@ -12,7 +12,7 @@ import type { PageSection } from "@/lib/content";
 
 function Note({ section }: { section: PageSection }) {
   return (
-    <div className="ss-contact-note">
+    <div className="ss-contact-note" id={section.id}>
       <h2>{section.title}</h2>
       {section.body ? <Rich text={section.body} /> : null}
       {section.items ? (
@@ -31,8 +31,8 @@ function Note({ section }: { section: PageSection }) {
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
   const byId = (id: string) => content.sections.find((section: PageSection) => section.id === id);
-  const write = byId("what-to-write-about");
-  const cannot = byId("what-we-cannot-help-with");
+  const write = byId("what-to-write");
+  const cannot = byId("cannot-help");
   const handling = byId("how-messages-are-handled");
   return (
     <>
