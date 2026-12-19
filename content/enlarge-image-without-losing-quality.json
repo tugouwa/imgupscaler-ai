@@ -67,7 +67,21 @@
     {
       "id": "print-300-dpi",
       "title": "Print at 300 dpi",
-      "body": "Print quality is an image resolution question: a printer wants about 300 dots per inch. Divide the pixel size by 300 to get the largest print in inches. A 4800 x 3600 result from a 4x upscale prints sharply at 16 x 12 inches (about 40 x 30 cm). The same file is far more than any screen needs, which is why upscaled photos look flawless on a monitor long before they look flawless on paper."
+      "body": "Print quality is an image resolution question: a printer wants about 300 dots per inch.",
+      "items": [
+        {
+          "title": "How large you can print",
+          "body": "Divide the pixel size by 300 to get the largest print in inches."
+        },
+        {
+          "title": "A worked example",
+          "body": "A 4800 x 3600 result from a 4x upscale prints sharply at 16 x 12 inches (about 40 x 30 cm)."
+        },
+        {
+          "title": "Screens need far less",
+          "body": "The same file is far more than any screen needs, which is why upscaled photos look flawless on a monitor long before they look flawless on paper."
+        }
+      ]
     },
     {
       "id": "limits",
