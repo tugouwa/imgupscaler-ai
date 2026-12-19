@@ -507,6 +507,10 @@ a:hover { color: var(--text); }
    form keeps its own width ── */
 .ss-doc-lead { max-inline-size: var(--ss-lead); }
 .ss-contact-note { max-inline-size: 70ch; }
+/* The contact page's aside section heads sit outside the kit's .ss-section,
+   so the scale's h2 rule never reaches them; give them the title size like
+   the document pages' section heads. */
+.ss-contact-note h2 { font-size: var(--text-title); }
 .ss-contact-alert { max-inline-size: 70ch; }
 
 /* ── Motion: results arrive; nothing else pulses ────────────────────── */
