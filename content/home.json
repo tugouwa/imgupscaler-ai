@@ -66,7 +66,7 @@
     {
       "id": "two-or-four-x",
       "title": "2x or 4x? The short version",
-      "body": "Pick 2x when the image is already close to the size you need — web graphics, social posts, most marketplace photos. Pick 4x when a small source has to reach a big target, above all print, where the extra pixels turn into inches. Unsure? Run 2x first, compare, and only step up if the result holds; the guide's [print size table](/enlarge-image-without-losing-quality/#print-size-table) shows how large each factor can go."
+      "body": "Pick 2x when the image is already close to the size you need — web graphics, social posts, most marketplace photos. Pick 4x when a small source has to reach a big target, above all print, where the extra pixels turn into inches and print resolution is counted in [dots per inch](https://en.wikipedia.org/wiki/Dots_per_inch). Unsure? Run 2x first, compare, and only step up if the result holds; the guide's [print size table](/enlarge-image-without-losing-quality/#print-size-table) shows how large each factor can go."
     },
     {
       "id": "browser-local",

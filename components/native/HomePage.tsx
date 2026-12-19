@@ -41,6 +41,7 @@ function HowItWorks({ section }: { section: PageSection }) {
           <li key={step.title}>
             <span className="ss-step-title">
               <span className="ss-step-n" aria-hidden="true">{index + 1}</span>
+              {" "}
               {step.title}
             </span>
             <span className="ss-step-body">

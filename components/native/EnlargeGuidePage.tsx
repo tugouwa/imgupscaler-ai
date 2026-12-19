@@ -13,6 +13,18 @@ import BrowserUpscaler from "./upscale/BrowserUpscaler";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
+// The frozen copy's section anchors (what-to-write-style jump targets in the
+// approved article) mapped onto this page's own section ids. Every frozen
+// anchor resolves, and the page's own ids stay because other pages link to
+// them (/  ->  #print-size-table, #check-before-saving, #png-or-jpg).
+const frozenAnchors: Record<string, string[]> = {
+  "start-from-the-source": ["check-the-source"],
+  "print-size-table": ["choose-2x-or-4x", "print-300-dpi"],
+  "check-before-saving": ["run-and-save"],
+  "small-sources": ["limits"],
+  "back-to-the-tool": ["closing"],
+};
+
 export default function EnlargeGuidePage({ content, config }: NativeRouteProps) {
   return (
     <>
@@ -48,6 +60,9 @@ export default function EnlargeGuidePage({ content, config }: NativeRouteProps) 
             title={section.title}
             lead={section.body ? <RichInline text={section.body} /> : undefined}
           >
+            {(frozenAnchors[section.id] ?? []).map((alias) => (
+              <span key={alias} id={alias} aria-hidden="true" />
+            ))}
             {section.table ? <DataTable table={section.table} /> : null}
             {section.steps?.length ? (
               <Points
