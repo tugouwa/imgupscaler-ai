@@ -21,11 +21,6 @@ export default function EnlargeGuidePage({ content, config }: NativeRouteProps) 
         <div className="ss-hero">
           <header className="ss-hero-head">
             <h1 className="text-display">{content.h1}</h1>
-            {content.hint ? (
-              <p className="ss-hint">
-                <RichInline text={content.hint} />
-              </p>
-            ) : null}
             {(content.ctas ?? []).map((cta) => (
               <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"} href={cta.href}>
                 {cta.label}
@@ -37,6 +32,11 @@ export default function EnlargeGuidePage({ content, config }: NativeRouteProps) 
           <BrowserUpscaler strings={uiStringsFor("en")} />
         </Section>
         <Section>
+          {content.hint ? (
+            <p className="ss-lead">
+              <RichInline text={content.hint} />
+            </p>
+          ) : null}
           <p className="ss-lead">
             <RichInline text={content.heroText} />
           </p>
