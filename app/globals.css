@@ -17,9 +17,10 @@
   --radius-control: var(--radius-small);
   --type-heading: var(--font-display);
   /* One reading measure site-wide: the kit's .ss-head and every lead share
-     the 620px column the paragraphs already use, so reading text and its
-     headings share one right edge on every route. */
-  --ss-lead: 620px;
+     the 880px column, so reading text and its headings share one right edge
+     on every route and a lead breaks between phrases instead of leaving a
+     short last line. */
+  --ss-lead: 880px;
 }
 
 html {
@@ -42,9 +43,9 @@ h1, h2, h3, h4 {
   color: var(--text);
 }
 
-p { text-wrap: pretty; }
+p, li { text-wrap: pretty; }
 /* Titles and leads break between phrases, so no last line dangles. */
-h1, h2, h3, .ss-lead { text-wrap: balance; }
+h1, h2, h3, .ss-lead, .ss-doc-lead { text-wrap: balance; }
 
 a {
   color: var(--secondary);
@@ -377,7 +378,14 @@ a:hover { color: var(--text); }
 }
 
 /* ── Sections below the tool ────────────────────────────────────────── */
-.ss-lead { color: var(--text-quiet); max-inline-size: 620px; }
+.ss-lead { color: var(--text-quiet); max-inline-size: var(--ss-lead); }
+/* The page's headline takes the display size like a section's h1, not the
+   tool-title's small step: the h1 must read clearly above 18px copy. */
+.ss-hero h1 { font-size: var(--text-display); }
+/* The hero already ends with the section space; the section that follows it
+   drops its top padding, the same dedupe the kit gives section + section,
+   so every pair of sections sits one token apart. */
+.ss-hero + .ss-section:not(.ss-band) { padding-block-start: 0; }
 
 .ss-figure { margin: 0; display: grid; gap: 8px; }
 .ss-figure img,
@@ -455,15 +463,17 @@ a:hover { color: var(--text); }
 .ss-footer a[aria-current="page"] { color: var(--accent); }
 
 /* ── Document pages (privacy, terms, cookies, refund): the page's index as an
-   aside, prose reading at 80ch — the layout kit's measure rule for a doc ── */
-.ss-doc-hero p { max-inline-size: 70ch; }
+   aside, prose reading at its own measure — the doc body reads at 45–75
+   characters a line (70ch measured 81), the lead breaks balanced at the
+   site's lead measure ── */
+.ss-doc-hero p { max-inline-size: var(--ss-lead); }
 .ss-doc { display: grid; gap: var(--ss-group); }
 .ss-doc-toc { align-self: start; min-inline-size: 0; }
 .ss-doc-toc-head { font-weight: 600; color: var(--text); margin: 0 0 8px; }
 .ss-doc-toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .ss-doc-toc a { color: var(--text-quiet); text-decoration: none; padding-block: 4px; }
 .ss-doc-toc a:hover { color: var(--text); }
-.ss-doc-body { min-inline-size: 0; display: flex; flex-direction: column; gap: 28px; max-inline-size: 70ch; }
+.ss-doc-body { min-inline-size: 0; display: flex; flex-direction: column; gap: 28px; max-inline-size: 56ch; }
 .ss-doc-section h2 { font-size: 21px; margin: 0 0 10px; }
 .ss-doc-section p { color: var(--text-quiet); line-height: 1.6; margin: 0; }
 .ss-doc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
@@ -478,7 +488,7 @@ a:hover { color: var(--text); }
 
 /* ── Contact page: its reading text shares the document measure (80ch); the
    form keeps its own width ── */
-.ss-doc-lead { max-inline-size: 70ch; }
+.ss-doc-lead { max-inline-size: var(--ss-lead); }
 .ss-contact-note { max-inline-size: 70ch; }
 .ss-contact-alert { max-inline-size: 70ch; }
 
