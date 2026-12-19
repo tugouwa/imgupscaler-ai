@@ -233,6 +233,7 @@ a:hover { color: var(--text); }
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+.ss-drop { text-align: left; }
 .ss-drop svg { width: 26px; height: 26px; stroke: var(--secondary); fill: none; }
 .ss-drop.dragover { border-color: var(--accent); background: var(--surface-alt); }
 /* The label is the one control; its inner visual button must not swallow the click. */
