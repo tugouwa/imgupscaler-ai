@@ -161,7 +161,7 @@ function Start({ section }: { section: PageSection }) {
           </a>
         ) : null}
       </div>
-      {cta ? <p className="ss-closing-note">{cta.body}</p> : null}
+      {cta?.body ? <p className="ss-closing-note">{cta.body}</p> : null}
     </Section>
   );
 }

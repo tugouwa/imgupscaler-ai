@@ -299,7 +299,7 @@ a:hover { color: var(--text); }
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: center start;
   padding: 24px;
   margin: 0;
   color: var(--text-quiet);
