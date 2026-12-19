@@ -99,13 +99,16 @@ async function waffoClient(env) {
   return new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
 }
 
-const PLAN_IDS = ["pro", "pro-annual", "credit-pack"];
+const PLAN_IDS = ["pro", "pro-annual", "pack"];
 // This site's Waffo products (store STO_0xR3ZGJXMwWA9BD950t9ET), tagged
 // shipsite_project_id=$SHIPSITE_PROJECT_ID and shipsite_tier_id=<tier id> in
 // their metadata. One product per tier of the pricing contract, created and
 // wired here when the payment platform is connected (the store's earlier
 // products priced an abandoned scheme and are archived, not reused).
-const TIER_PRODUCTS = {};
+// One product id per tier per mode: the live ids on production, the test ids
+// on the preview (the Worker picks by the environment it runs in, never by
+// which keys it finds).
+const TIER_PRODUCTS = { live: {}, test: {} };
 
 async function plansFromDb(env) {
   if (!env.DB) return [];
@@ -201,7 +204,7 @@ async function payPlan(env) {
     mode: keys.mode,
     keysBound,
     // The contract's entry offer: the credit pack, its cheapest paid tier.
-    entry_offer: { tier_id: "credit-pack", label: "Credit pack — 5 cloud upscales for $3.99, one-time, never expires" },
+    entry_offer: { tier_id: "pack", label: "Credit pack — 5 cloud upscales for $3.99, one-time, never expires" },
     plans: plans.map((p) => ({
       id: p.id,
       name: p.name,
@@ -213,8 +216,14 @@ async function payPlan(env) {
 }
 
 async function payCheckout(request, env, url) {
+  // Crawler guard: a known crawler user agent gets 403 before any provider
+  // session is opened or a checkout_started event is written (owner-accounts.md).
+  const ua = (request.headers.get("user-agent") || "").toLowerCase();
+  if (/(^|[^a-z])(googlebot|bingbot|gptbot|claudebot|bot|crawler|spider)([^a-z]|$)/.test(ua)) {
+    return json(errorBody("crawler_forbidden", "Checkout is not available to crawlers."), 403);
+  }
   const planId = url.searchParams.get("plan") || "";
-  const productId = TIER_PRODUCTS[planId];
+  const productId = TIER_PRODUCTS[payKeys(env).mode]?.[planId] ?? null;
   // A visitor who opens a checkout address in a browser (payments not yet
   // connected, an unknown plan, a provider refusal) lands on the pricing page
   // instead of a raw JSON error; a fetch() caller still reads the JSON body.
