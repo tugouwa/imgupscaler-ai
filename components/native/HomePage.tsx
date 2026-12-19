@@ -189,6 +189,20 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               return (
                 <Section key={section.id} id={section.id} title={section.title}>
                   <Rich text={section.body} />
+                  {section.items?.length ? (
+                    <div className="ss-set">
+                      <div className="ss-cards" data-columns="2">
+                        {section.items.map((item) => (
+                          <article key={item.title} className="ss-card">
+                            <h3>{item.title}</h3>
+                            <p>
+                              <RichInline text={item.body} />
+                            </p>
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
                 </Section>
               );
           }
