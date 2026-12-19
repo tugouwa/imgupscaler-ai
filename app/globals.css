@@ -418,6 +418,9 @@ a:hover { color: var(--text); }
 .ss-steps li { color: var(--text-quiet); padding-inline-start: 6px; }
 .ss-steps li::marker { color: var(--accent); font-weight: 700; }
 .ss-steps strong { color: var(--text); font-weight: 600; }
+.ss-step-title { display: block; color: var(--text); font-weight: 600; }
+.ss-step-title .ss-step-n { margin-inline-end: 4px; }
+.ss-step-body { display: block; }
 
 /* Cards: a surface one tone step from the page, no outline. */
 .ss-card {

@@ -22,8 +22,8 @@
           "body": "An 1200×900 photo looks big on a phone screen and small in print. Judge the pixel size, not how the file looks on your display."
         },
         {
-          "title": "Judge the blur at 100%",
-          "body": "Zoom to actual size before you upscale. Slight softness the model can read is fine; motion blur stays motion blur at any size — a larger, sharper-looking blur is still a blur."
+          "title": "Judge the blur up close",
+          "body": "Open the file at actual size before you upscale. Slight softness the model can read is fine; motion blur stays motion blur at any size — a larger, sharper-looking blur is still a blur."
         },
         {
           "title": "Avoid re-saved JPEG sources",
@@ -34,7 +34,7 @@
     {
       "id": "print-size-table",
       "title": "Print size table: how large 2x and 4x can print",
-      "body": "To increase image resolution for print, divide the width in pixels by 300 — that is the largest inch size a 300 dpi print comes out at. The table shows what a 2x and a 4x upscale buy you for four common original sizes, so you can upscale an image for print before you commit to a size.",
+      "body": "To increase image resolution for print, divide the width in pixels by 300 — that is the largest inch size a [300 dpi](https://en.wikipedia.org/wiki/Dots_per_inch) print comes out at. The table shows what a 2x and a 4x upscale buy you for four common original sizes, so you can upscale an image for print before you commit to a size.",
       "table": {
         "caption": "Upscale image for print: common originals at 2x and 4x, and the largest print each result supports at 300 dpi",
         "columns": ["Original size", "2x result", "4x result", "Largest print at 300 dpi (from 4x)"],
@@ -52,7 +52,7 @@
         },
         {
           "title": "When 4x earns its keep",
-          "body": "4x is for print targets the original cannot reach — the table's last column is the test. On a soft source, check the 4x result at 100% before you print it."
+          "body": "4x is for print targets the original cannot reach — the table's last column is the test. On a soft source, check the 4x result up close before you print it."
         }
       ]
     },
@@ -82,7 +82,7 @@
         },
         {
           "title": "Prefer 2x on heavily compressed files",
-          "body": "JPEG artifacts are part of the source now, and 4x magnifies them along with everything else. Take 2x, inspect at 100%, and only go further if the result holds up."
+          "body": "JPEG artifacts are part of the source now, and 4x magnifies them along with everything else. Take 2x, inspect it up close, and only go further if the result holds up."
         },
         {
           "title": "Tiny thumbnails lose fine texture",
@@ -93,7 +93,7 @@
     {
       "id": "vs-photoshop",
       "title": "How this differs from manual enlargement in Photoshop",
-      "body": "Photoshop's Image Size stretches the pixels that exist and interpolates between them; with Preserve Details it also sharpens, tuned by hand. A trained model predicts what the new pixels should be, from what it learned photographs look like close up.",
+      "body": "Photoshop's Image Size stretches the pixels that exist and interpolates between them; with Preserve Details it also sharpens, tuned by hand. A trained model predicts what the new pixels should be, from what it learned photographs look like close up. Interpolation is the classical method ([image scaling](https://en.wikipedia.org/wiki/Image_scaling)); the model adds the prediction step it never had. Our [image upscaler comparison](/comparison/) lines this engine up against the other browser tools in the category.",
       "table": {
         "caption": "Manual enlargement in Photoshop next to the on-device model this page embeds",
         "columns": ["", "Photoshop, manual", "This page's tool"],
@@ -109,31 +109,26 @@
       "id": "check-before-saving",
       "title": "How to check the result before saving: edges, text, skin tones",
       "body": "An enlargement can look right at the size it opens and fall apart where you will actually look. Three checks, all at 100% zoom, take under a minute.",
-      "items": [
-        {
-          "title": "Edges",
-          "body": "Look at the sharpest contrast in the frame — a horizon, a glasses frame, a building line. What you want is clean and straight, not doubled, not haloed, not nibbled."
-        },
-        {
-          "title": "Text and logos",
-          "body": "Text and logos need care: the model sharpens what it reads as shape and can round the corners of letters. If small type matters, crop it out or redo it rather than trust the enlargement."
-        },
-        {
-          "title": "Skin tones",
-          "body": "Faces are where over-processing shows first. Skin should keep its pores and small unevenness; if a cheek has gone smooth and plastic, redo the run at 2x or step down from 4x."
-        }
-      ]
+      "table": {
+        "caption": "The three checks before you save: what clean looks like, and when to redo the run",
+        "columns": ["Check", "What you want", "Redo the run if"],
+        "rows": [
+          { "cells": ["Edges", "The sharpest contrast in the frame — a horizon, a glasses frame, a building line — comes out clean and straight", "The line reads doubled, haloed or nibbled"] },
+          { "cells": ["Text and logos", "The model sharpens what it reads as shape", "Small type matters and the corners of letters have rounded — crop it out or redo it rather than trust the enlargement"] },
+          { "cells": ["Skin tones", "Faces are where over-processing shows first: skin keeps its pores and small unevenness", "A cheek has gone smooth and plastic — redo at 2x or step down from 4x"] }
+        ]
+      }
     },
     {
       "id": "back-to-the-tool",
       "title": "Back to the tool: pick a multiple and enlarge on the spot",
-      "body": "Everything above reduces to one move: choose 2x for a sharp source or a screen, 4x for a print target the original cannot reach — then run it and check the three things above at 100%. [The tool is at the top of this page](#try-it); the enlarged image downloads as a watermark-free full-size PNG, and the file never leaves your browser."
+      "body": "Everything above reduces to one move: choose 2x for a sharp source or a screen, 4x for a print target the original cannot reach — then run it and check the three things above before you save. [The tool is at the top of this page](#try-it); the enlarged image downloads as a watermark-free full-size PNG, and the file never leaves your browser."
     }
   ],
   "faq": [
     {
       "question": "Does enlarging an image without losing quality really work?",
-      "answer": "The pixels are new either way — a stretch keeps the old ones soft, a model predicts ones that look right. On a sharp source, the result holds up printed or at 100% on screen. What it cannot do is undo blur or rebuild texture a tiny thumbnail never had."
+      "answer": "The pixels are new either way — a stretch keeps the old ones soft, a model predicts ones that look right. On a sharp source, the result holds up printed or at full size on screen. What it cannot do is undo blur or rebuild texture a tiny thumbnail never had."
     },
     {
       "question": "How big can I print the result?",
