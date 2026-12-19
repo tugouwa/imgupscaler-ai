@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "One job, done in three steps: ai image upscaling that rebuilds crisp edges and real texture instead of stretching the pixels you already have. If you want the full reasoning, see [how it compares with other tools](/comparison/).",
+      "body": "One job, done in three steps: ai image upscaling that rebuilds crisp edges and real texture instead of stretching the pixels you already have. The same image upscaler takes photos, scans, screenshots and flat graphics, so one workflow covers every kind of file. If you want the full reasoning, see [how it compares with other tools](/comparison/).",
       "steps": [
         {
           "title": "Add your image",
@@ -66,7 +66,7 @@
     {
       "id": "start",
       "title": "Ready when you are",
-      "body": "The tool is at the top of this page. Pick a file and run your first upscale."
+      "body": "The tool is at the top of this page. Pick a file and run your first upscale. The image upscaler works straight in the tab you already have open, so the whole first try costs one click."
     }
   ],
   "faq": [
@@ -84,7 +84,7 @@
     },
     {
       "question": "Will a blurry photo become sharp?",
-      "answer": "The model rebuilds detail from the pixels you already have. Mild softness improves a lot; a badly blurred photo stays limited. The guide explains what to expect."
+      "answer": "The model rebuilds detail from the pixels you already have. Mild softness improves a lot; a badly blurred photo stays limited. No image upscaler can invent detail the camera never captured, so a clean source always gives the best result. The guide explains what to expect."
     },
     {
       "question": "What do the paid plans add?",
