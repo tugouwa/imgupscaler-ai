@@ -1,13 +1,14 @@
 // The enlarge guide (content/enlarge-image-without-losing-quality.json): an
 // answer-first guide that proves its method with the site's own on-device
 // engine. Same family as /comparison/: shared header/footer, hero classes,
-// Section, Cards and FAQ composition carry the look — no page-local styles,
-// no new dependency. Every word renders from the approved copy verbatim; the
-// tool is embedded in its own section directly under the hero, where the
-// copy promises it ("The tool is embedded just below").
-import { Cards, Section } from "@/components/Layout";
+// Section, Points, Cards, DataTable and FAQ composition carry the look — no
+// page-local styles, no new dependency. Every word renders from the approved
+// copy verbatim; the tool is embedded in its own section directly under the
+// hero, where the copy promises it ("The tool is embedded just below").
+import { Cards, Points, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
+import { DataTable } from "./DataTable";
 import BrowserUpscaler from "./upscale/BrowserUpscaler";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -20,6 +21,11 @@ export default function EnlargeGuidePage({ content, config }: NativeRouteProps) 
         <div className="ss-hero">
           <header className="ss-hero-head">
             <h1 className="text-display">{content.h1}</h1>
+            {content.hint ? (
+              <p className="ss-hint">
+                <RichInline text={content.hint} />
+              </p>
+            ) : null}
             {(content.ctas ?? []).map((cta) => (
               <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"} href={cta.href}>
                 {cta.label}
@@ -42,6 +48,17 @@ export default function EnlargeGuidePage({ content, config }: NativeRouteProps) 
             title={section.title}
             lead={section.body ? <RichInline text={section.body} /> : undefined}
           >
+            {section.table ? <DataTable table={section.table} /> : null}
+            {section.steps?.length ? (
+              <Points
+                ordered
+                items={section.steps.map((step) => ({
+                  title: step.title,
+                  text: step.body,
+                  key: step.title,
+                }))}
+              />
+            ) : null}
             {section.items?.length ? (
               <Cards>
                 {section.items.map((item) => (

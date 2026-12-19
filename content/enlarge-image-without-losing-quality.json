@@ -1,154 +1,161 @@
 {
-  "title": "How to Enlarge an Image Without Losing Quality (Free)",
-  "description": "Enlarge an image without losing quality in four steps: pick the right resolution target, choose 2x or 4x, run a free browser tool, and save in the right format.",
-  "h1": "How to Enlarge an Image Without Losing Quality",
-  "heroText": "Enlarging usually blurs an image because stretching the same pixels spreads them thinner. The fix is to generate new pixels rather than stretch old ones: an AI model predicts the detail that would be there at a larger size. Below is the shortest reliable way to do it, free, with the file staying on your device. When you are ready, [the tool on the home page](/) does a 2x or 4x upscale in one step.",
+  "title": "Enlarge Image Without Losing Quality — Free 2x/4x Tool, In Your Browser",
+  "description": "Enlarge an image without losing quality with the site's on-device 2x/4x engine: no upload, no watermark, a full-size PNG download. How it works, how large 2x and 4x print, and when to stop.",
+  "hint": "Resize image without losing quality: generate new pixels instead of stretching old ones. The tool below does it in your browser — no upload, no watermark on the full-size PNG.",
+  "h1": "Enlarge an image without losing quality",
+  "heroText": "The guide below covers the whole job: where the ceiling is, how large 2x and 4x print, PNG or JPG, and how to check the result. If you want the short version: [the tool above](#try-it) does a 2x or 4x upscale on your device, free, with no watermark and no upload.",
   "ctas": [
     {
       "label": "Upscale an image now",
-      "href": "/",
+      "href": "#try-it",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "check-the-source",
-      "title": "Start from the source",
-      "body": "Enlarging magnifies whatever the file already contains, so the source decides the ceiling.",
+      "id": "start-from-the-source",
+      "title": "Enlarge photo without losing quality: start from the source",
+      "body": "Enlarging a photo without losing quality has one hard rule: the source decides the ceiling. The model adds pixels it predicts from what is already there — a sharp original gives it detail to predict from, and a soft or heavily compressed one gives it nothing to work with.",
       "steps": [
         {
-          "title": "Check the image resolution",
-          "body": "Find the pixel size, not the file size: a 1200 x 900 file has 1.08 million pixels whatever its megabytes say. A 4x upscale turns 1200 x 900 into 4800 x 3600."
+          "title": "Check the real resolution",
+          "body": "An 1200×900 photo looks big on a phone screen and small in print. Judge the pixel size, not how the file looks on your display."
         },
         {
-          "title": "Judge the blur",
-          "body": "Zoom to 100 percent. A photo that is sharp at 100 percent enlarges well; one that is already soft or has visible JPEG noise carries those flaws into the larger size."
+          "title": "Judge the blur at 100%",
+          "body": "Zoom to actual size before you upscale. Slight softness the model can read is fine; motion blur stays motion blur at any size — a larger, sharper-looking blur is still a blur."
         },
         {
-          "title": "Avoid re-saving a JPEG",
-          "body": "Every JPEG save re-compresses the image. Work from the original file, not one downloaded from a thumbnail or messaging app that has compressed it twice."
+          "title": "Avoid re-saved JPEG sources",
+          "body": "A photo saved through chat apps or repeated JPG exports carries compression artifacts the enlargement magnifies. Work from the original file whenever you still have it."
         }
       ]
     },
     {
-      "id": "choose-2x-or-4x",
-      "title": "Choose 2x or 4x",
-      "body": "The multiplier sets both the result and the risk. How this site compares with the alternatives on each point is in [our comparison of upscaler tools](/comparison/):",
+      "id": "print-size-table",
+      "title": "Print size table: how large 2x and 4x can print",
+      "body": "To increase image resolution for print, divide the width in pixels by 300 — that is the largest inch size a 300 dpi print comes out at. The table shows what a 2x and a 4x upscale buy you for four common original sizes, so you can upscale an image for print before you commit to a size.",
+      "table": {
+        "caption": "Upscale image for print: common originals at 2x and 4x, and the largest print each result supports at 300 dpi",
+        "columns": ["Original size", "2x result", "4x result", "Largest print at 300 dpi (from 4x)"],
+        "rows": [
+          { "cells": ["500 × 375", "1000 × 750", "2000 × 1500", "6.7 × 5 in (about 17 × 13 cm)"] },
+          { "cells": ["800 × 600", "1600 × 1200", "3200 × 2400", "10.7 × 8 in (about 27 × 20 cm)"] },
+          { "cells": ["1200 × 900", "2400 × 1800", "4800 × 3600", "16 × 12 in (about 41 × 30 cm)"] },
+          { "cells": ["1600 × 1200", "3200 × 2400", "6400 × 4800", "21.3 × 16 in (about 54 × 41 cm)"] }
+        ]
+      },
       "items": [
         {
-          "title": "2x upscale for sharpening and screens",
-          "body": "A 2x upscale doubles each side, doubles the pixel count per side and keeps the character of the original. It is the safer choice for a photo that is only slightly small."
+          "title": "When 2x is enough",
+          "body": "2x doubles each side and is the safer choice on a source that is already sharp: the model has less room to invent, and screens need far fewer pixels than print does."
         },
         {
-          "title": "4x upscale for small sources and print",
-          "body": "A 4x upscale turns a 500-pixel-wide file into 2000 pixels, enough for a web page or a small print. The larger the jump, the more the model has to invent, so 4x from a tiny thumbnail can smooth fine textures."
+          "title": "When 4x earns its keep",
+          "body": "4x is for print targets the original cannot reach — the table's last column is the test. On a soft source, check the 4x result at 100% before you print it."
         }
       ]
     },
     {
-      "id": "run-and-save",
-      "title": "Run it and save it right",
-      "body": "Steps for a typical file:",
-      "steps": [
-        {
-          "title": "Open the tool",
-          "body": "The tool on the home page runs in your browser. Nothing is uploaded; the file is processed on your device."
-        },
-        {
-          "title": "Pick 2x or 4x and run it",
-          "body": "Choose the multiplier from the previous section and start. A full-resolution result arrives in seconds for most files."
-        },
-        {
-          "title": "Save as PNG when transparency matters",
-          "body": "JPEG flattens transparent areas to a solid colour. If your image has a transparent background, save the result as a PNG so the PNG transparency survives; for ordinary photos, JPEG keeps the file small."
-        }
-      ]
-    },
-    {
-      "id": "print-300-dpi",
-      "title": "Print at 300 dpi",
-      "body": "Print quality is an image resolution question: a printer wants about 300 dots per inch.",
+      "id": "png-or-jpg",
+      "title": "Save as PNG or JPG after enlarging",
+      "body": "The enlargement adds detail; the format you save to decides whether any of it survives. The rule is simple: PNG when the image has flat edges, text or transparency, JPG when it is a photograph you want small.",
       "items": [
         {
-          "title": "How large you can print",
-          "body": "Divide the pixel size by 300 to get the largest print in inches."
+          "title": "Save PNG for anything with edges",
+          "body": "PNG is lossless: screenshots, logos, diagrams and images with transparency keep their edges exactly, and a PNG stays clean through later edits. This tool downloads a watermark-free full-size PNG by default."
         },
         {
-          "title": "A worked example",
-          "body": "A 4800 x 3600 result from a 4x upscale prints sharply at 16 x 12 inches (about 40 x 30 cm)."
-        },
-        {
-          "title": "Screens need far less",
-          "body": "The same file is far more than any screen needs, which is why upscaled photos look flawless on a monitor long before they look flawless on paper."
+          "title": "Save JPG for photographs",
+          "body": "A JPG re-compresses the image every time it is saved, so keep it at the highest quality setting and never re-save a JPG twice — each save softens the detail the enlargement added."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What enlarging cannot fix",
-      "body": "Set expectations before you spend time on it:",
+      "id": "small-sources",
+      "title": "Small sources: phone screenshots and chat-compressed images",
+      "body": "The hardest files to enlarge well are the ones people upscale most: a phone screenshot, an image that arrived through a chat app, a crop from a web page. They can be enlarged without losing quality, but the approach changes.",
       "items": [
         {
-          "title": "Motion blur stays motion blur",
-          "body": "Enlarging sharpens the edges the model can see. A photo blurred when it was taken stays blurred at any size."
+          "title": "Go back to the original",
+          "body": "If the small file is a compressed copy of something you still have — a screenshot you took yourself, a photo on the phone that sent it — enlarging the original beats enlarging the copy every time."
         },
         {
-          "title": "Tiny sources lose fine texture",
-          "body": "From a 200-pixel thumbnail, a 4x upscale produces a clean image, but not one with real eyelashes or fabric weave. Work from the largest file you have."
+          "title": "Prefer 2x on heavily compressed files",
+          "body": "JPEG artifacts are part of the source now, and 4x magnifies them along with everything else. Take 2x, inspect at 100%, and only go further if the result holds up."
         },
         {
-          "title": "Text and logos need care",
-          "body": "The model redraws fine lettering from prediction. Check small text on the result before using it."
+          "title": "Tiny thumbnails lose fine texture",
+          "body": "An image below about 200 px on its long side no longer carries the fine texture — hair, fabric, foliage — that the model predicts from. Expect a plausible, clean result rather than real detail back."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Try it on your own image",
-      "body": "Pick your multiplier, open the browser tool, and judge the result on a file you already know well."
+      "id": "vs-photoshop",
+      "title": "How this differs from manual enlargement in Photoshop",
+      "body": "Photoshop's Image Size stretches the pixels that exist and interpolates between them; with Preserve Details it also sharpens, tuned by hand. A trained model predicts what the new pixels should be, from what it learned photographs look like close up.",
+      "table": {
+        "caption": "Manual enlargement in Photoshop next to the on-device model this page embeds",
+        "columns": ["", "Photoshop, manual", "This page's tool"],
+        "rows": [
+          { "cells": ["Method", "Stretches existing pixels and interpolates; Preserve Details sharpens by slider", "Predicts new pixels from what it learned images look like"] },
+          { "cells": ["Skill needed", "You choose the resample method and tune sharpening and noise sliders", "Pick 2x or 4x and run it; the result arrives as it computes"] },
+          { "cells": ["Where the file goes", "It stays on your machine", "It never leaves your browser — no upload at all"] },
+          { "cells": ["Cost", "Part of a subscription", "Free, and the full-size PNG has no watermark"] }
+        ]
+      }
+    },
+    {
+      "id": "check-before-saving",
+      "title": "How to check the result before saving: edges, text, skin tones",
+      "body": "An enlargement can look right at the size it opens and fall apart where you will actually look. Three checks, all at 100% zoom, take under a minute.",
+      "items": [
+        {
+          "title": "Edges",
+          "body": "Look at the sharpest contrast in the frame — a horizon, a glasses frame, a building line. What you want is clean and straight, not doubled, not haloed, not nibbled."
+        },
+        {
+          "title": "Text and logos",
+          "body": "Text and logos need care: the model sharpens what it reads as shape and can round the corners of letters. If small type matters, crop it out or redo it rather than trust the enlargement."
+        },
+        {
+          "title": "Skin tones",
+          "body": "Faces are where over-processing shows first. Skin should keep its pores and small unevenness; if a cheek has gone smooth and plastic, redo the run at 2x or step down from 4x."
+        }
+      ]
+    },
+    {
+      "id": "back-to-the-tool",
+      "title": "Back to the tool: pick a multiple and enlarge on the spot",
+      "body": "Everything above reduces to one move: choose 2x for a sharp source or a screen, 4x for a print target the original cannot reach — then run it and check the three things above at 100%. [The tool is at the top of this page](#try-it); the enlarged image downloads as a watermark-free full-size PNG, and the file never leaves your browser."
     }
   ],
   "faq": [
     {
-      "question": "Should I upscale before or after editing a photo?",
-      "answer": "Upscale last. Crop, correct colour and retouch at the original size, where the file is small and fast to work on, then enlarge the finished version. The model then enlarges your final image instead of an intermediate one you will change again."
+      "question": "Does enlarging an image without losing quality really work?",
+      "answer": "The pixels are new either way — a stretch keeps the old ones soft, a model predicts ones that look right. On a sharp source, the result holds up printed or at 100% on screen. What it cannot do is undo blur or rebuild texture a tiny thumbnail never had."
     },
     {
-      "question": "What resolution do I need for a 20 cm wide print?",
-      "answer": "At 300 dpi, 20 cm is about 8 inches, so you need roughly 2400 pixels across. A 600-pixel-wide source needs a 4x upscale to get there; a 1200-pixel one needs only 2x."
+      "question": "How big can I print the result?",
+      "answer": "Divide the width in pixels by 300 for inches at 300 dpi. The print size table above works it out for four common originals at 2x and 4x — a 1200×900 photo prints 16 × 12 inches from its 4x result."
     },
     {
-      "question": "Does a bigger file size mean better quality?",
-      "answer": "No. Enlarging adds pixels, and the file grows with them, but quality depends on how believable the added detail is. Compare the result with the original at the same visual size instead of trusting the megabyte count."
+      "question": "Why does the image look worse after I enlarge it with another tool?",
+      "answer": "Most quick tools stretch the pixels. This page's engine predicts new ones, and it runs on your device, so nothing is uploaded and nothing is charged for."
     },
     {
-      "question": "Is the tool mentioned here free to use?",
-      "answer": "Yes. The 2x and 4x tool runs in your browser with no sign-up and no watermark, and the file never leaves your device."
+      "question": "Is the tool on this page free?",
+      "answer": "Yes. It runs in your browser, needs no sign-up, never uploads your file, and the full-size PNG it downloads carries no watermark."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How to Enlarge an Image Without Losing Quality",
-    "author": {
-      "@type": "Organization",
-      "name": "Image Upscaler",
-      "url": "https://photo-upscaler.com/"
-    },
-    "@graph": [
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Should I upscale before or after editing a photo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Upscale last: crop, correct and retouch at the original size, then enlarge the finished version."
-            }
-          }
-        ]
-      }
+    "@type": "HowTo",
+    "name": "Enlarge an image without losing quality",
+    "step": [
+      { "@type": "HowToStep", "name": "Enlarge photo without losing quality: start from the source" },
+      { "@type": "HowToStep", "name": "Print size table: how large 2x and 4x can print" },
+      { "@type": "HowToStep", "name": "Back to the tool: pick a multiple and enlarge on the spot" }
     ]
   }
 }

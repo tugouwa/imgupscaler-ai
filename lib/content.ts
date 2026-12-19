@@ -70,6 +70,8 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  /** One short line directly under the H1 (the answer-first hint). */
+  hint?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
@@ -176,6 +178,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     title: page.title,
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
+    hint: page.hint ? sanitizeProse(page.hint) : page.hint,
     heroText: sanitizeProse(page.heroText),
     sections: (page.sections ?? []).map((section) => ({
       ...section,
