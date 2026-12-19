@@ -135,7 +135,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" className="ss-pricing">
         <PlansArea
           h1={content.h1}
           lead={content.heroText}

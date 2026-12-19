@@ -135,9 +135,8 @@ function Questions({
   );
 }
 
-function Start({ section, content }: { section: PageSection; content: NativeRouteProps["content"] }) {
+function Start({ section }: { section: PageSection }) {
   const cta = section.items?.[0] ?? null;
-  const altCta = content.ctas[1] ?? null;
   return (
     <Section
       id={section.id}
@@ -157,13 +156,8 @@ function Start({ section, content }: { section: PageSection; content: NativeRout
     >
       <div className="ss-closing-action">
         {cta ? (
-          <a className="ss-primary" href="#tool">
+          <a className="ss-primary" href="#browser-upscale">
             {cta.title}
-          </a>
-        ) : null}
-        {altCta ? (
-          <a className="ss-alt-cta" href={altCta.href}>
-            {altCta.label}
           </a>
         ) : null}
       </div>
@@ -190,7 +184,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             case "faq":
               return <Questions key={section.id} section={section} faq={content.faq ?? []} t={t} />;
             case "start":
-              return <Start key={section.id} section={section} content={content} />;
+              return <Start key={section.id} section={section} />;
             default:
               return (
                 <Section key={section.id} id={section.id} title={section.title}>
