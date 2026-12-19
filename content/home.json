@@ -66,7 +66,13 @@
     {
       "id": "start",
       "title": "Ready when you are",
-      "body": "The tool is at the top of this page. Pick a file and run your first upscale. The image upscaler works straight in the tab you already have open, so the whole first try costs one click."
+      "body": "The tool is at the top of this page. Pick a file and run your first upscale. The image upscaler works straight in the tab you already have open, so the whole first try costs one click.",
+      "items": [
+        {
+          "title": "Upscale an image",
+          "body": "Back to the tool: add your file, pick 2x or 4x, and download the full-resolution PNG in the same tab."
+        }
+      ]
     }
   ],
   "faq": [

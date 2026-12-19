@@ -139,6 +139,10 @@ a:hover { color: var(--text); }
 /* Nothing sits beside the pricing page's opening text: centre the column
    in the container instead of leaving the right half empty. */
 .ss-pricing-hero { max-inline-size: 62ch; margin-inline: auto; }
+/* Reading rhythm on the pricing page: body paragraphs hold one measure,
+   inside the kit's 45–75 character range. */
+.ss-pricing { --ss-measure: 68ch; }
+.ss-pricing .ss-lead { max-inline-size: var(--ss-measure); }
 
 /* ── Billing switch: a segmented control with a pressed state ──────────
    Two separate buttons, one gap between them, and the selected one takes
@@ -212,6 +216,16 @@ a:hover { color: var(--text); }
 @container ss-tool (min-width: 46rem) {
   .ss-tool-body[data-split] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
+
+/* One alignment per component: the tool's text sits left, set once on the
+   component. No inner block re-centres its own text (the layout kit's
+   centre rules for a hero tool's action and a split body's empty note are
+   matched here so the whole frame reads one way; the upload area keeps its
+   own dropzone centring, and buttons keep theirs). */
+.ss-tool { text-align: left; }
+.ss-hero-tool .ss-tool-body .ss-action,
+.ss-hero-tool .ss-tool > .ss-action,
+.ss-tool .ss-tool-body[data-split] > .ss-tool-part:last-child:has(> :only-child:is(p, [data-state="empty"])) { text-align: left; }
 
 .ss-file-name {
   color: var(--text-quiet);
@@ -291,7 +305,6 @@ a:hover { color: var(--text); }
   color: var(--text-quiet);
   font-size: 15.5px;
   line-height: 1.5;
-  text-align: center;
 }
 .ss-progress {
   position: absolute;
