@@ -14,7 +14,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "One job, done in three steps: ai image upscaling that rebuilds crisp edges and real texture instead of stretching the pixels you already have. The same image upscaler takes photos, scans, screenshots and flat graphics, so one workflow covers every kind of file. If you want the full reasoning, see [how it compares with other tools](/comparison/).",
+      "body": "One job, done in three steps: ai image upscaling that rebuilds crisp edges and real texture instead of stretching the pixels you already have. The same image upscaler takes photos, scans, screenshots and flat graphics, so one workflow covers every kind of file. If you want the full reasoning, see [our image upscaler comparison](/comparison/).",
       "steps": [
         {
           "title": "Add your image",
@@ -50,6 +50,17 @@
         {
           "title": "Screenshots and graphics",
           "body": "Turn a tiny crop or screenshot into a shareable, legible image."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "See the difference before you save",
+      "body": "Every job ends with a side-by-side slider view: the original on one side, the upscaled result on the other, and you drag the divider to compare them at any point. Nothing is downloaded until you have seen what the enlargement actually did.",
+      "items": [
+        {
+          "title": "Check it at 100% zoom",
+          "body": "Before you download, zoom the comparison to actual size and look at the places that matter — edges, small text, fine texture. If the result holds up there, the file is ready; if not, run the source at a lower factor instead of keeping a soft enlargement."
         }
       ]
     },

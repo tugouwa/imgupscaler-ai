@@ -17,6 +17,11 @@
   ],
   "sections": [
     {
+      "id": "privacy-first",
+      "title": "How this site runs before you compare it",
+      "body": "A fact to weigh against every row in the table below: this site's free tool runs entirely in your browser. The image you drop in is opened, enlarged and shown to you on your own device — it is never uploaded to this site or any server. There is also nothing to install: no app, no extension, no plugin; a recent browser is the whole requirement. That is how the free 2x and 4x enlargement works here, and it is why there is no upload wait, no account and no copy of your file left behind."
+    },
+    {
       "id": "comparison-table",
       "title": "The tools side by side",
       "body": "Every row below was read from that tool's own page on 2026-12-18. Prices and limits change, so check the linked page before you buy.",
