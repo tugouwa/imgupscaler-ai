@@ -491,7 +491,7 @@ a:hover { color: var(--text); }
 .ss-doc-toc a { color: var(--text-quiet); text-decoration: none; padding-block: 4px; }
 .ss-doc-toc a:hover { color: var(--text); }
 .ss-doc-body { min-inline-size: 0; display: flex; flex-direction: column; gap: 28px; max-inline-size: 56ch; }
-.ss-doc-section h2 { font-size: 21px; margin: 0 0 10px; }
+.ss-doc-section h2 { font-size: var(--text-title); margin: 0 0 10px; }
 .ss-doc-section p { color: var(--text-quiet); line-height: 1.6; margin: 0; }
 .ss-doc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .ss-doc-list strong { color: var(--text); font-weight: 600; }
@@ -515,3 +515,17 @@ a:hover { color: var(--text); }
   .ss-progress-fill { transition: none; }
   .ss-skip { transition: none; }
 }
+
+/* ── Post-launch repair, 2026-12-19: three shared looks ─────────────── */
+/* One section rhythm site-wide: the contact page's own blocks (this page is
+   built from .ss-contact parts, not the kit's hero/section pair) sit the
+   standard section apart, like every other page's sections (it sat at the
+   tight pair gap, ~28px, while every other page sat 72px). */
+.ss-contact,
+.ss-contact-main,
+.ss-contact-aside { display: grid; gap: var(--ss-section); }
+/* The document hero's headline reads at display size like every other h1. */
+.ss-doc-hero h1 { font-size: var(--text-display); }
+/* The featured plan column keeps its two-word header ("Pro monthly") on one
+   line at phone widths instead of a 100px squeeze. */
+.ss-scroll th.is-featured { min-inline-size: 9rem; }

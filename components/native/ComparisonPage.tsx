@@ -3,7 +3,7 @@
 // lanes. Same family as /pricing/: the shared header/footer, hero classes,
 // Section, Cards and FAQ composition carry the look — no page-local styles.
 // Every word renders from the approved copy verbatim.
-import { Cards, Section } from "@/components/Layout";
+import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
 import { DataTable } from "./DataTable";
@@ -49,16 +49,18 @@ export default function ComparisonPage({ content, config }: NativeRouteProps) {
             ) : null}
             {section.table ? <DataTable table={section.table} /> : null}
             {section.items?.length ? (
-              <Cards>
-                {section.items.map((item) => (
-                  <article key={item.title} className="ss-card">
-                    <h3>{item.title}</h3>
-                    <p>
-                      <RichInline text={item.body} />
-                    </p>
-                  </article>
-                ))}
-              </Cards>
+              <div className="ss-set">
+                <div className="ss-cards" data-columns="2">
+                  {section.items.map((item) => (
+                    <article key={item.title} className="ss-card">
+                      <h3>{item.title}</h3>
+                      <p>
+                        <RichInline text={item.body} />
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
             ) : null}
           </Section>
         ))}

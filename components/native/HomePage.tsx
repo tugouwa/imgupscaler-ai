@@ -186,6 +186,26 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               return <Questions key={section.id} section={section} faq={content.faq ?? []} t={t} />;
             case "start":
               return <Start key={section.id} section={section} />;
+            case "before-after":
+              // The prose keeps the reading column; its checklist note sits
+              // beside it in Section's aside, so the right half is not empty.
+              return (
+                <Section
+                  key={section.id}
+                  id={section.id}
+                  title={section.title}
+                  aside={
+                    section.items?.[0] ? (
+                      <p className="ss-aside-note">
+                        <strong>{section.items[0].title}</strong>{" "}
+                        <RichInline text={section.items[0].body} />
+                      </p>
+                    ) : null
+                  }
+                >
+                  <Rich text={section.body} />
+                </Section>
+              );
             default:
               return (
                 <Section key={section.id} id={section.id} title={section.title}>

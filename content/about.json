@@ -14,7 +14,7 @@
     {
       "id": "how-results-made",
       "title": "How results are made",
-      "body": "The free tool runs an ESRGAN neural model in your browser: your file is processed on your device and never leaves it. Paid plans use a stronger cloud model, and only that lane sends your image to the site's server, for processing during your request. If you find yourself upscaling weekly, the [paid plans](/pricing/) are the faster path."
+      "body": "The free tool runs an [ESRGAN neural model](https://github.com/xinntao/Real-ESRGAN) in your browser: your file is processed on your device and never leaves it. Paid plans use a stronger cloud model on [Replicate](https://replicate.com), and only that lane sends your image to the site's server, for processing during your request. If you find yourself upscaling weekly, the [paid plans](/pricing/) are the faster path."
     },
     {
       "id": "limits",
