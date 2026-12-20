@@ -108,7 +108,34 @@ const PLAN_IDS = ["pro", "pro-annual", "pack"];
 // One product id per tier per mode: the live ids on production, the test ids
 // on the preview (the Worker picks by the environment it runs in, never by
 // which keys it finds).
-const TIER_PRODUCTS = { live: {}, test: {} };
+const TIER_PRODUCTS = {
+  // Waffo publishes one product from test to production, so the same product
+  // ids serve both modes; checkout always charges with the key pair of the
+  // environment it runs in ([env.preview] test keys, [env.production] live).
+  test: {
+    pro: "PROD_7mcoMhdfI0WEp2KD3ZQhxg",
+    "pro-annual": "PROD_106kOGNYvm1pjeTkQbnSGi",
+    pack: "PROD_3x6hNVxBFvzZhcZ6YJ7oWj",
+  },
+  live: {
+    pro: "PROD_7mcoMhdfI0WEp2KD3ZQhxg",
+    "pro-annual": "PROD_106kOGNYvm1pjeTkQbnSGi",
+    pack: "PROD_3x6hNVxBFvzZhcZ6YJ7oWj",
+  },
+};
+
+// Free-first packaging (platform floor free_first_entry_points): the platform
+// turns sign-in and payments on together, once the owner adds the Google
+// sign-in keys. Until then no page shows a checkout control and the Worker
+// sells nothing — /api/pay/status reports ready=false (paid actions stay
+// disabled after hydration too) and /api/pay/checkout answers not_connected,
+// while keysBound, mode and the product map stay truthful for setup checks.
+// When GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET land on the Worker, sales open
+// by themselves: no code change is needed (only the pricing page's ctas).
+function salesOpen(env) {
+  return !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB);
+}
+
 
 async function plansFromDb(env) {
   if (!env.DB) return [];
@@ -239,7 +266,9 @@ async function payCheckout(request, env, url) {
   }
   const client = await waffoClient(env);
   const keys = payKeys(env);
-  if (!client || !keys.storeId || !productId) {
+  if (!salesOpen(env) || !client || !keys.storeId || !productId) {
+    // Free-first: without the owner's sign-in keys on the Worker the platform
+    // keeps the site free-first, so no checkout session is ever opened.
     return wantsHtml
       ? humanPage("not_connected")
       : json(errorBody("waffo_not_connected", "Checkout is not connected yet. Please try again later."), 503);
@@ -617,14 +646,16 @@ export async function handleApi(request, env, url) {
       const keys = payKeys(env);
       // owner-accounts.md: "products" is the tier -> product-id map checkout
       // charges with, so a later run can verify each tier's product exists.
-      const products = TIER_PRODUCTS;
-      // Ready means a checkout can really complete: keys bound and every plan
-      // the tool sells has its product on the payment platform. The store's
-      // old wrong-priced products are archived and the contract's products are
-      // not created yet, so ready stays false and the site keeps its free-first
-      // state — no checkout control renders anywhere until payments connect.
+      const products = TIER_PRODUCTS[keys.mode] ?? {};
+      // Ready means the site actually sells: keys bound, every plan the tool
+      // sells has its product on the payment platform in the mode this
+      // environment charges with, and the platform's free-first packaging is
+      // off (the owner's sign-in keys are on the Worker). While the site
+      // launches free first, ready stays false so no paid action enables.
       const ready =
-        !!(keys.merchantId && keys.privateKey) && PLAN_IDS.every((id) => TIER_PRODUCTS[id]);
+        !!(keys.merchantId && keys.privateKey) &&
+        PLAN_IDS.every((id) => (TIER_PRODUCTS[keys.mode] ?? {})[id]) &&
+        salesOpen(env);
       return json({
         keysBound: !!(keys.merchantId && keys.privateKey),
         mode: keys.mode,
