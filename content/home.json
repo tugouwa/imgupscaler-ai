@@ -56,7 +56,29 @@
     {
       "id": "what-upscaling-does",
       "title": "What upscaling actually does — the answer first",
-      "body": "Upscaling means generating the pixels a bigger version needs instead of stretching the ones it has. A plain image scaler in an editor copies each pixel several times over, which is exactly why a stretched picture goes soft; a photo upscaler instead predicts the detail — edges, texture, small structure — that belongs in the larger frame, from what it learned real images look like close up. The classical method it replaces is [image scaling](https://en.wikipedia.org/wiki/Image_scaling) as interpolation; the model adds the step interpolation never could.\n\nSo when you upscale images with the tool at the top of this page, you are not magnifying what is on disk — you are asking a trained model to rebuild the picture at the size you need. Whether you came looking for an image scaler, a photo upscaler or a way to upscale an image without installing software, the job is the same: drop a file, pick 2x or 4x, compare, download."
+      "body": "Upscaling means generating the pixels a bigger version needs instead of stretching the ones it has. What that means for your picture:",
+      "items": [
+        {
+          "title": "Why a stretched picture goes soft",
+          "body": "A plain image scaler in an editor copies each pixel several times over, which is exactly why a stretched picture goes soft — the blur you know from enlarging in an editor."
+        },
+        {
+          "title": "The detail is predicted, learned from real images",
+          "body": "A photo upscaler predicts the detail — edges, texture, small structure — that belongs in the larger frame, from what it learned real images look like close up."
+        },
+        {
+          "title": "Beyond interpolation",
+          "body": "The classical method it replaces is [image scaling](https://en.wikipedia.org/wiki/Image_scaling) as interpolation; the model adds the step interpolation never could."
+        },
+        {
+          "title": "A rebuild, not a magnifying glass",
+          "body": "Upscaling with the tool at the top of this page is not magnifying what is on disk — you are asking a trained model to rebuild the picture at the size you need."
+        },
+        {
+          "title": "The same job, however you searched",
+          "body": "Image scaler, photo upscaler or a way to upscale an image without installing software — the job is the same: drop a file, pick 2x or 4x, compare, download."
+        }
+      ]
     },
     {
       "id": "free-vs-paid",
