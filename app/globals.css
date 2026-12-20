@@ -16,6 +16,11 @@
   --text-muted: var(--text-quiet);
   --radius-control: var(--radius-small);
   --type-heading: var(--font-display);
+  /* The page's h1 takes the display size the theme names, one step above the
+     kit's default: a 55px headline over 22.5px copy, so the title reads as
+     the title (frame-theme.css ships --text-display at step-4, rebuilt each
+     build; the site's own look sets it here). */
+  --text-display: var(--step-5);
   /* One reading measure site-wide: the kit's .ss-head and every lead share
      the 880px column, so reading text and its headings share one right edge
      on every route and a lead breaks between phrases instead of leaving a
@@ -414,13 +419,14 @@ a:hover { color: var(--text); }
 .ss-figure figcaption { font-size: 13.5px; color: var(--text-quiet); margin: 0; line-height: 1.5; }
 
 /* How it works: a plainly numbered list, its steps in the drawing's order. */
-.ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 14px; }
+.ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 9px; }
 .ss-steps li { color: var(--text-quiet); padding-inline-start: 6px; }
 .ss-steps li::marker { color: var(--accent); font-weight: 700; }
 .ss-steps strong { color: var(--text); font-weight: 600; }
 .ss-step-title { display: block; color: var(--text); font-weight: 600; }
 .ss-step-title .ss-step-n { margin-inline-end: 4px; }
 .ss-step-body { display: block; }
+.ss-steps p { margin: 0; }
 
 /* Cards: a surface one tone step from the page, no outline. */
 .ss-card {
