@@ -363,7 +363,7 @@ export default function BrowserUpscaler({
     tierId: "credit-pack",
     button: t.cloudButton,
     terms: t.cloudTerms,
-    href: "/api/pay/checkout?plan=credit-pack",
+    href: "/api/pay/checkout?plan=pack",
   };
   const outW = source ? source.w * scale : 0;
   const outH = source ? source.h * scale : 0;
