@@ -15,7 +15,7 @@
     {
       "id": "start-from-the-source",
       "title": "Enlarge photo without losing quality: start from the source",
-      "body": "Enlarging a photo without losing quality has one hard rule: the source decides the ceiling. The model adds pixels it predicts from what is already there — a sharp original gives it detail to predict from, and a soft or heavily compressed one gives it nothing to work with.",
+      "body": "Enlarging a photo without losing quality has one hard rule: the source decides the ceiling. The model adds pixels it predicts from what is already there — a sharp original gives it detail to predict from, and a soft or heavily compressed one gives it nothing to work with. Predicting new pixels instead of stretching old ones is exactly what lets you enlarge an image without losing quality; the rest of this guide is about judging how far your source can go.",
       "steps": [
         {
           "title": "Check the real resolution",
