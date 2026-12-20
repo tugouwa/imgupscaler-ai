@@ -401,6 +401,9 @@ a:hover { color: var(--text); }
 /* The page's headline takes the display size like a section's h1, not the
    tool-title's small step: the h1 must read clearly above 18px copy. */
 .ss-hero h1 { font-size: var(--text-display); }
+/* The display size belongs to the h1 itself, wherever the page puts it — the
+   class must carry it even outside a .ss-hero/.ss-doc-hero wrapper. */
+.text-display { font-size: var(--text-display); }
 /* The hero already ends with the section space; the section that follows it
    drops its top padding, the same dedupe the kit gives section + section,
    so every pair of sections sits one token apart. */
@@ -419,9 +422,18 @@ a:hover { color: var(--text); }
 .ss-figure figcaption { font-size: 13.5px; color: var(--text-quiet); margin: 0; line-height: 1.5; }
 
 /* How it works: a plainly numbered list, its steps in the drawing's order. */
-.ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 9px; }
+/* The steps read as one list: the room between one step's last line and the
+   next step's title stays under 2.2 line-heights, so the lines do not drift
+   apart (reading rhythm). */
+.ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 4px; }
 .ss-steps li { color: var(--text-quiet); padding-inline-start: 6px; }
 .ss-steps li::marker { color: var(--accent); font-weight: 700; }
+/* A section's titled facts, one row per fact: the title beside its body, so
+   a fact list scans row by row instead of running as one long paragraph. */
+.ss-fact-rows { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--ss-group); }
+.ss-fact-rows li { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: var(--ss-related, 16px); align-items: baseline; }
+.ss-fact-rows h3, .ss-fact-rows p { margin: 0; }
+.ss-fact-rows p { color: var(--text-quiet); }
 .ss-steps strong { color: var(--text); font-weight: 600; }
 .ss-step-title { display: block; color: var(--text); font-weight: 600; }
 .ss-step-title .ss-step-n { margin-inline-end: 4px; }

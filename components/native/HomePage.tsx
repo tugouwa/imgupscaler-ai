@@ -206,6 +206,25 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   <Rich text={section.body} />
                 </Section>
               );
+            case "what-upscaling-does":
+              // The copy's lead ends with "What that means for your picture:"
+              // — its five titled facts answer it as list rows, title beside
+              // body, so the section scans fact by fact instead of running as
+              // one long paragraph. Every word stays verbatim.
+              return (
+                <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                  <ol className="ss-fact-rows">
+                    {(section.items ?? []).map((item) => (
+                      <li key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>
+                          <RichInline text={item.body} />
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </Section>
+              );
             default:
               return (
                 <Section key={section.id} id={section.id} title={section.title}>
