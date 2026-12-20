@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Image Upscaler — Enlarge Images 2x & 4x Online Free",
-      "description": "Free image upscaler in your browser: enlarge any image 2x or 4x with no sign-up and no watermark, and download a full-resolution PNG.",
+      "title": "Photo & Image Upscaler — Enlarge 2x/4x Free, No Upload",
+      "description": "Free photo & image upscaler in your browser: enlarge JPG, PNG or WebP 2x or 4x with no sign-up, no watermark, no upload — download the full-resolution PNG.",
       "index": true,
       "canonical": "/",
       "navLabel": "Upscale Image",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:a01b938c64a676165c5476499e3c62c51010c1044c5951b06e2ecec5444364d0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-18"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/pricing/",
@@ -1443,6 +1443,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-EWF0DW0NXC",
     "cloudflare": "6f549ffddff549ac869e78b7df718621",
