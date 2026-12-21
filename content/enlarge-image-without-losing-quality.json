@@ -108,7 +108,7 @@
     {
       "id": "check-before-saving",
       "title": "How to check the result before saving: edges, text, skin tones",
-      "body": "An enlargement can look right at the size it opens and fall apart where you will actually look. Three checks, all at 100% zoom, take under a minute.",
+      "body": "An enlargement can look right at the size it opens and fall apart where you will actually look. Three checks, all at 100% zoom, take under a minute. Before you commit to a size or a service, [how this upscaler compares](/comparison/) can settle which tool fits the job.",
       "table": {
         "caption": "The three checks before you save: what clean looks like, and when to redo the run",
         "columns": ["Check", "What you want", "Redo the run if"],
