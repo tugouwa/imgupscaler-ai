@@ -147,6 +147,10 @@ a:hover { color: var(--text); }
 /* Reading rhythm on the pricing page: body paragraphs hold one measure,
    inside the kit's 45–75 character range. */
 .ss-pricing { --ss-measure: 68ch; }
+/* Reading measure, site-wide: prose holds about 45–90 characters a line.
+   The kit default 80ch is 800px at this page's 18px body size — about 100
+   characters a line — so the measure is 70ch (~700px, ~88 characters). */
+:root { --ss-measure: 70ch; }
 .ss-pricing .ss-lead { max-inline-size: var(--ss-measure); }
 
 /* ── Billing switch: a segmented control with a pressed state ──────────
@@ -397,7 +401,11 @@ a:hover { color: var(--text); }
 }
 
 /* ── Sections below the tool ────────────────────────────────────────── */
-.ss-lead { color: var(--text-quiet); max-inline-size: var(--ss-lead); }
+/* The lead reads at the kit's reading measure too: 880px shares the head's
+   right edge, but at the lead's own size that is ~95 characters a line, past
+   the 45–90 a reader tracks (post-launch recheck). The reading measure
+   (80ch, at the lead's font) caps it wherever the two differ. */
+.ss-lead { color: var(--text-quiet); max-inline-size: min(var(--ss-lead), var(--ss-measure)); }
 /* The page's headline takes the display size like a section's h1, not the
    tool-title's small step: the h1 must read clearly above 18px copy. */
 .ss-hero h1 { font-size: var(--text-display); }
