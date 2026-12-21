@@ -462,9 +462,10 @@ a:hover { color: var(--text); }
 .ss-card h3 { font-size: 18px; }
 .ss-card p { color: var(--text-quiet); font-size: 15px; line-height: 1.55; margin: 0; }
 
-/* Questions: plain rows, the marker in the accent. */
-.ss-faq { display: flex; flex-direction: column; }
-.ss-faq details { padding: 14px 0; }
+/* Questions: plain rows, the marker in the accent. No hairlines here —
+   rows separate by space alone; lines stay only for tables and form fields. */
+.ss-faq { display: flex; flex-direction: column; border-block-start: 0; }
+.ss-faq details { padding: 16px 0; border-block-end: 0; }
 .ss-faq summary { font-weight: 600; cursor: pointer; color: var(--text); min-height: 32px; }
 .ss-faq summary::marker { color: var(--accent); }
 .ss-faq summary::-webkit-details-marker { color: var(--accent); }
