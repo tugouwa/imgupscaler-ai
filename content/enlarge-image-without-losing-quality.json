@@ -1,7 +1,7 @@
 {
   "title": "Enlarge an Image Without Losing Quality (Free 2x/4x Tool)",
   "description": "Enlarge an image without losing quality in your browser: free 2x/4x, no upload, no watermark, full-size PNG download. Plus how large 2x and 4x print.",
-  "hint": "Resize image without losing quality: generate new pixels instead of stretching old ones. The tool above does it in your browser — no upload, no watermark on the full-size PNG.",
+  "hint": "Resize image without losing quality: generate new pixels instead of stretching old ones. The tool above does it in your browser: no upload, no watermark on the full-size PNG.",
   "h1": "Enlarge an image without losing quality",
   "heroText": "The guide below covers the whole job: where the ceiling is, how large 2x and 4x print, PNG or JPG, and how to check the result. If you want the short version: [the tool above](#try-it) does a 2x or 4x upscale on your device, free, with no watermark and no upload.",
   "ctas": [
@@ -15,7 +15,7 @@
     {
       "id": "start-from-the-source",
       "title": "Enlarge photo without losing quality: start from the source",
-      "body": "Enlarging a photo without losing quality has one hard rule: the source decides the ceiling. The model adds pixels it predicts from what is already there — a sharp original gives it detail to predict from, and a soft or heavily compressed one gives it nothing to work with. Predicting new pixels instead of stretching old ones is exactly what lets you enlarge an image without losing quality; the rest of this guide is about judging how far your source can go.",
+      "body": "Enlarging a photo without losing quality has one hard rule: the source decides the ceiling. The model adds pixels it predicts from what is already there: a sharp original gives it detail to predict from, and a soft or heavily compressed one gives it nothing to work with. Predicting new pixels instead of stretching old ones is exactly what lets you enlarge an image without losing quality; the rest of this guide is about judging how far your source can go.",
       "steps": [
         {
           "title": "Check the real resolution",
@@ -23,7 +23,7 @@
         },
         {
           "title": "Judge the blur up close",
-          "body": "Open the file at actual size before you upscale. Slight softness the model can read is fine; motion blur stays motion blur at any size — a larger, sharper-looking blur is still a blur."
+          "body": "Open the file at actual size before you upscale. Slight softness the model can read is fine; motion blur stays motion blur at any size; a larger, sharper-looking blur is still a blur."
         },
         {
           "title": "Avoid re-saved JPEG sources",
@@ -34,7 +34,7 @@
     {
       "id": "print-size-table",
       "title": "Print size table: how large 2x and 4x can print",
-      "body": "To increase image resolution for print, divide the width in pixels by 300 — that is the largest inch size a [300 dpi](https://en.wikipedia.org/wiki/Dots_per_inch) print comes out at. The table shows what a 2x and a 4x upscale buy you for four common original sizes, so you can upscale an image for print before you commit to a size.",
+      "body": "To increase image resolution for print, divide the width in pixels by 300: that is the largest inch size a [300 dpi](https://en.wikipedia.org/wiki/Dots_per_inch) print comes out at. The table shows what a 2x and a 4x upscale buy you for four common original sizes, so you can upscale an image for print before you commit to a size.",
       "table": {
         "caption": "Upscale image for print: common originals at 2x and 4x, and the largest print each result supports at 300 dpi",
         "columns": ["Original size", "2x result", "4x result", "Largest print at 300 dpi (from 4x)"],
@@ -52,7 +52,7 @@
         },
         {
           "title": "When 4x earns its keep",
-          "body": "4x is for print targets the original cannot reach — the table's last column is the test. On a soft source, check the 4x result up close before you print it."
+          "body": "4x is for print targets the original cannot reach; the table's last column is the test. On a soft source, check the 4x result up close before you print it."
         }
       ]
     },
@@ -67,7 +67,7 @@
         },
         {
           "title": "Save JPG for photographs",
-          "body": "A JPG re-compresses the image every time it is saved, so keep it at the highest quality setting and never re-save a JPG twice — each save softens the detail the enlargement added."
+          "body": "A JPG re-compresses the image every time it is saved, so keep it at the highest quality setting and never re-save a JPG twice; each save softens the detail the enlargement added."
         }
       ]
     },
@@ -78,7 +78,7 @@
       "items": [
         {
           "title": "Go back to the original",
-          "body": "If the small file is a compressed copy of something you still have — a screenshot you took yourself, a photo on the phone that sent it — enlarging the original beats enlarging the copy every time."
+          "body": "If the small file is a compressed copy of something you still have: a screenshot you took yourself, a photo on the phone that sent it. Enlarging the original beats enlarging the copy every time."
         },
         {
           "title": "Prefer 2x on heavily compressed files",
@@ -86,7 +86,7 @@
         },
         {
           "title": "Tiny thumbnails lose fine texture",
-          "body": "An image below about 200 px on its long side no longer carries the fine texture — hair, fabric, foliage — that the model predicts from. Expect a plausible, clean result rather than real detail back."
+          "body": "An image below about 200 px on its long side no longer carries the fine texture that the model predicts from: hair, fabric, foliage. Expect a plausible, clean result rather than real detail back."
         }
       ]
     },
@@ -100,7 +100,7 @@
         "rows": [
           { "cells": ["Method", "Stretches existing pixels and interpolates; Preserve Details sharpens by slider", "Predicts new pixels from what it learned images look like"] },
           { "cells": ["Skill needed", "You choose the resample method and tune sharpening and noise sliders", "Pick 2x or 4x and run it; the result arrives as it computes"] },
-          { "cells": ["Where the file goes", "It stays on your machine", "It never leaves your browser — no upload at all"] },
+          { "cells": ["Where the file goes", "It stays on your machine", "It never leaves your browser, no upload at all"] },
           { "cells": ["Cost", "Part of a subscription", "Free, and the full-size PNG has no watermark"] }
         ]
       }
@@ -113,26 +113,26 @@
         "caption": "The three checks before you save: what clean looks like, and when to redo the run",
         "columns": ["Check", "What you want", "Redo the run if"],
         "rows": [
-          { "cells": ["Edges", "The sharpest contrast in the frame — a horizon, a glasses frame, a building line — comes out clean and straight", "The line reads doubled, haloed or nibbled"] },
-          { "cells": ["Text and logos", "The model sharpens what it reads as shape", "Small type matters and the corners of letters have rounded — crop it out or redo it rather than trust the enlargement"] },
-          { "cells": ["Skin tones", "Faces are where over-processing shows first: skin keeps its pores and small unevenness", "A cheek has gone smooth and plastic — redo at 2x or step down from 4x"] }
+          { "cells": ["Edges", "The sharpest contrast in the frame (a horizon, a glasses frame, a building line) comes out clean and straight", "The line reads doubled, haloed or nibbled"] },
+          { "cells": ["Text and logos", "The model sharpens what it reads as shape", "Small type matters and the corners of letters have rounded; crop it out or redo it rather than trust the enlargement"] },
+          { "cells": ["Skin tones", "Faces are where over-processing shows first: skin keeps its pores and small unevenness", "A cheek has gone smooth and plastic; redo at 2x or step down from 4x"] }
         ]
       }
     },
     {
       "id": "back-to-the-tool",
       "title": "Back to the tool: pick a multiple and enlarge on the spot",
-      "body": "Everything above reduces to one move: choose 2x for a sharp source or a screen, 4x for a print target the original cannot reach — then run it and check the three things above before you save. [The tool is at the top of this page](#try-it); the enlarged image downloads as a watermark-free full-size PNG, and the file never leaves your browser."
+      "body": "Everything above reduces to one move: choose 2x for a sharp source or a screen; 4x for a print target the original cannot reach; then run it and check the three things above before you save. [The tool is at the top of this page](#try-it); the enlarged image downloads as a watermark-free full-size PNG, and the file never leaves your browser."
     }
   ],
   "faq": [
     {
       "question": "Does enlarging an image without losing quality really work?",
-      "answer": "The pixels are new either way — a stretch keeps the old ones soft, a model predicts ones that look right. On a sharp source, the result holds up printed or at full size on screen. What it cannot do is undo blur or rebuild texture a tiny thumbnail never had."
+      "answer": "The pixels are new either way: a stretch keeps the old ones soft; a model predicts ones that look right. On a sharp source, the result holds up printed or at full size on screen. What it cannot do is undo blur or rebuild texture a tiny thumbnail never had."
     },
     {
       "question": "How big can I print the result?",
-      "answer": "Divide the width in pixels by 300 for inches at 300 dpi. The print size table above works it out for four common originals at 2x and 4x — a 1200×900 photo prints 16 × 12 inches from its 4x result."
+      "answer": "Divide the width in pixels by 300 for inches at 300 dpi. The print size table above works it out for four common originals at 2x and 4x: a 1200×900 photo prints 16 × 12 inches from its 4x result."
     },
     {
       "question": "Why does the image look worse after I enlarge it with another tool?",

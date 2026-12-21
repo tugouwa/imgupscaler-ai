@@ -1,6 +1,6 @@
 {
-  "title": "Image Upscaler — Enlarge Images 2x & 4x Online Free",
-  "description": "Upscale images 2x or 4x in your browser — no sign-up, no watermark, PNG transparency kept, and your photos never leave your device.",
+  "title": "Image Upscaler: Enlarge Images 2x & 4x Online Free",
+  "description": "Upscale images 2x or 4x in your browser, no sign-up, no watermark, PNG transparency kept, and your photos never leave your device.",
   "brandName": "Image Upscaler",
   "domain": "photo-upscaler.com",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Photo & Image Upscaler — Enlarge 2x/4x Free, No Upload",
-      "description": "Free photo & image upscaler in your browser: enlarge JPG, PNG or WebP 2x or 4x with no sign-up, no watermark, no upload — download the full-resolution PNG.",
+      "title": "Photo & Image Upscaler: Enlarge 2x/4x Free, No Upload",
+      "description": "Free photo & image upscaler in your browser: enlarge JPG, PNG or WebP 2x or 4x with no sign-up, no watermark, no upload; download the full-resolution PNG.",
       "index": true,
       "canonical": "/",
       "navLabel": "Upscale Image",
@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Image Upscaler Pricing — Pro $8/mo or a $3.99 Credit Pack",
+      "title": "Image Upscaler Pricing: Pro $8/mo or a $3.99 Credit Pack",
       "description": "Free on your own device, Pro at $8 a month for 20 cloud upscales, or a $3.99 credit pack of 5 that never expires.",
       "index": true,
       "canonical": "/pricing/",
@@ -76,7 +76,7 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About Image Upscaler — Who Runs This Site",
+      "title": "About Image Upscaler: Who Runs This Site",
       "description": "Image Upscaler is an independent site run by its owner. How the tool works, what it does not do, and how to reach us.",
       "index": true,
       "canonical": "/about/",
@@ -132,7 +132,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy — Image Upscaler",
+      "title": "Privacy Policy: Image Upscaler",
       "description": "What Image Upscaler collects: files processed for your request only, an account email if you buy, and no ad or tracking cookies.",
       "index": false,
       "canonical": "/privacy/",
@@ -160,7 +160,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Service — Image Upscaler",
+      "title": "Terms of Service: Image Upscaler",
       "description": "The terms for using Image Upscaler: what you may upload, what you must own, acceptable use, and what happens on breach.",
       "index": false,
       "canonical": "/terms/",
@@ -244,7 +244,7 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie Policy — Image Upscaler",
+      "title": "Cookie Policy: Image Upscaler",
       "description": "What Image Upscaler stores in your browser: essential preferences only, no advertising cookies, and what checkout uses.",
       "index": false,
       "canonical": "/cookies/",
@@ -272,7 +272,7 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund Policy — Image Upscaler",
+      "title": "Refund Policy: Image Upscaler",
       "description": "Refunds and cancellations for Image Upscaler plans: cancel a subscription anytime, how to ask for a refund, and what applies to one-time credit packs.",
       "index": false,
       "canonical": "/refund/",
@@ -398,7 +398,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "From thumbnail to billboard",
-      "lede": "Drop in a small image and download a clean, watermark-free 2x or 4x enlargement — processed on your own device."
+      "lede": "Drop in a small image and download a clean, watermark-free 2x or 4x enlargement, processed on your own device."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -518,7 +518,7 @@
           },
           {
             "type": "hero",
-            "variant": "one-line h1 and the billing toggle's saving line only — ever",
+            "variant": "one-line h1 and the billing toggle's saving line only, ever",
             "source": "plans"
           },
           {
@@ -1136,7 +1136,7 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Set to the right column's width beside the use-case cards, slightly rounded corners, one quiet credit caption beneath — no frame, no shadow.",
+      "treatment": "Set to the right column's width beside the use-case cards, slightly rounded corners, one quiet credit caption beneath, no frame, no shadow.",
       "caption": "The material most enlargements start from: small prints and scans."
     },
     {
@@ -1436,7 +1436,7 @@
       ]
     }
   ],
-  "footerNote": "Questions about a result or a charge: hello@photo-upscaler.com, or the form on our Contact page. Image Upscaler is an independent site run by its owner — no team, no company behind it — and is not affiliated with ImgUpscaler, Img.Upscaler, iLoveIMG or Upscayl.",
+  "footerNote": "Questions about a result or a charge: hello@photo-upscaler.com, or the form on our Contact page. Image Upscaler is an independent site run by its owner (no team, no company behind it) and is not affiliated with ImgUpscaler, Img.Upscaler, iLoveIMG or Upscayl.",
   "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",

@@ -95,7 +95,7 @@ const glanceTable: PageTable = {
     { cells: ["Scale", "2x or 4x"] },
     { cells: ["Formats in", "JPG, PNG or WebP"] },
     { cells: ["Download", "Full-resolution PNG, no watermark"] },
-    { cells: ["Where it runs", "In your browser — the file never leaves your device"] },
+    { cells: ["Where it runs", "In your browser, the file never leaves your device"] },
   ],
 };
 

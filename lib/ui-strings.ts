@@ -13,20 +13,20 @@ const en = {
   menuClose: "Close menu",
   navCta: "Upscale now",
   homeLead:
-    "Drop in a small image and download a clean enlargement — processed on your device, never uploaded.",
+    "Drop in a small image and download a clean enlargement, processed on your device, never uploaded.",
   faqAsideTitle: "The privacy line is on the tool card, not in this FAQ,",
   faqAsideBody:
     "because it is the first thing a visitor decides: the free lane never sends your file anywhere.",
 
   // ── Contact form ────────────────────────────────────────────────────────
   contactIntro:
-    "Tell us what broke, or what you need — the form below reaches the owner's inbox.",
+    "Tell us what broke, or what you need: the form below reaches the owner's inbox.",
   contactEmailLabel: "Your email",
   contactMessageLabel: "Message",
   contactSend: "Send message",
   contactSending: "Sending…",
   contactSent: "Your message was stored. We reply by email.",
-  contactFailed: "Something went wrong storing your message — try again in a minute.",
+  contactFailed: "Something went wrong storing your message. Try again in a minute.",
   contactAlert: "Expect a reply within a few days; billing questions take priority.",
 
   // ── Upscale tool ────────────────────────────────────────────────────────
@@ -41,11 +41,11 @@ const en = {
   startNotReady: "Add an image",
   working: "Upscaling…",
   progressLabel: "Progress",
-  progressStage: "Enlarging blocks — {pct}%",
+  progressStage: "Enlarging blocks: {pct}%",
   chipModel: "Model loaded",
   chipBlocks: "Blocks enlarged",
   chipStitch: "Stitching output",
-  privacyOnDevice: "Runs on your device — the file is never uploaded.",
+  privacyOnDevice: "Runs on your device: the file is never uploaded.",
   stageEmpty: "Your before / after comparison will appear here once you run an image.",
   resultAlt: "{name} enlarged {s}x",
   before: "Original",
@@ -57,16 +57,16 @@ const en = {
   dragOver: "Drop the image here",
   errorInvalid: "That file is not an image file the browser can open. Try a JPG, PNG or WebP.",
   errorRuntime:
-    "The enlargement could not finish — your browser ran out of memory. Try the 2x size or a smaller photo.",
+    "The enlargement could not finish: your browser ran out of memory. Try the 2x size or a smaller photo.",
 
   // ── Paid moment: the card under a finished result. Entry offer = the
   //    credit pack, the pricing contract's cheapest paid tier. ─────────────
   cloudTitle: "Want it in seconds, not minutes?",
   cloudBullet1: "The cloud lane enlarges the same image in seconds",
-  cloudBullet2: "5 cloud upscales for $3.99 — no subscription",
-  cloudBullet3: "Credits never expire — use them any time",
-  cloudButton: "Buy 5 cloud upscales — $3.99",
-  cloudTerms: "One-time payment — nothing renews.",
+  cloudBullet2: "5 cloud upscales for $3.99, no subscription",
+  cloudBullet3: "Credits never expire, use them any time",
+  cloudButton: "Buy 5 cloud upscales ($3.99)",
+  cloudTerms: "One-time payment; nothing renews.",
   offerNotNow: "Not now",
 
   // ── Pricing page ────────────────────────────────────────────────────────
