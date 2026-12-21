@@ -434,7 +434,7 @@ a:hover { color: var(--text); }
 /* The steps read as one list: the room between one step's last line and the
    next step's title stays under 2.2 line-heights, so the lines do not drift
    apart (reading rhythm). */
-.ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 4px; }
+.ss-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 0.4em; }
 .ss-steps li { color: var(--text-quiet); padding-inline-start: 6px; }
 .ss-steps li::marker { color: var(--accent); font-weight: 700; }
 /* A section's titled facts, one row per fact: the title beside its body, so

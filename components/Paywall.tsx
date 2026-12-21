@@ -65,7 +65,7 @@ export type PaywallExperiment = { id: string; variant: string };
 export type PaywallTrustLane = "device" | "cloud";
 
 const TRUST_LINE: Record<PaywallTrustLane, string> = {
-  device: "Your photo is upscaled on your own device — it never leaves your computer.",
+  device: "Your photo is upscaled on your own device; it never leaves your computer.",
   cloud: "Processed privately; cancel anytime in your account.",
 };
 

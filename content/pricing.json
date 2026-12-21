@@ -1,7 +1,7 @@
 {
-  "title": "Image Upscaler Pricing — Pro $8/mo or a $3.99 Credit Pack",
+  "title": "Image Upscaler Pricing: Pro $8/mo or a $3.99 Credit Pack",
   "description": "Free on your own device, Pro at $8 a month for 20 cloud upscales, or a $3.99 credit pack of 5 that never expires.",
-  "h1": "Pricing — free on your device, Pro for the cloud",
+  "h1": "Pricing: free on your device, Pro for the cloud",
   "heroText": "Image Upscaler pricing has two kinds of plan: use the tool free on your own device, or pay for cloud results when a job is worth speeding up. Every card below is the whole commitment.",
   "ctas": [
     {
@@ -17,19 +17,19 @@
       "body": "Every plan uses the same tool. What money changes is where the work happens.",
       "items": [
         {
-          "title": "Free — $0",
+          "title": "Free: $0",
           "body": "The whole tool on your own device, no sign-in. Free use spends no credits and adds no watermark."
         },
         {
-          "title": "Pro — $8 a month",
+          "title": "Pro: $8 a month",
           "body": "20 cloud upscales a month. Your file goes to a stronger cloud model and comes back fast. Suits weekly use."
         },
         {
-          "title": "Pro yearly — $80 a year",
-          "body": "The same 20 cloud upscales a month, billed $80 yearly — about $6.67 a month, saving 17% against the monthly plan."
+          "title": "Pro yearly: $80 a year",
+          "body": "The same 20 cloud upscales a month, billed $80 yearly: about $6.67 a month, saving 17% against the monthly plan."
         },
         {
-          "title": "Credit pack — $3.99 once",
+          "title": "Credit pack: $3.99 once",
           "body": "5 cloud upscales in total, never expiring. Nothing renews. Suits an occasional big job."
         }
       ]

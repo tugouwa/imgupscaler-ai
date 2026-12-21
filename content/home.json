@@ -1,7 +1,7 @@
 {
-  "title": "Photo & Image Upscaler — Enlarge 2x/4x Free, No Upload",
-  "description": "Free photo & image upscaler in your browser: enlarge JPG, PNG or WebP 2x or 4x with no sign-up, no watermark, no upload — download the full-resolution PNG.",
-  "h1": "Image Upscaler — Enlarge an Image 2x or 4x, Free",
+  "title": "Photo & Image Upscaler: Enlarge 2x/4x Free, No Upload",
+  "description": "Free photo & image upscaler in your browser: enlarge JPG, PNG or WebP 2x or 4x with no sign-up, no watermark, no upload; download the full-resolution PNG.",
+  "h1": "Image Upscaler: Enlarge an Image 2x or 4x, Free",
   "heroText": "Upload an image, choose 2x or 4x, and Image Upscaler rebuilds it at full size in your browser. This free image upscaler needs no account and leaves no watermark, and the file stays on your device the whole time. You download a full-resolution PNG with transparency kept.",
   "ctas": [
     {
@@ -37,7 +37,7 @@
       "items": [
         {
           "title": "Print-ready sizes",
-          "body": "Match a 300 dpi target before work goes to the printer; [upscale image for print](/enlarge-image-without-losing-quality/) — the guide shows the math."
+          "body": "Match a 300 dpi target before work goes to the printer; [upscale image for print](/enlarge-image-without-losing-quality/) shows the math."
         },
         {
           "title": "Product photos",
@@ -55,16 +55,16 @@
     },
     {
       "id": "what-upscaling-does",
-      "title": "What upscaling actually does — the answer first",
+      "title": "What upscaling actually does: the answer first",
       "body": "Upscaling means generating the pixels a bigger version needs instead of stretching the ones it has. What that means for your picture:",
       "items": [
         {
           "title": "Why a stretched picture goes soft",
-          "body": "A plain image scaler in an editor copies each pixel several times over, which is exactly why a stretched picture goes soft — the blur you know from enlarging in an editor."
+          "body": "A plain image scaler in an editor copies each pixel several times over, which is exactly why a stretched picture goes soft: the blur you know from enlarging in an editor."
         },
         {
           "title": "The detail is predicted, learned from real images",
-          "body": "A photo upscaler predicts the detail — edges, texture, small structure — that belongs in the larger frame, from what it learned real images look like close up."
+          "body": "A photo upscaler predicts the detail that belongs in the larger frame (edges, texture, small structure), from what it learned real images look like close up."
         },
         {
           "title": "Beyond interpolation",
@@ -72,32 +72,32 @@
         },
         {
           "title": "A rebuild, not a magnifying glass",
-          "body": "Upscaling with the tool at the top of this page is not magnifying what is on disk — you are asking a trained model to rebuild the picture at the size you need."
+          "body": "Upscaling with the tool at the top of this page is not magnifying what is on disk: you are asking a trained model to rebuild the picture at the size you need."
         },
         {
           "title": "The same job, however you searched",
-          "body": "Image scaler, photo upscaler or a way to upscale an image without installing software — the job is the same: drop a file, pick 2x or 4x, compare, download."
+          "body": "Image scaler, photo upscaler or a way to upscale an image without installing software. The job is the same: drop a file, pick 2x or 4x, compare, download."
         }
       ]
     },
     {
       "id": "free-vs-paid",
       "title": "Free vs paid, in one line",
-      "body": "The free tool on this page does the whole job — 2x or 4x, a full-size PNG, no watermark, no account. The paid plans add cloud speed and volume for heavy, repeated work; the quality of a single upscale is not held back behind payment. The [pricing page](/pricing/) lists what the tiers include."
+      "body": "The free tool on this page does the whole job: 2x or 4x, a full-size PNG, no watermark, no account. The paid plans add cloud speed and volume for heavy, repeated work; the quality of a single upscale is not held back behind payment. The [pricing page](/pricing/) lists what the tiers include."
     },
     {
       "id": "two-or-four-x",
       "title": "2x or 4x? The short version",
-      "body": "Pick 2x when the image is already close to the size you need — web graphics, social posts, most marketplace photos. Pick 4x when a small source has to reach a big target, above all print, where the extra pixels turn into inches and print resolution is counted in [dots per inch](https://en.wikipedia.org/wiki/Dots_per_inch). Unsure? Run 2x first, compare, and only step up if the result holds; the guide's [print size table](/enlarge-image-without-losing-quality/#print-size-table) shows how large each factor can go."
+      "body": "Pick 2x when the image is already close to the size you need: web graphics, social posts, most marketplace photos. Pick 4x when a small source has to reach a big target, above all print, where the extra pixels turn into inches and print resolution is counted in [dots per inch](https://en.wikipedia.org/wiki/Dots_per_inch). Unsure? Run 2x first, compare, and only step up if the result holds; the guide's [print size table](/enlarge-image-without-losing-quality/#print-size-table) shows how large each factor can go."
     },
     {
       "id": "browser-local",
-      "title": "Runs in your browser — the file never uploads",
-      "body": "Every upscale on this page runs on your device: your browser opens the file, keeps it in memory, runs the model and saves the result. There is no upload step, no server copy and no queue — which is also why the tool needs no account. Close the tab, and the only copy of your image anywhere is the one on your disk.",
+      "title": "Runs in your browser: the file never uploads",
+      "body": "Every upscale on this page runs on your device: your browser opens the file, keeps it in memory, runs the model and saves the result. There is no upload step, no server copy and no queue, which is also why the tool needs no account. Close the tab, and the only copy of your image anywhere is the one on your disk.",
       "items": [
         {
           "title": "No upload, ever",
-          "body": "The picture never leaves your browser — the enlargement happens in memory, on your own machine."
+          "body": "The picture never leaves your browser: the enlargement happens in memory, on your own machine."
         },
         {
           "title": "No watermark, no sign-up",
@@ -108,11 +108,11 @@
     {
       "id": "before-after",
       "title": "See the difference before you save",
-      "body": "Every job ends with a side-by-side slider view: the original on one side, the upscaled result on the other, and you drag the divider to compare them at any point. Nothing is downloaded until you have seen what the enlargement actually did. For example, a 600 × 400 marketplace photo at 4x comes back as 2,400 × 1,600 — big enough for the listing page and a zoomable product view.",
+      "body": "Every job ends with a side-by-side slider view: the original on one side, the upscaled result on the other, and you drag the divider to compare them at any point. Nothing is downloaded until you have seen what the enlargement actually did. For example, a 600 × 400 marketplace photo at 4x comes back as 2,400 × 1,600, big enough for the listing page and a zoomable product view.",
       "items": [
         {
           "title": "Check it before you save",
-          "body": "Zoom the comparison to actual size and look where it matters; the guide's [saving checklist](/enlarge-image-without-losing-quality/#check-before-saving) — edges, text, skin tones — tells you exactly what to look for."
+          "body": "Zoom the comparison to actual size and look where it matters; the guide's [saving checklist](/enlarge-image-without-losing-quality/#check-before-saving) (edges, text, skin tones) tells you exactly what to look for."
         }
       ]
     },
@@ -124,11 +124,11 @@
     {
       "id": "start",
       "title": "Ready when you are",
-      "body": "The tool is at the top of this page — pick a file and run your first upscale.",
+      "body": "The tool is at the top of this page: pick a file and run your first upscale.",
       "items": [
         {
           "title": "Upscale an image",
-          "body": "Free, no sign-up, no watermark — the enlarged PNG saves straight to your device."
+          "body": "Free, no sign-up, no watermark: the enlarged PNG saves straight to your device."
         }
       ]
     }
@@ -140,11 +140,11 @@
     },
     {
       "question": "How big can I print the result?",
-      "answer": "Divide the result's pixels by 300 to get inches at 300 dpi — the guide's [print size table](/enlarge-image-without-losing-quality/#print-size-table) works it out for common originals. A 1,000 × 1,500 px photo doubled to 2,000 × 3,000 px prints at about 6.7 × 10 inches."
+      "answer": "Divide the result's pixels by 300 to get inches at 300 dpi; the guide's [print size table](/enlarge-image-without-losing-quality/#print-size-table) works it out for common originals. A 1,000 × 1,500 px photo doubled to 2,000 × 3,000 px prints at about 6.7 × 10 inches."
     },
     {
-      "question": "JPG or PNG — which should I save the result as?",
-      "answer": "PNG when the image has flat edges, text or transparency; JPG when it is a photograph you want small. This tool downloads a watermark-free PNG by default — [what survives the save](/enlarge-image-without-losing-quality/#png-or-jpg) explains when to switch."
+      "question": "JPG or PNG, which should I save the result as?",
+      "answer": "PNG when the image has flat edges, text or transparency; JPG when it is a photograph you want small. This tool downloads a watermark-free PNG by default; [what survives the save](/enlarge-image-without-losing-quality/#png-or-jpg) explains when to switch."
     },
     {
       "question": "Will a blurry photo become sharp?",
@@ -156,11 +156,11 @@
     },
     {
       "question": "Can I upscale images in batches?",
-      "answer": "Not yet — the browser tool upscales one image at a time, which is also why your files never leave your device. If you need volume every day, the [image upscaler comparison](/comparison/) notes which cloud services queue batches."
+      "answer": "Not yet: the browser tool upscales one image at a time, which is also why your files never leave your device. If you need volume every day, the [image upscaler comparison](/comparison/) notes which cloud services queue batches."
     },
     {
       "question": "Who is behind this site?",
-      "answer": "An independent site run by its owner — no team, no company behind it. [The about page](/about/) explains how it works and what it does not do."
+      "answer": "An independent site run by its owner: no team, no company behind it. [The about page](/about/) explains how it works and what it does not do."
     }
   ],
   "schema": {
@@ -194,12 +194,12 @@
             "name": "How big can I print the result?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Divide the result's pixels by 300 to get inches at 300 dpi — the guide's print size table works it out for common originals. A 1,000 × 1,500 px photo doubled to 2,000 × 3,000 px prints at about 6.7 × 10 inches."
+              "text": "Divide the result's pixels by 300 to get inches at 300 dpi, the guide's print size table works it out for common originals. A 1,000 × 1,500 px photo doubled to 2,000 × 3,000 px prints at about 6.7 × 10 inches."
             }
           },
           {
             "@type": "Question",
-            "name": "JPG or PNG — which should I save the result as?",
+            "name": "JPG or PNG, which should I save the result as?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "PNG when the image has flat edges, text or transparency; JPG when it is a photograph you want small. This tool downloads a watermark-free PNG by default; the guide explains when to switch."
@@ -218,7 +218,7 @@
             "name": "Can I upscale images in batches?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet — the browser tool upscales one image at a time, which is also why your files never leave your device. If you need volume every day, the image upscaler comparison notes which cloud services queue batches."
+              "text": "Not yet: the browser tool upscales one image at a time, which is also why your files never leave your device. If you need volume every day, the image upscaler comparison notes which cloud services queue batches."
             }
           },
           {
@@ -234,7 +234,7 @@
             "name": "Who is behind this site?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "An independent site run by its owner — no team, no company behind it."
+              "text": "An independent site run by its owner: no team, no company behind it."
             }
           }
         ]

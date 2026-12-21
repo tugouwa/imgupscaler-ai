@@ -1,5 +1,5 @@
 {
-  "title": "About Image Upscaler — Who Runs This Site",
+  "title": "About Image Upscaler: Who Runs This Site",
   "description": "Image Upscaler is an independent site run by its owner. How the tool works, what it does not do, and how to reach us.",
   "h1": "About Image Upscaler",
   "heroText": "Image Upscaler is an independent site run by its owner, built for one task: enlarging an image without sign-ups, watermarks or uploads.",
@@ -38,7 +38,7 @@
     {
       "id": "who-runs",
       "title": "Who runs it",
-      "body": "The site is run by its owner as an independent project — no company, no team and no affiliation with the upscalers it compares. Privacy is the reason the free tool never uploads anything: your file stays on your device from start to finish. Questions go through the [contact page](/contact/)."
+      "body": "The site is run by its owner as an independent project: no company, no team and no affiliation with the upscalers it compares. Privacy is the reason the free tool never uploads anything: your file stays on your device from start to finish. Questions go through the [contact page](/contact/)."
     }
   ],
   "schema": {
