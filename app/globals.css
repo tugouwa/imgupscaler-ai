@@ -142,8 +142,13 @@ a:hover { color: var(--text); }
 .ss-hero-lead { color: var(--text-quiet); max-inline-size: 80ch; }
 .ss-pricing-lead, .ss-pricing-head p { color: var(--text-quiet); max-inline-size: 62ch; }
 /* Nothing sits beside the pricing page's opening text: centre the column
-   in the container instead of leaving the right half empty. */
-.ss-pricing-hero { max-inline-size: 62ch; margin-inline: auto; }
+   in the container instead of leaving the right half empty. The headline
+   takes the kit's reading column (--ss-lead, the measure every head and
+   lead share): the old 62ch box was computed at body size, ~585px, and
+   squeezed the 55px display line onto three lines at 1440px (post-launch
+   recheck). The lead keeps its own measure, centred under the headline. */
+.ss-pricing-hero { max-inline-size: var(--ss-lead); margin-inline: auto; }
+.ss-pricing-hero > .ss-pricing-lead { margin-inline: auto; }
 /* Reading rhythm on the pricing page: body paragraphs hold one measure,
    inside the kit's 45–75 character range. */
 .ss-pricing { --ss-measure: 68ch; }
