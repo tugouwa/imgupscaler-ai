@@ -74,7 +74,7 @@
     {
       "id": "small-sources",
       "title": "Small sources: phone screenshots and chat-compressed images",
-      "body": "The hardest files to enlarge well are the ones people upscale most: a phone screenshot, an image that arrived through a chat app, a crop from a web page. They can be enlarged without losing quality, but the approach changes.",
+      "body": "The hardest files to enlarge well are the ones people upscale most: a phone screenshot, an image that arrived through a chat app, a crop from a web page. They can be enlarged without losing quality, but the approach changes, and it is the case where engines differ most, so it pays to [compare image upscalers](/comparison/) on a file like this before you settle on one.",
       "items": [
         {
           "title": "Go back to the original",
