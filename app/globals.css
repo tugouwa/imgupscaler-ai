@@ -16,6 +16,12 @@
   --text-muted: var(--text-quiet);
   --radius-control: var(--radius-small);
   --type-heading: var(--font-display);
+  /* The recipe names the page's tones but not the quieter in-between steps
+     this sheet reaches for. Define them here, derived from the recipe's own
+     tokens, so a control or a placeholder reads as a filled surface — one
+     tone step off what it sits on — instead of a bare 1px outline. */
+  --border: var(--line);
+  --surface-alt: color-mix(in srgb, var(--surface), var(--text) 12%);
   /* The page's h1 takes the display size the theme names, one step above the
      kit's default: a 55px headline over 22.5px copy, so the title reads as
      the title (frame-theme.css ships --text-display at step-4, rebuilt each
@@ -212,6 +218,11 @@ a:hover { color: var(--text); }
 }
 .ss-plan-saving { font-size: var(--step--1); font-weight: 600; color: var(--accent); }
 .ss-plan-body { color: var(--text-quiet); }
+/* The featured card's ring is frame.css's rest-state box-shadow; this look
+   marks the recommended tier with the accent border colour and its flag
+   alone — a shadow is for things that really float, and a resting card does
+   not. */
+.ss-plan[data-featured] { box-shadow: none; }
 /* The paid plans' placeholder until payments connect: it holds the action
    slot but reads as a notice, not a button. */
 .ss-plan-soon {
@@ -221,6 +232,7 @@ a:hover { color: var(--text); }
   min-block-size: var(--ss-control, 44px);
   color: var(--text-quiet);
   font-weight: 600;
+  background: var(--background);
   border: 1px dashed color-mix(in srgb, currentColor 30%, transparent);
   border-radius: var(--radius-small, 8px);
 }
