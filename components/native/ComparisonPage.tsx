@@ -8,16 +8,14 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichInline } from "./Rich";
 import { DataTable } from "./DataTable";
 import BrowserUpscaler from "./upscale/BrowserUpscaler";
-import { LaneFigure, PathFigure, CheckFigure, RefundFigure } from "./figures";
+import { LaneFigure, PathFigure } from "./figures";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 export default function ComparisonPage({ content, config }: NativeRouteProps) {
   const figureFor: Record<string, React.ReactNode> = {
-    privacy: <LaneFigure />,
-    "free-quotas": <PathFigure />,
-    verdict: <CheckFigure />,
-    "refund-support": <RefundFigure />,
+    "privacy-first": <LaneFigure />,
+    "where-this-site-differs": <PathFigure />,
   };
   return (
     <>

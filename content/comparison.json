@@ -116,19 +116,23 @@
     {
       "id": "where-this-site-differs",
       "title": "Where this site differs",
-      "body": "One claim, checked against the table: no other tool in this comparison lets you upscale image online with the free result made entirely on your own computer.",
+      "body": "One claim, checked against the table: no other tool in this comparison lets you upscale image online with the free result made entirely on your own computer. The questions below are the ones worth asking of any upscaler before you hand it a photo — what it puts on your machine, where your file goes, what the free result really costs — with this site's answer to each.",
       "items": [
         {
-          "title": "No upload on the free path",
-          "body": "The 2x and 4x model runs in your browser. Your file is never sent to a server, so nothing about it leaves your device. [The guide to enlarging an image without losing quality](/enlarge-image-without-losing-quality/) walks through the whole method, from picking the source to checking the result."
+          "title": "Nothing to download or install",
+          "body": "The 2x and 4x model runs entirely in your browser, so there is no app, extension or plugin to install and no installer to trust. A recent browser is the whole requirement; it works on a work laptop or a Chromebook."
         },
         {
-          "title": "No watermark and no credit meter on free use",
-          "body": "Free use needs no sign-up and carries no watermark or monthly credit count. Limits exist only on [the paid plans](/pricing/)."
+          "title": "Your file never leaves your device",
+          "body": "The image you drop in is opened, enlarged and shown to you on your own device; it is never uploaded to this site or any server, and no copy is left behind. [The guide to enlarging an image without losing quality](/enlarge-image-without-losing-quality/) walks through the whole method, from picking the source to checking the result."
         },
         {
-          "title": "Nothing to install",
-          "body": "A browser tool has no installer and no system requirements beyond a recent browser. It works on a work laptop or a Chromebook."
+          "title": "No sign-up, no credits, no charge to dispute",
+          "body": "The free tier is not gated behind an account or a credit count: open the page, drop an image and get the result. With nothing paid there is no charge on your card to argue about and no support reply to wait on before you can use the tool."
+        },
+        {
+          "title": "No watermark and no upgrade wall on the download",
+          "body": "The free result saves as the full-size PNG with no watermark, and no hidden step blurs or withholds it until you pay. Limits exist only on [the paid plans](/pricing/)."
         }
       ]
     },
