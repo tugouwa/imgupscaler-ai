@@ -120,7 +120,7 @@
       "items": [
         {
           "title": "No upload on the free path",
-          "body": "The 2x and 4x model runs in your browser. Your file is never sent to a server, so nothing about it leaves your device. [The guide to enlarging an image without losing quality](/enlarge-image-without-losing-quality/) walks through the whole method, from picking the source to checking the result."
+          "body": "Because the enlargement happens where the file already is, there is no upload queue to sit through and no copy of the result to download from a server afterwards; what the model produces lands straight in your hands. [The guide to enlarging an image without losing quality](/enlarge-image-without-losing-quality/) walks through the whole method, from picking the source to checking the result."
         },
         {
           "title": "No watermark and no credit meter on free use",
@@ -128,7 +128,7 @@
         },
         {
           "title": "Nothing to install",
-          "body": "A browser tool has no installer and no system requirements beyond a recent browser. It works on a work laptop or a Chromebook."
+          "body": "There is no installer to run, no admin password to ask for and no disk space to find: you open the page and start. That makes the tool usable on a locked-down work laptop or a Chromebook, where desktop software is not an option."
         }
       ]
     },
