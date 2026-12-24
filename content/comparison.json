@@ -24,7 +24,7 @@
     {
       "id": "comparison-table",
       "title": "The tools side by side",
-      "body": "Every row below was read from that tool's own page on 2026-12-18. Prices and limits change, so check the linked page before you buy.",
+      "body": "Every row below was read from that tool's own page on 2026-12-18. Prices and limits change, so check the linked page before you buy; this site's own tiers are listed on [the pricing page](/pricing/).",
       "table": {
         "caption": "Image upscaler tools compared on free use, price, batches and privacy",
         "columns": [
