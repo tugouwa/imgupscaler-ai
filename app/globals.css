@@ -223,6 +223,11 @@ a:hover { color: var(--text); }
    alone — a shadow is for things that really float, and a resting card does
    not. */
 .ss-plan[data-featured] { box-shadow: none; }
+/* A resting plan card is a surface defined by its fill — white, one tone
+   step from the page — not a 1px outline (platform taste tell, 2026-12).
+   The recommended tier keeps its accent mark, drawn at emphasis weight. */
+.ss-plan { border: none; }
+.ss-plan[data-featured] { border: 2px solid var(--accent); }
 /* The paid plans' placeholder until payments connect: it holds the action
    slot but reads as a notice, not a button. */
 .ss-plan-soon {
