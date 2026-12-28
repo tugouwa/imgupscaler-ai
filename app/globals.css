@@ -583,11 +583,17 @@ a:hover { color: var(--text); }
    built from .ss-contact parts, not the kit's hero/section pair) sit the
    standard section apart, like every other page's sections (it sat at the
    tight pair gap, ~28px, while every other page sat 72px). */
+/* The page opens on the site's section rhythm — room above the hero and the
+   form — instead of sitting flush against the header. */
+.ss-contact { padding-block-start: var(--ss-section); }
 .ss-contact,
 .ss-contact-main,
 .ss-contact-aside { display: grid; gap: var(--ss-section); }
-/* The document hero's headline reads at display size like every other h1. */
-.ss-doc-hero h1 { font-size: var(--text-display); }
+/* The document hero's headline reads at display size like every other h1.
+   The contact page's hero is its own block (.ss-contact-hero), not
+   .ss-doc-hero, so it needs the same rule named for it. */
+.ss-doc-hero h1,
+.ss-contact-hero h1 { font-size: var(--text-display); }
 /* The featured plan column keeps its two-word header ("Pro monthly") on one
    line at phone widths instead of a 100px squeeze. */
 .ss-scroll th.is-featured { min-inline-size: 9rem; }

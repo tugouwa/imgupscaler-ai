@@ -72,7 +72,7 @@
         },
         {
           "title": "A rebuild, not a magnifying glass",
-          "body": "Upscaling with the tool at the top of this page is not magnifying what is on disk: you are asking a trained model to rebuild the picture at the size you need."
+          "body": "Upscaling with the tool at the top of this page is not magnifying what is on disk: you are asking a trained model to rebuild the picture at the size you need. If a rebuild comes out worse than what you put in, [report a wrong result on the contact page](/contact/): say what you ran and what you expected, and the owner reads each report and replies."
         },
         {
           "title": "The same job, however you searched",
