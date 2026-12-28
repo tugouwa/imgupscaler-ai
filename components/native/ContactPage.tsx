@@ -3,6 +3,7 @@
 // status line — with the page's three guidance sections beside it. The info
 // note under the form carries the reply window; the sections carry what to
 // include and what stays outside the owner's reach.
+import { Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ContactForm from "./contact/ContactForm";
 import { Rich, RichInline } from "./Rich";
@@ -33,6 +34,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const byId = (id: string) => content.sections.find((section: PageSection) => section.id === id);
   const write = byId("what-to-write");
   const cannot = byId("cannot-help");
+  const next = byId("next-step");
   const handling = byId("how-messages-are-handled");
   return (
     <>
@@ -62,6 +64,14 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             {handling ? <Note section={handling} /> : null}
           </aside>
         </div>
+        {next ? (
+          <Closing
+            id="next-step"
+            title={next.title}
+            line={next.body ? <RichInline text={next.body} /> : undefined}
+            action={<a className="ss-primary" href="/">{t.navCta}</a>}
+          />
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
