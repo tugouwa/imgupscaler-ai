@@ -35,8 +35,10 @@ function PlanCard({ item, header, cta, recommended, t }: {
 }) {
   return (
     <article className="ss-plan" data-featured={recommended ? "" : undefined}>
-      {recommended ? <p className="ss-plan-flag">{t.planMostPopular}</p> : null}
-      <h3 className="ss-plan-name">{item.title}</h3>
+      <h3 className="ss-plan-name">
+        {item.title}
+        {recommended ? <span className="ss-plan-rec">{t.planMostPopular}</span> : null}
+      </h3>
       <p className="ss-plan-price">
         <span className="ss-plan-amount">${header.price}</span>
         {header.period ? <span className="ss-plan-period">{header.period}</span> : null}

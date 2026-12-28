@@ -38,6 +38,11 @@
       "id": "cannot-help",
       "title": "What the site cannot help with",
       "body": "It cannot recover a file you did not save, and it does not give legal advice about image rights. For how the tool works before writing, the [about page](/about/) covers the basics."
+    },
+    {
+      "id": "next-step",
+      "title": "Ready to upscale an image?",
+      "body": "The tool runs in your browser, free to use — drop an image in, pick a scale and save the result."
     }
   ],
   "schema": {
