@@ -4,6 +4,7 @@ import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
+import ChunkErrorNotice from "./ChunkErrorNotice";
 import { shareCard } from "../lib/share-card";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
@@ -11,8 +12,16 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Chunk-load recovery, written so the visitor's work survives it. Capture-phase
+// listeners record any tool action, input, change, paste or drop before the
+// page's own handlers run, so we always know whether something is on the line.
+// A hashed chunk that the next deploy has replaced is recovered with exactly
+// one reload, and only while the visitor has not interacted yet. Once they
+// have, neither chunk error path reloads (that would throw away uploaded
+// files, edits and results); instead the failure is reported through the
+// shipsite:chunk-error event and ChunkErrorNotice shows a visible error with
+// an in-place retry that re-requests the missing files without a reload.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;var interacted=false;var failed=[];function mark(){interacted=true}var evs=["click","input","change","paste","drop"];for(var i=0;i<evs.length;i++)addEventListener(evs[i],mark,true);function chunkUrlFrom(r){var m=String((r&&r.message)||r||"").match(/https?:\\/\\/[^\\s)'"]+/);return m&&m[0].indexOf("/_next/static/")>=0?m[0]:null}function isChunkError(r){return !!(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))}function recoverReload(){if(interacted)return false;try{if(sessionStorage.getItem(k))return false;sessionStorage.setItem(k,"1")}catch(e){return false}location.reload();return true}function noteFailure(url){if(url&&failed.indexOf(url)<0)failed.push(url);try{window.dispatchEvent(new CustomEvent("shipsite:chunk-error",{detail:{srcs:failed.slice()}}))}catch(e){}}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;var u=String(t.src||t.href||"");if(u.indexOf("/_next/static/")<0)return;if(recoverReload())return;noteFailure(u)},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(!isChunkError(r))return;if(recoverReload())return;noteFailure(chunkUrlFrom(r))});window.__shipsiteChunkRetry=function(){if(!failed.length)return Promise.resolve(false);var urls=failed.slice();failed=[];return Promise.all(urls.map(function(u){return new Promise(function(resolve){var style=u.indexOf(".css")>=0;var el=document.createElement(style?"link":"script");if(style){el.rel="stylesheet";el.href=u}else{el.src=u;el.async=true}var done=false;function settle(ok){if(done)return;done=true;if(!ok&&failed.indexOf(u)<0)failed.push(u);resolve(ok)}el.onload=function(){settle(true)};el.onerror=function(){settle(false)};document.head.appendChild(el);setTimeout(function(){settle(false)},15000)})})).then(function(results){var ok=results.every(Boolean);if(ok){try{window.dispatchEvent(new CustomEvent("shipsite:chunk-recovered"))}catch(e){}}else{noteFailure(null)}return ok})}}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -424,7 +433,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
-        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {NativeInterior ? (
+          <>
+            <ChunkErrorNotice />
+            <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} />
+          </>
+        ) : null}
       </body>
     </html>
   );
