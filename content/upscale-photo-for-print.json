@@ -1,0 +1,108 @@
+{
+  "title": "Upscale Image for Print: Reach 300 DPI (Free 2x/4x)",
+  "description": "See the pixels 300 dpi printing needs at common sizes, then reach them with the free 2x/4x upscaler — no sign-up, no watermark, nothing leaves your device.",
+  "h1": "How to Upscale an Image for Print (300 DPI)",
+  "heroText": "Printing asks for more pixels than a screen does. A printer wants roughly 300 pixels for every inch of paper — 300 dpi — and a file with fewer pixels than its print size demands doesn't gain detail to fill the gap: it prints soft. The fix is to give the file enough pixels before it reaches the printer, which is exactly what a 2x or 4x upscale does. [The tool above](#try-it) runs the enlargement free, right in your browser. Below: what 300 dpi means in actual pixels, a table for the common print sizes, worked steps from your current file to a checked, print-ready PNG, and an honest word on when upscaling is the wrong call.",
+  "ctas": [
+    {
+      "label": "Read the general quality guide",
+      "href": "/enlarge-image-without-losing-quality/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-300-dpi-means",
+      "title": "What 300 dpi actually asks of your file",
+      "body": "Dpi — dots per inch — is the density a printer prints at, and 300 dpi is the standard for crisp photo prints. Translated into pixels, it is simple arithmetic on each side of the paper: a 4-inch edge needs 4 × 300 = 1,200 pixels; a 6-inch edge needs 1,800. That is the whole rule, and it means \"300 dpi\" is never a property of the file alone — it is the file's pixel size matched against the size you print it. The same 2,000-pixel-wide image is comfortably sharp as a 6-inch print and noticeably soft as a 12-inch one, because the printer has to spread the same pixels over twice the inches. A too-small file doesn't gain detail to fill the gap; the printer stretches what is there, and softness and jagged edges show up exactly where a viewer looks first: faces, text, fine texture. So the practical job before any print is to check your file's pixel dimensions against the print size, and if the numbers fall short, add pixels. An upscale trained on real photographs predicts what the new pixels should look like rather than merely stretching the old ones — [how that works, and where its ceiling is](/enlarge-image-without-losing-quality/), is the subject of our general quality guide."
+    },
+    {
+      "id": "print-size-table",
+      "title": "Pixels needed at 300 dpi: common print sizes",
+      "body": "The table below lists the pixel dimensions 300 dpi printing needs for four common sizes. The math is the same for any size not listed: multiply each side in inches by 300. An 11×14 print needs 3,300 × 4,200 pixels; a 5×7 needs 1,500 × 2,100. Note that A4 is the odd one out — it is 8.27 × 11.69 inches, so its numbers are not round. If your source already meets or beats the target for your print size, you don't need to upscale at all; just print."
+    },
+    {
+      "id": "steps",
+      "title": "From small file to print-ready: the steps",
+      "body": "The tool above does a 2x or 4x enlargement entirely in your browser — your photo never leaves your device, there is no sign-up, and the download is a full-resolution file with no watermark. The free tier is one photo at a time, with a limited number of runs per day for anonymous visitors; signing in raises the monthly allowance, and the current counts are on the [pricing page](/pricing/). Here is the workflow from your existing file to a print-ready result.",
+      "items": [
+        {
+          "title": "1. Check your current pixel size",
+          "body": "Judge the file by its pixel dimensions, not by how large it looks on your screen. On Windows, right-click the file and open Properties → Details; on Mac, open it in Preview and use Tools → Adjust Size. Write down the width and height — those two numbers are the only input you need."
+        },
+        {
+          "title": "2. Find the target for your print size",
+          "body": "Look your print size up in the table above, or compute it: inches × 300 on each side. Keep the orientation in mind — a landscape 4×6 print needs 1,800 pixels across and 1,200 down, the reverse of a portrait one."
+        },
+        {
+          "title": "3. Pick the 2x or 4x preset that reaches the target",
+          "body": "Multiply each of your dimensions by 2 and by 4, and pick the smaller preset that meets or beats the target on both sides. Prefer 2x wherever it reaches the target: the model has less room to invent, and the result stays closest to what the original really shows."
+        },
+        {
+          "title": "4. Run it and compare with the slider",
+          "body": "Drop the file into the tool, choose the preset, and let it run — it works on your device, so expect a short wait while it computes. When the result appears, drag the comparison slider and check the areas that matter for print at close to 100% zoom: faces, edges, text, texture. What you see there is what the printer will get."
+        },
+        {
+          "title": "5. Download the full-resolution PNG",
+          "body": "The download is the complete enlarged file, watermark-free, saved as a PNG. Do not re-save it as a JPG before printing — that step re-compresses the detail you just gained (more on formats below)."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one scan, two print sizes",
+      "body": "Say you have an old 1,024 × 768 scan you want to print at 4×6, landscape. The table says that needs 1,800 × 1,200 pixels. The 2x preset gives 2,048 × 1,536 — both sides clear the target, so 2x is enough. You run it, drag the slider across the faces and the background at full zoom, the detail holds up, and you download the PNG. Done: print-ready in one pass.",
+      "items": [
+        {
+          "title": "The same scan, printed at 8×10",
+          "body": "Now the target is 2,400 × 3,000, and 2x only reaches 2,048 × 1,536 — not enough. The 4x preset gives 4,096 × 3,072, which clears 2,400 × 3,000 with room to spare. One honest caveat: the print is 4:5 in shape and your scan is 4:3, so you crop the sides to fit the 8×10 frame. The cropped result still has more than the 3,000 pixels the height needs, so sharpness survives the crop."
+        },
+        {
+          "title": "When neither preset is the answer",
+          "body": "If even 4x leaves you short — a small thumbnail headed for an 18×24 poster, for instance — no preset fixes it honestly. That is the case where re-shooting or re-scanning at a higher resolution is the right move, not a bigger multiplier."
+        }
+      ]
+    },
+    {
+      "id": "upscale-or-reshoot",
+      "title": "When upscaling is the right call — and when it isn't",
+      "body": "Upscaling for print works well when the gap between your file and the target is moderate: a 2x or 4x step on a source that is sharp to begin with, like the worked example above. The model adds pixels it predicts from real detail in the original, and at print size the prediction reads as genuine sharpness. But it predicts — it cannot recover what the file never contained, and it is worth being plain about the two cases where printing an upscale disappoints. A source that is far too small for the target leaves the model nothing to predict from: hair and fabric turn to plausible mush, and at poster size that mush is big enough to see. And blur of any kind — motion blur, heavy JPEG artifacts from a chat-app copy, an out-of-focus shot — is not a resolution problem, so no multiplier fixes it; the blur simply prints larger. In either case the honest fix is upstream: go back to the original camera file, re-scan the print at a higher setting, or re-shoot if you can. If you are unsure which side of the line your file sits on, open it at actual size first — slight softness the model can read from is fine, structural blur is not. For the fuller version of that judgment, including screenshots and chat-compressed files, see [our guide to enlarging without losing quality](/enlarge-image-without-losing-quality/)."
+    },
+    {
+      "id": "before-you-print",
+      "title": "Output tips before you send it to the printer",
+      "body": "Between the download and the print, three small choices decide how much of the enlargement survives onto paper.",
+      "items": [
+        {
+          "title": "Sharpen lightly, if at all",
+          "body": "A light sharpening pass can help an upscaled file read crisply on paper, because print dulls fine contrast slightly compared to a screen. Keep it light: heavy sharpening creates halos along edges, and at large print sizes those halos are clearly visible. Sharpen a copy, compare it against the unsharpened original at 100%, and keep whichever looks better."
+        },
+        {
+          "title": "Print from PNG, or TIFF if your lab asks",
+          "body": "PNG is lossless: every pixel the enlargement added stays exactly as computed, through as many saves and edits as the file goes through. TIFF is also lossless and is the format many print labs and layout workflows ask for, so it is a safe hand-off if the shop requests it. JPG, by contrast, re-compresses the image on every save and trades fine detail for small file size — the last thing an upscaled file needs before print. If a service insists on JPG, export once from the PNG at the highest quality setting and never re-save it."
+        },
+        {
+          "title": "Transparency survives the upscale",
+          "body": "If your image has a transparent background — a logo, a cut-out product shot destined for a flyer — the PNG download keeps that transparency intact, so it drops cleanly into your layout software without a white box around it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I upscale an image to exactly 300 dpi?",
+      "answer": "There is nothing to set: dpi is not a property the upscale changes. The tool enlarges your file to 2x or 4x its pixel count, and 300 dpi happens when those pixels meet the inches you print at — 1,200 × 1,800 pixels printed at 4×6 is a 300 dpi print by definition. You set the physical print size (or 300 dpi) when placing the file in your layout or in the print dialog; the driver maps the pixels to the paper."
+    },
+    {
+      "question": "Does 2x or 4x suffice for my print size?",
+      "answer": "Multiply both of your file's dimensions by 2 and by 4, and compare each result against the target for your print size in the table above (or inches × 300 on each side). Take the smaller preset that meets or beats the target on both sides — 2x whenever it clears the bar, 4x only when it doesn't. The worked example above shows both paths from the same 1,024 × 768 scan."
+    },
+    {
+      "question": "Will the upscaled photo actually look sharp on paper?",
+      "answer": "If the gap was moderate and the source was sharp, yes — print shows the result at a size where predicted detail reads as real detail, which is why checking with the comparison slider before downloading matters. Print is also less forgiving than a screen of what the file genuinely lacks: a source that was far too small or visibly blurred prints soft or smeared at any multiplier, which is why the guide tells you to judge the source at actual size before you upscale."
+    },
+    {
+      "question": "I need to upscale a whole set of photos for one print job — where do I start?",
+      "answer": "For a handful, run them one at a time through the tool above; each photo stays on your device and the downloads are watermark-free PNGs. For a whole batch, the paid lane adds a cloud queue that processes a set together, which is the faster route when many files need the same preset — the current setup is on the [pricing page](/pricing/)."
+    }
+  ]
+}

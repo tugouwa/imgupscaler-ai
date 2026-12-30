@@ -296,6 +296,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/upscale-photo-for-print/",
+      "contentKey": "upscale-photo-for-print",
+      "role": "guide",
+      "title": "Upscale Image for Print: Reach 300 DPI (Free 2x/4x)",
+      "description": "See the pixels 300 dpi printing needs at common sizes, then reach them with the free 2x/4x upscaler — no sign-up, no watermark, nothing leaves your device.",
+      "index": true,
+      "navLabel": "Upscale for Print",
+      "lastModified": "2026-12-30",
+      "canonical": "/upscale-photo-for-print/"
     }
   ],
   "nav": [
@@ -319,6 +330,10 @@
         {
           "label": "How to enlarge",
           "href": "/enlarge-image-without-losing-quality/"
+        },
+        {
+          "label": "Upscale for Print",
+          "href": "/upscale-photo-for-print/"
         }
       ]
     }
