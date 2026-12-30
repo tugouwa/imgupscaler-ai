@@ -27,6 +27,25 @@ export function SiteHeader({ currentPath, config }: { currentPath?: string; conf
       {config.brandName}
     </a>
   );
+  // The Guides group (config.navGroups) renders as the header's one
+  // second-level menu, so every guide — including the print guide — is one
+  // click from any page without crowding the four-link row.
+  const guideGroup = config.navGroups?.[0];
+  const group = guideGroup
+    ? {
+        label: guideGroup.label,
+        links: guideGroup.items.map((item) => (
+          <a
+            key={item.href}
+            className="ss-navlink"
+            href={item.href}
+            aria-current={item.href === path ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        )),
+      }
+    : undefined;
   return (
     <>
       <a className="ss-skip" href="#main">
@@ -44,6 +63,7 @@ export function SiteHeader({ currentPath, config }: { currentPath?: string; conf
             {item.label}
           </a>
         ))}
+        group={group}
         actions={
           <a className="ss-primary ss-header-cta" href={path === "/" ? "#tool" : "/"}>
             {t.navCta}

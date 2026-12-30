@@ -76,6 +76,11 @@ export default function ComparisonPage({ content, config }: NativeRouteProps) {
                 </details>
               ))}
             </div>
+            <p>
+              Upscaling for the printer rather than the screen?{" "}
+              <a href="/upscale-photo-for-print/">How to upscale an image for print (300 dpi)</a> lists the pixels
+              each common print size needs.
+            </p>
           </Section>
         ) : null}
       </main>
