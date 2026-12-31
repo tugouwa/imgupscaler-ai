@@ -20,7 +20,7 @@ import type { PageImage, PageTable } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
 const dpiTable: PageTable = {
-  caption: "Pixels needed at 300 dpi, portrait orientation",
+  caption: "Pixels needed at 300 dpi, portrait orientation — the upscale image for print arithmetic",
   columns: ["Print size", "Width (px)", "Height (px)"],
   rows: [
     { cells: ["4 × 6 in", "1,200", "1,800"] },
@@ -72,7 +72,14 @@ export default function UpscaleForPrintPage({ content, config }: NativeRouteProp
             lead={section.body ? <RichInline text={section.body} /> : undefined}
             aside={section.image ? <Figure image={section.image} /> : null}
           >
-            {section.id === "print-size-table" ? <DataTable table={dpiTable} /> : null}
+            {section.id === "print-size-table" ? (
+              <>
+                <DataTable table={dpiTable} />
+                <p>
+                  Large prints relax the rule: an A2 poster is usually read from metres away, so print shops accept 150 dpi there — halving the upscale image for print target to 2,480 × 3,508 pixels — while a photo print read on a desk keeps the full 300.
+                </p>
+              </>
+            ) : null}
             {section.steps?.length ? (
               <ol className="ss-steps">
                 {section.steps.map((step, index) => (
@@ -117,15 +124,15 @@ export default function UpscaleForPrintPage({ content, config }: NativeRouteProp
           </Section>
         ))}
         {content.faq?.length ? (
-          <Section id="faq" title="Questions about upscaling an image for print">
+          <Section id="faq" title="Common questions about the upscale image for print workflow">
             <div className="ss-faq">
-              {content.faq.map((entry, index) => (
-                <details key={entry.question} open={index === 0}>
-                  <summary>{entry.question}</summary>
+              {content.faq.map((entry) => (
+                <div key={entry.question} className="ss-faq-item">
+                  <h3>{entry.question}</h3>
                   <p>
                     <RichInline text={entry.answer} />
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </Section>
