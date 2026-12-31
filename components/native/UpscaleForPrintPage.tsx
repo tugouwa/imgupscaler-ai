@@ -16,7 +16,7 @@ import { RichInline } from "./Rich";
 import { DataTable } from "./DataTable";
 import BrowserUpscaler from "./upscale/BrowserUpscaler";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { PageTable } from "@/lib/content";
+import type { PageImage, PageTable } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
 const dpiTable: PageTable = {
@@ -29,6 +29,17 @@ const dpiTable: PageTable = {
     { cells: ["A4 (8.27 × 11.69 in)", "2,481", "3,507"] },
   ],
 };
+
+// Shared classes only (ss-figure / ss-figcaption, as on the home page): the
+// try-example section's real, downloadable example photograph.
+function Figure({ image }: { image: PageImage }) {
+  return (
+    <figure className="ss-figure">
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      {image.caption ? <figcaption className="ss-figcaption">{image.caption}</figcaption> : null}
+    </figure>
+  );
+}
 
 export default function UpscaleForPrintPage({ content, config }: NativeRouteProps) {
   return (
@@ -59,9 +70,39 @@ export default function UpscaleForPrintPage({ content, config }: NativeRouteProp
             id={section.id}
             title={section.title}
             lead={section.body ? <RichInline text={section.body} /> : undefined}
+            aside={section.image ? <Figure image={section.image} /> : null}
           >
             {section.id === "print-size-table" ? <DataTable table={dpiTable} /> : null}
-            {section.items?.length ? (
+            {section.steps?.length ? (
+              <ol className="ss-steps">
+                {section.steps.map((step, index) => (
+                  <li key={step.title}>
+                    <span className="ss-step-title">
+                      <span className="ss-step-n" aria-hidden="true">
+                        {index + 1}
+                      </span>{" "}
+                      {step.title}
+                    </span>
+                    <span className="ss-step-body">
+                      <RichInline text={step.body} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {section.id === "common-questions" && section.items?.length ? (
+              <div className="ss-faq">
+                {section.items.map((item) => (
+                  <details key={item.title}>
+                    <summary>{item.title}</summary>
+                    <p>
+                      <RichInline text={item.body} />
+                    </p>
+                  </details>
+                ))}
+              </div>
+            ) : null}
+            {section.items?.length && section.id !== "common-questions" ? (
               <Cards>
                 {section.items.map((item) => (
                   <article key={item.title} className="ss-card">

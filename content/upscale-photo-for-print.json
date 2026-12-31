@@ -38,11 +38,15 @@
           "body": "Multiply each of your dimensions by 2 and by 4, and pick the smaller preset that meets or beats the target on both sides. Prefer 2x wherever it reaches the target: the model has less room to invent, and the result stays closest to what the original really shows."
         },
         {
-          "title": "4. Run it and compare with the slider",
-          "body": "Drop the file into the tool, choose the preset, and let it run — it works on your device, so expect a short wait while it computes. When the result appears, drag the comparison slider and check the areas that matter for print at close to 100% zoom: faces, edges, text, texture. What you see there is what the printer will get."
+          "title": "4. Run it in the browser",
+          "body": "Drop the file into the tool, choose the preset, and let it run — it works on your device, so expect a short wait while it computes."
         },
         {
-          "title": "5. Download the full-resolution PNG",
+          "title": "5. Compare with the slider at 100% zoom",
+          "body": "When the result appears, drag the comparison slider and check the areas that matter for print at close to 100% zoom: faces, edges, text, texture. What you see there is what the printer will get."
+        },
+        {
+          "title": "6. Download the full-resolution PNG",
           "body": "The download is the complete enlarged file, watermark-free, saved as a PNG. Do not re-save it as a JPG before printing — that step re-compresses the detail you just gained (more on formats below)."
         }
       ]
@@ -77,12 +81,108 @@
           "body": "A light sharpening pass can help an upscaled file read crisply on paper, because print dulls fine contrast slightly compared to a screen. Keep it light: heavy sharpening creates halos along edges, and at large print sizes those halos are clearly visible. Sharpen a copy, compare it against the unsharpened original at 100%, and keep whichever looks better."
         },
         {
-          "title": "Print from PNG, or TIFF if your lab asks",
-          "body": "PNG is lossless: every pixel the enlargement added stays exactly as computed, through as many saves and edits as the file goes through. TIFF is also lossless and is the format many print labs and layout workflows ask for, so it is a safe hand-off if the shop requests it. JPG, by contrast, re-compresses the image on every save and trades fine detail for small file size — the last thing an upscaled file needs before print. If a service insists on JPG, export once from the PNG at the highest quality setting and never re-save it."
+          "title": "Print from PNG",
+          "body": "PNG is lossless: every pixel the enlargement added stays exactly as computed, through as many saves and edits as the file goes through — nothing is re-compressed at any step."
+        },
+        {
+          "title": "TIFF if your lab asks; never a re-saved JPG",
+          "body": "TIFF is also lossless and is the format many print labs and layout workflows ask for, so it is a safe hand-off if the shop requests it. JPG re-compresses the image on every save and trades fine detail for file size — the last thing an upscaled file needs before print. If a service insists on JPG, export once from the PNG at the highest quality setting and never re-save it."
         },
         {
           "title": "Transparency survives the upscale",
           "body": "If your image has a transparent background — a logo, a cut-out product shot destined for a flyer — the PNG download keeps that transparency intact, so it drops cleanly into your layout software without a white box around it."
+        }
+      ]
+    },
+    {
+      "id": "why-upscaling-goes-soft",
+      "title": "Why upscaling goes soft: where the new pixels come from",
+      "body": "Enlarging a picture is inventing pixels. Turn a 1,000 × 1,000 photo into 2,000 × 2,000 with a 2x upscaler and three-quarters of the pixels in the result never existed in the original — something has to decide what each new one looks like. Any tool that offers to upscale image files fills that gap one of two ways, and the choice explains why an enlarged photo from one app comes out crisp while the same file stretched in another prints soft.",
+      "items": [
+        {
+          "title": "Naive stretching: averaging what is already there",
+          "body": "The plain resize in a basic editor interpolates: every new pixel is a weighted average of its neighbors. The arithmetic is fine; the consequence is not — averaging can only smooth. Edges go soft, eyelashes and fabric texture blur away, and the enlarged image reads like the original behind frosted glass ([how image scaling works](https://en.wikipedia.org/wiki/Image_scaling))."
+        },
+        {
+          "title": "A model trained on photos: predicting what should be there",
+          "body": "The upscaler on this page was trained on millions of real photographs. Instead of averaging, it predicts the plausible fine detail — the direction of an eyelash, the grain of brickwork, the crisp boundary of an edge — from what the original genuinely contains. That is why its 2x and 4x results hold up at print size where a stretch of the same file turns to mush."
+        }
+      ]
+    },
+    {
+      "id": "which-preset",
+      "title": "What 2x and 4x upscaling each suit",
+      "body": "Both presets work the same way — 2x doubles each side, 4x quadruples it — so the question is not which is better but which matches the gap you actually have. Whether you enlarge image files in an editor or upscale photo scans in the tool above, the rule that keeps results honest is the same: prefer the smallest preset that reaches your target, because the fewer pixels the model has to invent, the closer the output stays to what the original really shows. That is also the safest way to upscale image for print: the moment your target is met, stop — extra reach buys plausibility, not accuracy.",
+      "items": [
+        {
+          "title": "The 2x upscaler: sharp sources and modest gaps",
+          "body": "Use 2x when the source is sharp and the gap is modest: a modern photo headed for a slightly larger print, a screenshot that must stay legible, most 300 dpi jobs where the file is only just short of the table's target. With little room to invent, 2x output usually reads as the original, only bigger."
+        },
+        {
+          "title": "The 4x upscaler: big jumps",
+          "body": "Reach for 4x when the jump is large: old family scans, a wallet-size print that must fill a frame, a thumbnail or web image that has to hold up at full size. A 4x upscaler invents far more pixels, so it earns its keep exactly where the small source is the only copy you have — and it is the preset to check hardest with the comparison slider before you commit it to paper."
+        }
+      ]
+    },
+    {
+      "id": "try-example",
+      "title": "Try it: run a 2x/4x before-and-after on your own image",
+      "body": "The fastest way to feel the difference between the presets is to run both on a real file and compare — the [free 2x/4x image upscaler at the top of this page](#try-it) is built for exactly that. Pick an image, and it enlarges entirely on your device: a slider comparison shows before and after, and you export the result as PNG or JPG — no account, no upload, no watermark. Run it once and the \"upscale image for print\" question stops being abstract: you see exactly what each preset adds to a real file. If you do not have one at hand, use ours below.",
+      "image": {
+        "src": "/images/derived/old-photos.w480.webp",
+        "alt": "Example photograph to upscale: stacks of printed photos on a table",
+        "caption": "Our example image — a real 480 × 720 photo. Save it (right-click → Save image as…), then drop it into the tool at the top of this page and run your own before-and-after."
+      },
+      "steps": [
+        {
+          "title": "Save the example image",
+          "body": "Right-click the photograph beside this text and choose Save image as…, or open it and save it to your device. It is an ordinary small photo — exactly the kind of file a 2x/4x pass is for."
+        },
+        {
+          "title": "Run the 2x preset",
+          "body": "Drop it into the tool above and run 2x. Drag the comparison slider across the result: the edges should hold, and the texture should read as more of the same photo, not a smoothed copy."
+        },
+        {
+          "title": "Run the 4x preset on the original",
+          "body": "Save the untouched original again (or reload the page) and run 4x on it. Compare the two results at 100% zoom — 4x reaches further, and this is where you decide how much prediction you are comfortable printing."
+        },
+        {
+          "title": "Export the one you will use — then run your own",
+          "body": "Download the keeper as PNG for paper or anything with text and edges, JPG for screen use. When you are done with ours, hand your own photo to the free in-browser 2x/4x upscaler at the top of this page: pick an image, it enlarges on your device, the slider shows the before-and-after, and you export PNG or JPG."
+        }
+      ]
+    },
+    {
+      "id": "save-as-png-or-jpg",
+      "title": "After upscaling: save as PNG or JPG",
+      "body": "The tool exports either format, and the choice is simpler than it looks: PNG for anything headed for paper, and for anything with text, hard edges or a transparent background; JPG when the file is only going on a screen. It is the last decision of every upscale image for print job, and it costs nothing to get right.",
+      "items": [
+        {
+          "title": "PNG for prints, text and edges",
+          "body": "PNG is lossless — every pixel the upscale added stays exactly as computed, and the file survives round trips through editors and chat apps without degrading. For a print job, an image with lettering or hard edges, or anything you will keep editing, this is the format to pick, because nothing about the file is re-compressed at any step."
+        },
+        {
+          "title": "JPG for screen sharing",
+          "body": "JPG trades a little quality for a much smaller file ([how JPEG compression decides what detail to keep](https://en.wikipedia.org/wiki/JPEG)), which is the right trade when the destination is a screen: a gallery upload, a message, a mock-up. Nothing a viewer would notice is lost at those sizes. Just remember a JPG re-compresses on every re-save, so keep the PNG as your master and export JPG copies from it."
+        }
+      ]
+    },
+    {
+      "id": "common-questions",
+      "title": "Common questions",
+      "body": "Short answers to the questions that come up most once the print questions are settled.",
+      "items": [
+        {
+          "title": "Does upscaling lose quality?",
+          "body": "It adds pixels rather than removing them, so the file does not degrade the way a re-saved JPG does. But the result depends on the source: on a sharp original with a moderate gap, the predicted detail reads as real; on a tiny, blurry or heavily compressed file, the model has little to predict from and the output can look smoothed or invented. Judge with the comparison slider at 100% before you keep the result."
+        },
+        {
+          "title": "Is 4x always better than 2x?",
+          "body": "No. 4x reaches a bigger target, but it also asks the model to invent far more pixels, so on a source that only needed a small step the extra reach can show as plausibility rather than accuracy. Prefer the smallest preset that reaches your target — 2x when it clears it, 4x only when it does not."
+        },
+        {
+          "title": "Can I upscale image files for free?",
+          "body": "Yes. The tool on this page runs free, entirely in your browser: pick an image, choose 2x or 4x, and download the full-resolution result with no watermark and no sign-up. Your photo never leaves your device, so free here also means private."
         }
       ]
     }
