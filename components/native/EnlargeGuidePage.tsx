@@ -102,7 +102,7 @@ export default function EnlargeGuidePage({ content, config }: NativeRouteProps) 
             </div>
             <p>
               Printing your result?{" "}
-              <a href="/upscale-photo-for-print/">Upscale an image for print (300 dpi)</a> gives the pixel targets
+              <a href="/upscale-photo-for-print/">Upscale image for print</a> gives the pixel targets
               for common paper sizes and the same 2x/4x workflow aimed at print.
             </p>
           </Section>
